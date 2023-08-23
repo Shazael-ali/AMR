@@ -14,7 +14,7 @@ class DefaultController extends Controller
 
     public function actionIndex()
     {
-        return $this->render("index.twig");
+        return $this->render("home.twig");
     }
 
     public function actionContent(string | int $id)
@@ -35,15 +35,21 @@ class DefaultController extends Controller
         return $this->render("contents.twig", ['type' => $type]);
     }
 
-
-    public function actionCategory($id = null)
+    public function actionCategory(string | int $id)
     {
-        $category = Category::find()->where(['id' => $id, 'status' => CategoryStatus::ACTIVE->value])->orderBy(['position' => SORT_ASC])->one();
-        $subs = Category::find()->where(['parent_id' => $category->id, 'status' => CategoryStatus::ACTIVE->value])->with(['local'])->all();
+        if (is_string($id) && str_starts_with($id, "cms.categories.")) {
+            $id = Setting::reference($id)->value;
+        }
+        $model = Category::find()->where(['id' => $id, 'status' => CategoryStatus::ACTIVE->value])->one();
+        if (!$model) {
+            flash("error", "No Category Found");
+            return $this->redirect(['/default/index']);
+        }
+        return $this->render("category.twig", ['model' => $model]);
+    }
 
-        return $this->render('category.twig', [
-            'category' => $category,
-            'subs' => $subs
-        ]);
+    public function actionCategories(string $type)
+    {
+        return $this->render("categories.twig", ['type' => $type]);
     }
 }

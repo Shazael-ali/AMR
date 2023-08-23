@@ -15,6 +15,9 @@ import TextInput from "@/modules/form/components/TextInput.vue";
 import AttrsInput from "@/modules/cms/components/AttrsInput.vue";
 import RadioInput from "@/modules/form/components/RadioInput.vue";
 import Ref from "@/components/Ref.vue";
+import FriendlyUrlModal from "@/modules/friendlyurl/components/FriendlyUrlModal.vue";
+import SeoModal from "@/modules/seo/components/SeoModal.vue";
+import { na } from "@/lib/helper/strings";
 
 type Props = {
   type: string;
@@ -41,10 +44,8 @@ const fetch = (parent: any) => {
   return new Promise((resolve) => {
     api()
       .get(
-        `/categories?expand=local,locals&filter[type][like]=${
-          id > 0 ? `[${id}]` : ``
-        }${type}&filter[parent_id]=${
-          parent?.id ?? null
+        `/categories?expand=local,locals&filter[type][like]=${id > 0 ? `[${id}]` : ``
+        }${type}&filter[parent_id]=${parent?.id ?? null
         }&sort=position,local.name`
       )
       .then(({ data }: any) => {
@@ -60,14 +61,14 @@ const add = (refresh, parent: any = null) => {
     parent_id: parent?.id ?? null,
     path: parent?.id
       ? `${[parent.id]
-          .reduce(
-            (list, item) => {
-              list.push(item);
-              return list;
-            },
-            parent.path ? parent.path.split(",") : []
-          )
-          .join(",")}`
+        .reduce(
+          (list, item) => {
+            list.push(item);
+            return list;
+          },
+          parent.path ? parent.path.split(",") : []
+        )
+        .join(",")}`
       : null,
   });
 };
@@ -77,7 +78,7 @@ const edit = (refresh, data: any) => {
   modal.value?.open?.(data);
 };
 
-const remove = (data: any) => {};
+const remove = (data: any) => { };
 
 const save = (model: Category, done: () => void) => {
   let request;
@@ -132,31 +133,35 @@ const statusList = computed(() => {
 const select = (tab: any) => {
   tabContent.value.select(tab);
 };
+
+const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
 </script>
 <template>
-  <div class="actions">
+  <div class="actions d-flex flex-row gap-3">
     <Button v-if="tree" color="primary" @click="add(tree.refresh)">
       <Icon :path="mdiPlusThick" />Add New Category
     </Button>
+    <FriendlyUrlModal :target="`content:${realType}`" :name="type" route="/default/categories"
+      :params="{ type: realType }"></FriendlyUrlModal>
+    <SeoModal :target="`categories:${realType}-`" :title="type" color="primary"></SeoModal>
   </div>
   <div class="categories">
     <Tree ref="tree" :data-factory="factory" default-msg>
       <template #="{ model, level, index, refresh }">
         <div class="category-node">
           <div class="name">
-            <Ref
-              :key="model.id"
-              :value="model.id"
-              :start-with="`cms.categories.${id > 0 ? `${id}.` : ``}${type}`"
-            >
+            <Ref :key="model.id" :value="model.id" :start-with="`cms.categories.${realType}`">
               {{ model.local.title }}
             </Ref>
           </div>
           <div class="node-actions">
-            <Button color="primary" size="sm" @click="add(refresh, model)">
+            <FriendlyUrlModal :target="`category:${model.id}`" :name="model.local?.title ?? na()" route="/default/content"
+              :params="{ id: model.id }" color="danger" size="sm"></FriendlyUrlModal>
+            <SeoModal :target="`category:${model.id}-`" :title="model?.local?.title" color="warning" size="sm"></SeoModal>
+            <Button color="success" size="sm" @click="add(refresh, model)">
               <Icon :path="mdiPlusThick" />
             </Button>
-            <Button color="primary" size="sm" @click="edit(refresh, model)">
+            <Button color="info" size="sm" @click="edit(refresh, model)">
               <Icon :path="mdiPencil" />
             </Button>
           </div>
@@ -164,58 +169,34 @@ const select = (tab: any) => {
       </template>
     </Tree>
   </div>
-  <ModalForm
-    name="Category"
-    :model-class="Category"
-    size="lg"
-    ref="modal"
-    @save="save"
-  >
+  <ModalForm name="Category" :model-class="Category" size="lg" ref="modal" @save="save">
     <template #header>
-      <Navs
-        type="pills"
-        :tabs="tabs"
-        alignment="center"
-        @select="select"
-        style="flex: auto"
-      ></Navs>
+      <Navs type="pills" :tabs="tabs" alignment="center" @select="select" style="flex: auto"></Navs>
     </template>
     <template #="{ model }">
       <TabContent :tabs="tabs" type="tabs" disable-navs ref="tabContent">
         <template #navs></template>
-        <template
-          v-for="(language, i) in languages()"
-          :key="language.value"
-          #[language.value]="{ tab }"
-        >
+        <template v-for="(language, i) in languages()" :key="language.value" #[language.value]="{ tab }">
           <div class="box mb-3">
             <div class="h6">{{ language.label }}</div>
-            <div
-              :style="[
-                language.value === 'ar'
-                  ? { direction: 'rtl' }
-                  : { direction: 'ltr' },
-              ]"
-            >
+            <div :style="[
+              language.value === 'ar'
+                ? { direction: 'rtl' }
+                : { direction: 'ltr' },
+            ]">
               <div class="mb-3">
-                <StringInput
-                  :field="model.locals[i].title"
-                  :style="[
-                    language.value === 'ar'
-                      ? { direction: 'rtl', 'text-align': 'right' }
-                      : { direction: 'ltr', 'text-align': 'left' },
-                  ]"
-                ></StringInput>
+                <StringInput :field="model.locals[i].title" :style="[
+                  language.value === 'ar'
+                    ? { direction: 'rtl', 'text-align': 'right' }
+                    : { direction: 'ltr', 'text-align': 'left' },
+                ]"></StringInput>
               </div>
               <div class="mb-3">
-                <TextInput
-                  :field="model.locals[i].excerpt"
-                  :style="[
-                    language.value === 'ar'
-                      ? { direction: 'rtl', 'text-align': 'right' }
-                      : { direction: 'ltr', 'text-align': 'left' },
-                  ]"
-                ></TextInput>
+                <TextInput :field="model.locals[i].excerpt" :style="[
+                  language.value === 'ar'
+                    ? { direction: 'rtl', 'text-align': 'right' }
+                    : { direction: 'ltr', 'text-align': 'left' },
+                ]"></TextInput>
               </div>
               <AttrsInput :model="model.locals[i].attrs" />
             </div>
@@ -227,11 +208,7 @@ const select = (tab: any) => {
             <StringInput :field="model.position" type="number"></StringInput>
           </div>
           <div class="mb-3">
-            <RadioInput
-              :field="model.status"
-              :options="statusList"
-              inline
-            ></RadioInput>
+            <RadioInput :field="model.status" :options="statusList" inline></RadioInput>
           </div>
         </template>
       </TabContent>
@@ -250,6 +227,7 @@ const select = (tab: any) => {
   display: flex;
   flex-direction: row;
   align-items: center;
+
   @include dark {
     background: $gray-8;
   }
@@ -276,6 +254,7 @@ const select = (tab: any) => {
     align-items: center;
     flex: auto;
     color: $gray-9;
+
     @include dark {
       color: $gray-1;
     }
@@ -292,11 +271,14 @@ const select = (tab: any) => {
 
   &:hover {
     background: $gray-1;
+
     @include dark {
       background: $gray-8;
     }
+
     .name {
       color: $gray-9;
+
       @include dark {
         color: $gray-1;
       }

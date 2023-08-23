@@ -1,0 +1,296 @@
+.header-wrapper {
+    z-index: 3;
+    padding: 1.8rem 0;
+    position: sticky;
+    background-color: $light-blue;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: 1s;
+    filter: unset;
+
+    &.blur {
+        filter: blur(4px);
+    }
+
+    .container {
+        .nav-wrapper {
+            // min-height: 60px;
+            display: flex;
+            flex-direction: row;
+
+            .cnd-logo {
+
+                .logo {
+                    width: 170px;
+
+                    img{
+                        width: 100%;
+                        object-fit: contain;
+                        
+                    }
+                    @include lg() {
+                        width: 160px;
+                    }
+                    @include sm() {
+                        width: 150px;
+                    }
+
+                    @include xs() {
+                        width: 111px;
+                    }
+                }
+            }
+
+            #nav {
+                display: flex;
+                margin-left: auto;
+
+                .header-menu {
+                    margin: auto 0;
+
+                    .container-menu {
+                        .parent-menu {
+                            display: flex;
+                            margin: 0;
+
+                            .menu-item {
+                                &:not(.sub-menu-item) {
+                                    padding: 1.5rem 0;
+
+                                    &:has(.sub-menu) {
+                                        a {
+                                            pointer-events: none;
+                                        }
+                                    }
+
+                                    &::after {
+                                        content: '';
+                                        position: absolute;
+                                        top: 100%;
+                                        left: 0;
+                                        display: block;
+                                        width: 0%;
+                                        height: 2px;
+                                        background-color: $black;
+                                        transform: translateY(-100%);
+                                        transition: .5s;
+                                    }
+
+                                    &:not(:first-child) {
+                                        margin-left: 5rem;
+                                    }
+
+                                    @include lg() {
+                                        &:not(:first-child) {
+                                            margin-left: 4rem;
+                                        }
+                                    }
+                                }
+                            }
+
+                            .menu-item {
+                                position: relative;
+                                margin: auto;
+                                transition: all 0.2s ease;
+                                border: none;
+                                background: none;
+
+                                a {
+                                    position: relative;
+                                    font-size: 1.8rem;
+                                    color: $black;
+                                    transition: 0.4s;
+
+                                    @include lg() {
+                                        font-size: 1.6rem;
+                                    }
+                                }
+
+                                .sub-menu {
+                                    background-color: $light-blue;
+                                    padding: 1.6rem 2rem;
+                                    position: absolute;
+                                    left: 0;
+                                    top: 100%;
+                                    opacity: 0;
+                                    transition: .5s;
+                                    display: none;
+
+                                    .sub-menu-item {
+                                        margin-right: 2.5rem;
+
+                                        a {
+                                            color: $black;
+                                            display: flex;
+                                            align-items: center;
+                                            font-weight: 700;
+                                            pointer-events: unset;
+                                            text-transform: uppercase;
+                                            white-space: nowrap;
+
+                                            &::after {
+                                                content: '';
+                                                position: relative;
+                                                display: block;
+                                                width: 1.8rem;
+                                                height: 1.8rem;
+                                                margin-left: 1.2rem;
+                                                background: url("#{$imagesPath}/arrow-menu.svg") no-repeat center;
+                                                background-position: center;
+                                                background-size: contain;
+                                            }
+                                        }
+
+                                        &:not(:first-child) {
+                                            margin-top: 1.8rem;
+                                        }
+                                    }
+                                }
+
+                                &:hover {
+
+                                    &:not(.sub-menu-item) {
+                                        &::after {
+                                            width: 100%;
+                                        }
+                                    }
+
+                                    .sub-menu {
+                                        opacity: 1;
+                                        display: unset;
+
+                                        @include inline-animation(.4s, alternate) {
+                                            from {
+                                                opacity: 0;
+                                            }
+
+                                            to {
+                                                opacity: 1;
+                                            }
+                                        }
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                }
+
+                @include md() {
+                    display: none;
+                }
+            }
+
+            .actions {
+                display: flex;
+                margin: auto 0 auto 3rem;
+
+                a {
+                    font-size: 1.8rem;
+                    font-weight: 500;
+                    padding: .8rem 1.8rem;
+                    border-radius: 15px;
+
+                    @include lg() {
+                        font-size: 1.6rem;
+                    }
+                    @include sm() {
+                        font-size: 1.8rem;
+                    }
+                }
+
+                .list-with {
+                    background-color: $black;
+                    color: $white;
+
+                }
+
+                .login {
+                    display: flex;
+                    align-items: center;
+                    margin-left: 1rem;
+                    color: $black;
+                    background-color: transparent;
+                    border: 1px solid $black;
+
+                    
+                }
+
+                @include md() {
+                    margin: auto 0 auto auto;
+
+                    // .list-with {
+                    //     display: none;
+
+                    // }
+
+                    .lang {
+                        // margin-left: unset;
+                        font-size: 1.8rem;
+                        margin-right: 1rem;
+                    }
+                }
+            }
+
+            #sidemenu {
+                height: fit-content;
+                margin: auto 0;
+                display: none;
+
+                .btn {
+                    display: flex;
+                    padding: 0;
+
+                    .burger {
+                        position: relative;
+                        width: 36px;
+                        height: 36px;
+                        margin: auto;
+                        margin-left: 1.5rem;
+                        background-color: transparent;
+                        // border: 1px solid $black;
+                        // border-radius: 18px;
+                        display: flex;
+                        flex-direction: column;
+
+                        .lines {
+                            margin: auto;
+                            width: 65%;
+                        }
+
+                        .line {
+                            position: relative;
+                            height: 2px;
+                            background-color: $primary;
+                            margin-top: 3px;
+                            width: 100%;
+
+                            &:first-child {
+                                width: 60%;
+                                margin-top: unset;
+                            }
+
+                            &:last-child {
+                                width: 80%;
+                            }
+                        }
+
+                    }
+                }
+
+                @include md() {
+                    display: block;
+                }
+
+            }
+
+        }
+    }
+
+
+    @include xs() {
+        padding: 1.2rem 0;
+    }
+
+}

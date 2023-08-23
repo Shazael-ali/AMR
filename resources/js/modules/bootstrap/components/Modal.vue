@@ -147,47 +147,29 @@ onUnmounted(() => {
 </script>
 <template>
   <Teleport to="body">
-    <component
-      :is="tag"
-      ref="modalRef"
-      class="modal fade"
-      tabindex="-1"
-      v-bind="$attrs"
-    >
-      <div
-        class="modal-dialog"
-        :class="{
-          'modal-dialog-centered': center,
-          'modal-dialog-scrollable': scrollable,
-          ...(size ? { [`modal-${size}`]: true } : {}),
-          ...(fullscreen
-            ? {
-                [`modal-fullscreen${
-                  typeof fullscreen === 'string' ? `-${fullscreen}-down` : ''
-                }`]: true,
-              }
-            : {}),
-        }"
-      >
+    <component :is="tag" ref="modalRef" class="modal fade" tabindex="-1" v-bind="$attrs">
+      <div class="modal-dialog" :class="{
+        'modal-dialog-centered': center,
+        'modal-dialog-scrollable': scrollable,
+        ...(size ? { [`modal-${size}`]: true } : {}),
+        ...(fullscreen
+          ? {
+            [`modal-fullscreen${typeof fullscreen === 'string' ? `-${fullscreen}-down` : ''
+              }`]: true,
+          }
+          : {}),
+      }">
         <div class="modal-content">
           <div v-if="!noHeader" class="modal-header">
             <slot name="title">
-              <h5 class="modal-title">{{ title }}</h5>
+              <h5 class="modal-title" v-html="title"></h5>
             </slot>
             <slot name="header"></slot>
             <template v-if="!noClose">
-              <CloseButton
-                data-bs-dismiss="modal"
-                aria-label="Close"
-                @click="dismiss"
-              />
+              <CloseButton data-bs-dismiss="modal" aria-label="Close" @click="dismiss" />
             </template>
           </div>
-          <div
-            v-if="$slots.default"
-            class="modal-body"
-            :style="{ '--bs-modal-padding': padding }"
-          >
+          <div v-if="$slots.default" class="modal-body" :style="{ '--bs-modal-padding': padding }">
             <slot></slot>
           </div>
           <div v-if="!noFooter" class="modal-footer">

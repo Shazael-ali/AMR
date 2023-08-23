@@ -114,10 +114,10 @@ onUnmounted(() => {
             v-bind="$attrs">
             <div v-if="!empty" class="offcanvas-header">
                 <h5 v-if="title">{{ title }}</h5>
-                <button @click.prevent.stop="close" type="button" class="btn-close btn-close-white"></button>
+                <button @click.prevent.stop="close" type="button" class="btn-close btn-close"></button>
             </div>
             <div class="offcanvas-header">
-                <button @click.prevent.stop="close" type="button" class="btn-close btn-close-white"></button>
+                <button @click.prevent.stop="close" type="button" class="btn-close btn-close"></button>
 
             </div>
             <div class="offcanvas-body">

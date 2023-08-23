@@ -35,8 +35,8 @@ import Modal from "@/modules/bootstrap/components/Modal.vue";
 import Categories from "./Categories.vue";
 import Ref from "@/components/Ref.vue";
 import EditorView from "@/modules/editor/components/EditorView.vue";
-import { createComponent } from '@/lib/create-component';
 import SeoModal from "@/modules/seo/components/SeoModal.vue";
+import FriendlyUrlModal from "@/modules/friendlyurl/components/FriendlyUrlModal.vue";
 
 type Props = {
   type: string;
@@ -121,7 +121,7 @@ const add = () => {
   modal.value?.open?.({ type: `${id > 0 ? `[${id}]` : ``}${type}` });
 };
 const edit = (data) => {
-  const record = {...data}
+  const record = { ...data };
   if (record.categories) {
     record.categories = record.categories.map((item: any) => item.id);
   }
@@ -230,7 +230,7 @@ const fetchCategories = () => {
         },
         data,
         {
-          delimiter: icon({path: mdiRayStart})
+          delimiter: icon({ path: mdiRayStart }),
         }
       );
     });
@@ -244,22 +244,22 @@ const closeCategories = () => {
   fetchCategories();
 };
 
+const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
+
 fetchCategories();
 </script>
 <template>
-  <Crud
-    ref="crud"
-    :fields="fields"
-    :fetch="
-      fetch <
-      Item >
-      ('/contents',
+  <Crud ref="crud" :fields="fields" :fetch="fetch<
+    Item>
+    ('/contents',
       'local,locals,categories',
-      { filter: { type: { like: `${id > 0 ? `[${id}]` : ``}${type}` } } })
-    "
-  >
+      { filter: { type: { like: realType } } })
+    ">
     <template #topActions>
       <template v-if="!maxContents(type)">
+        <FriendlyUrlModal :target="`content:${realType}`" :name="type" route="/default/contents"
+          :params="{ type: realType }"></FriendlyUrlModal>
+        <SeoModal :target="`contents:${realType}-`" :title="type" color="primary"></SeoModal>
         <Button color="primary" @click="openCategories">
           <Icon :path="mdiFileTree" color="info" />{{ translate("Categories") }}
         </Button>
@@ -271,6 +271,8 @@ fetchCategories();
       </template>
     </template>
     <template #actions="{ item }">
+      <FriendlyUrlModal :target="`content:${item.id}`" :name="item.local?.title ?? na()" route="/default/content"
+        :params="{ id: item.id }" color="success" size="sm"></FriendlyUrlModal>
       <SeoModal :target="`content:${item.id}-`" :title="item?.local?.title" color="warning" size="sm"></SeoModal>
       <Button color="info" class="text-light" @click="edit(item)" size="sm">
         <Icon :path="mdiPencil" color="light" />Edit
@@ -280,12 +282,7 @@ fetchCategories();
       </Button>
     </template>
     <template #idValue="{ item }">
-      <Ref
-        v-if="item.id"
-        :key="item.id"
-        :value="item.id"
-        :start-with="`cms.contents.${id > 0 ? `${id}.` : ``}${type}`"
-      >
+      <Ref v-if="item.id" :key="item.id" :value="item.id" :start-with="`cms.contents.${id > 0 ? `${id}.` : ``}${type}`">
         {{ item.id }}
       </Ref>
     </template>
@@ -296,71 +293,42 @@ fetchCategories();
       <EditorView :content="item.local?.blocks" />
     </template>
   </Crud>
-  <ModalForm
-    :name="title"
-    :model-class="Content"
-    fullscreen
-    ref="modal"
-    @save="save"
-  >
+  <ModalForm :name="title" :model-class="Content" fullscreen ref="modal" @save="save">
     <template #header>
-      <Navs
-        type="pills"
-        :tabs="tabs"
-        alignment="center"
-        @select="select"
-        style="flex: auto"
-      ></Navs>
+      <Navs type="pills" :tabs="tabs" alignment="center" @select="select" style="flex: auto"></Navs>
     </template>
     <template #="{ model }">
       <TabContent :tabs="tabs" type="tabs" disable-navs ref="tabContent">
-        <template
-          v-for="(language, i) in languages()"
-          :key="language.value"
-          #[language.value]="{ tab }"
-        >
-          <div
-            class="row h-100"
-            :style="[
-              language.value === 'ar'
-                ? { direction: 'rtl' }
-                : { direction: 'ltr' },
-            ]"
-          >
+        <template v-for="(language, i) in languages()" :key="language.value" #[language.value]="{ tab }">
+          <div class="row h-100" :style="[
+            language.value === 'ar'
+              ? { direction: 'rtl' }
+              : { direction: 'ltr' },
+          ]">
             <div class="col-md-3">
               <div class="position-sticky top-0">
                 <div class="mb-3">
-                  <StringInput
-                    :field="model.locals[i].title"
-                    :style="[
-                      language.value === 'ar'
-                        ? { direction: 'rtl', 'text-align': 'right' }
-                        : { direction: 'ltr', 'text-align': 'left' },
-                    ]"
-                  ></StringInput>
+                  <StringInput :field="model.locals[i].title" :style="[
+                    language.value === 'ar'
+                      ? { direction: 'rtl', 'text-align': 'right' }
+                      : { direction: 'ltr', 'text-align': 'left' },
+                  ]"></StringInput>
                 </div>
                 <div class="mb-3">
-                  <TextInput
-                    :field="model.locals[i].excerpt"
-                    :style="[
-                      language.value === 'ar'
-                        ? { direction: 'rtl', 'text-align': 'right' }
-                        : { direction: 'ltr', 'text-align': 'left' },
-                      { height: '300px' },
-                    ]"
-                  ></TextInput>
+                  <TextInput :field="model.locals[i].excerpt" :style="[
+                    language.value === 'ar'
+                      ? { direction: 'rtl', 'text-align': 'right' }
+                      : { direction: 'ltr', 'text-align': 'left' },
+                    { height: '300px' },
+                  ]"></TextInput>
                 </div>
                 <AttrsInput :model="model.locals[i].attrs" />
               </div>
             </div>
             <div class="col-md-9" :ref="updateTextCol">
               <Wait v-if="textCols[i]" :time="800">
-                <EditorInput
-                  :field="model.locals[i].blocks"
-                  :rtl="language.value === 'ar'"
-                  :altitude="textCols[0].clientHeight - 18"
-                  no-label
-                ></EditorInput>
+                <EditorInput :field="model.locals[i].blocks" :rtl="language.value === 'ar'"
+                  :altitude="textCols[0].clientHeight - 18" no-label></EditorInput>
               </Wait>
             </div>
           </div>
@@ -369,11 +337,7 @@ fetchCategories();
           <div class="row h-100">
             <div v-if="categories.length > 0" :class="{ [settingsCols]: true }">
               <div class="categories-checks">
-                <CheckInput
-                  v-if="categories.length > 0"
-                  :field="model.categories"
-                  :options="categories"
-                ></CheckInput>
+                <CheckInput v-if="categories.length > 0" :field="model.categories" :options="categories"></CheckInput>
               </div>
             </div>
             <div :class="{ [settingsCols]: true }">
@@ -386,16 +350,10 @@ fetchCategories();
                 </RadioInput>
               </div>
             </div>
-            <div
-              v-if="model.attrs2.length > 0"
-              :class="{ [settingsCols]: true }"
-            >
+            <div v-if="model.attrs2.length > 0" :class="{ [settingsCols]: true }">
               <AttrsInput :model="model.attrs2" />
             </div>
-            <div
-              v-if="model.attrs3.length > 0"
-              :class="{ [settingsCols]: true }"
-            >
+            <div v-if="model.attrs3.length > 0" :class="{ [settingsCols]: true }">
               <AttrsInput :model="model.attrs3" />
             </div>
           </div>
@@ -403,12 +361,7 @@ fetchCategories();
       </TabContent>
     </template>
   </ModalForm>
-  <Modal
-    ref="categoriesModal"
-    :title="`Categories of ${title} `"
-    size="lg"
-    @close="closeCategories"
-  >
+  <Modal ref="categoriesModal" :title="`Categories of ${title} `" size="lg" @close="closeCategories">
     <Categories :type="type" :id="id"></Categories>
   </Modal>
 </template>

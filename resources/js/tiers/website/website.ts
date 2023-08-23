@@ -7,7 +7,8 @@
  * @since Monday, July 10, 2023 at 11:49 AM GMT+3
  *
  */
-
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import "@scss/tiers/website/website.scss";
 import "@/native";
 
@@ -15,7 +16,27 @@ import "@/native";
 
 	function main()
 	{
-		// TODO...
+		AOS.init({
+            once: true,
+            duration: 650, // values from 0 to 3000, with step 50ms
+        });
+
+        // Get the body element
+        const body = document.querySelector('body');
+        const loader = document.querySelector('#loader-wrapper') as HTMLElement;
+
+        // Remove the "loader-init" class and add the "loaded" class to the body element
+        body?.classList.remove('loader-init');
+        body?.classList.add('loaded');
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 400);
+        // Bind a "beforeunload" event to the window object
+        window.addEventListener('beforeunload', function () {
+            // Remove the "loaded" class and add the "reload" class to the body element
+            body?.classList.remove('loaded');
+            body?.classList.add('reload');
+        });
 	}
 
 	document.addEventListener("readystatechange", async (event: any) => {

@@ -4,39 +4,32 @@
 	{{ parent() }}
 {% endblock %}
 {% block content %}
-	<header class="header-wrapper">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-2">
-					<a href="{{ "/default/index" | url }}" class="logo"></a>
-				</div>
-				<div class="col-md-8">
-					<div class="menu">
-						{{ "Home" | link("/default/index")}}
-						{{ "About" | link("/default/content", {id: 'cms.contents.default.about'})}}
-						{{ "Projects" | link("/default/projects")}}
-						{{ "Services" | link("/default/services")}}
-						{{ "Contact" | link("/default/contact")}}
-					</div>
-				</div>
-				<div class="col-md-2">
-					<div class="socials">
-						<a href="{{ "social.facebook" | setting('#') }}" target="_blank">
-							<web-icon path="mdiFacebook"></web-icon>
-						</a>
-						<a href="{{ "social.twitter" | setting('#') }}" target="_blank">
-							<web-icon path="mdiTwitter"></web-icon>
-						</a>
-						<a href="{{ "social.youtube" | setting('#') }}" target="_blank">
-							<web-icon path="mdiYoutube"></web-icon>
-						</a>
-						<a href="{{ "social.instagram" | setting('#') }}" target="_blank">
-							<web-icon path="mdiInstagram"></web-icon>
-						</a>
-					</div>
-				</div>
-			</div>
+	<div id="loader-wrapper">
+		<div id="loader">
+			<img src="{{ baseUrl() ~ '/images/logo.svg' }}" alt="">
 		</div>
+	</div>
+	<header id="header" class="header-wrapper">
+		<div class="container">
+			<nav class="nav-wrapper">
+				<a href={{ '/' | url }} class="cnd-logo">
+					<div class="logo">
+						<img src="{{ "general.logo" | setting | at('url') }}" alt="">
+					</div>
+				</a>
+				{{"frontend/menu#nav" | vue({list: navMenu(),location:'header'})}}
+				<div class="actions">
+					<a class="list-with" href="">
+						<p>List with us</p>
+					</a>
+					<a class="login" href="">
+						<p>Login</p>
+					</a>
+				</div>
+				{{"frontend/sidemenu#sidemenu" | vue({list: navMenu(),location:'side'})}}
+			</nav>
+		</div>
+
 	</header>
 	<main class="body-wrapper">
 		{{ content | raw }}

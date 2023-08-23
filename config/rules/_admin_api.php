@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 return [
     'POST login' => '/default/login',
@@ -33,6 +33,12 @@ return [
     'POST seo' => '/seo/create',
     'PUT seo/<id:\d+>' => '/seo/update',
     'DELETE seo/<id:\d+>' => '/seo/delete',
+
+    // friendly url
+    'GET friendlyUrl' => '/friendly-url/index',
+    'POST friendlyUrl' => '/friendly-url/create',
+    'PUT friendlyUrl/<id:\d+>' => '/friendly-url/update',
+    'DELETE friendlyUrl/<id:\d+>' => '/friendly-url/delete',
 
     // media
     'POST media/image' => '/media/upload-image',
