@@ -16,6 +16,10 @@ class DefaultController extends Controller
     {
         return $this->render("home.twig");
     }
+    public function actionRent()
+    {
+        return $this->render("home.twig");
+    }
 
     public function actionContent(string | int $id)
     {

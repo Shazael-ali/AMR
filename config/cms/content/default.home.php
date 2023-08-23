@@ -19,8 +19,6 @@ $setting->local()->field("about_description")->label("About description")->type(
 $setting->local()->field("about_light_text")->label("About Light Text")->type("string");
 $setting->local()->field("partners_title")->label("Partners Title")->type("string");
 $setting->local()->field("partners_light_text")->label("Partners Light Text")->type("string");
-$setting->local()->field("subscribe_title")->label("Subscribe Title")->type("string");
-$setting->local()->field("subscribe_subtitle")->label("Subscribe Subtitle")->type("string");
 $setting->col1()->field('banner_image')->label('Banner Image')->type('image')->prop("accept", ['image/jpeg', 'image/png'])->prop("crop", true);
 $setting->col2()->field('assessment_image')->label('Assessment Image')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
 $setting->col2()->field('about_image')->label('About Image')->type('image')->prop("accept", ['image/jpeg', 'image/png']);

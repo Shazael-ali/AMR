@@ -39,18 +39,24 @@ function navMenu()
     return $menu;
 }
 
-function footerMenu1()
+function footer1()
 {
     $menu = [];
     return $menu;
 }
 
-function footerMenu2()
+function footer2()
 {
     $menu = [];
     return $menu;
 }
-function footerMenu3()
+function footer3()
+{
+    $menu = [];
+    return $menu;
+}
+
+function footer4()
 {
     $menu = [];
     return $menu;

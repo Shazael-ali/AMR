@@ -7,6 +7,8 @@ $setting = new Setting();
 $general = $setting->category("general")->label("General");
 $general->field("logo")->type("image")->label("Logo")->defaultValue("")->attribute("accept", "images/*");
 $general->field("footer_logo")->type("image")->label("Footer Logo")->defaultValue("")->attribute("accept", "images/*");
+$general->field("favicon")->type("image")->label("Favicon")->defaultValue("")->attribute("accept", "images/*");
+
 // $general->field("year")->type("string")->label("Year")->defaultValue("1987")->attribute("type", "number")->attribute("min", 0)->attribute("max", 9999);
 
 $social = $setting->category("social")->label("Social Media");
