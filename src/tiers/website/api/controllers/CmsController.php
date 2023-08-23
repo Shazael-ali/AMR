@@ -1,0 +1,177 @@
+<?php
+
+namespace app\tiers\website\api\controllers;
+
+use app\components\inherits\rest\Controller;
+use app\enums\ContentStatus;
+use app\models\Category;
+use app\models\Content;
+use app\models\Setting;
+use yii\data\ActiveDataProvider;
+use yii\db\Expression;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Json;
+
+class CmsController extends Controller
+{
+    public function actionContent($id)
+    {
+        if (is_string($id)) {
+            $id = Setting::reference($id)?->value ?? $id;
+        }
+
+        return Content::find()->where(['content.id' => $id, 'content_local.language' => language()])->joinWith(['local'], false, 'INNER JOIN')->one()?->toArray([], ['local'], true) ?? null;
+    }
+
+    public function actionContents($type)
+    {
+        $query = Content::find()->where(['content.type' => $type, 'content_local.language' => language()])->joinWith(['local'], false, 'INNER JOIN')->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_ASC]);
+
+        return \createObject([
+            'class' => ActiveDataProvider::class,
+            'query' => $query,
+        ]);
+    }
+
+    public function actionSearch($keyword, $type = null)
+    {
+        $query = Content::find()->where(['content_local.language' => language()])->andWhere(new Expression('content_local.plain_text like :keyword OR content_local.title like :keyword OR content_local.excerpt like :keyword', [':keyword' => "%$keyword%"]))->joinWith(['local'], false, 'INNER JOIN')->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_ASC]);
+        if ($type) {
+            $query = $query->andWhere(['content.type' => $type]);
+        }
+
+        return \createObject([
+            'class' => ActiveDataProvider::class,
+            'query' => $query,
+        ]);
+    }
+
+    //custom apis...
+
+    public function actionProjects($country, $category = null, $page = 1, $pageSize = 6)
+    {
+
+        $limit = $pageSize;
+        $offset = ($page - 1) * $pageSize;
+
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->innerJoin('content_category', 'content.id = content_category.content_id')
+            ->where([
+                'content.type' => 'global-projects',
+                'content_local.language' => language(),
+                'content_category.category_id' => $country,
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+        if ($category) {
+            $query->innerJoin('content_category cat', 'content.id = cat.content_id');
+            $query->andWhere(['cat.category_id' => $category]);
+        }
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+        $projectsCount = $query->count();
+        $query->offset($offset)->limit($limit);
+        $projects =  $query->all();
+        $isThereMore = ($projectsCount - ($pageSize * $page)) > 0  ? true : false;
+
+        return [
+            'projects' => $projects,
+            'isThereMore' => $isThereMore,
+        ];
+    }
+
+    public function actionServices($id)
+    {
+
+        return Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->innerJoin('content_category', 'content.id = content_category.content_id')
+            ->where([
+                'content.type' => 'services',
+                'content_local.language' => language(),
+                'content_category.category_id' => $id,
+                'content.status' => ContentStatus::ACTIVE->value
+            ])->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC])->all();
+    }
+
+
+    public function actionBlogs($category = null, $offset = 0, $pageSize = 6)
+    {
+        $limit = $pageSize;
+
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->innerJoin('content_category', 'content.id = content_category.content_id')
+            ->where([
+                'content.type' => 'blogs',
+                'content_local.language' => language(),
+                'content_category.category_id' => $category,
+                'content.status' => ContentStatus::ACTIVE->value,
+            ]);
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+        $newsCount = $query->count();
+        $query->offset($offset)->limit($limit);
+        $blogs =  $query->all();
+        $isThereMore = ($newsCount - ($offset + $pageSize)) > 0  ? true : false;
+
+        return [
+            'blogs' => $blogs,
+            'isThereMore' => $isThereMore,
+        ];
+    }
+
+    public function actionProjectsCategories()
+    {
+        $refrenceCategoreis = Setting::reference("cms.categories.global-projects.categories");
+        $categoriesParent = Category::findOne($refrenceCategoreis->value);
+        $projectCategories = $categoriesParent->children;
+        $categories = array_values(ArrayHelper::map($projectCategories, 'id', function ($row) {
+            return $row->toArray([], ['local']);
+        }));
+
+        return $categories;
+    }
+
+
+    public function actionServiceProjects($service, $category = null)
+    {
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->innerJoin('content_category', 'content.id = content_category.content_id')
+            ->where([
+                'content.type' => 'global-projects',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+        if ($category) {
+            $query->innerJoin('content_category cat', 'content.id = cat.content_id');
+            $query->andWhere(['cat.category_id' => $category]);
+        }
+        $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.service\')' => $service]);
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+        $allProjects =  $query->all();
+
+        return  $allProjects;
+    }
+
+    public function actionReports($category = null)
+    {
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->innerJoin('content_category', 'content.id = content_category.content_id')
+            ->where([
+                'content.type' => 'reports',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+        $query->innerJoin('content_category cat', 'content.id = cat.content_id');
+        $query->andWhere(['cat.category_id' => $category]);
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+        $reports =  $query->all();
+
+        return  $reports;
+    }
+}
