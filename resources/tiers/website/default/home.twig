@@ -1,2 +1,106 @@
 {{ "Home" | title }}
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
+
+{% content "cms.contents.default.home" %}
+
+<section class="home-banner">
+	<img src="{{content.model.attrs.banner_image.url}}" alt="amr">
+	<div class="container">
+		<div class="cont">
+			<h1>{{content.model.local.banner_title}}</h1>
+
+			{# {{"website/search" | vue({categories: categories})}} #}
+			<div class="feet">
+				<p>
+					<b>Need help?</b>
+					We are happy to support</p>
+				<a href="{{ '/default/contact' | url}}">Contact Us</a>
+			</div>
+		</div>
+	</div>
+</section>
+{# 
+<section class="section-listings">
+	<div class="container">
+		{{"website/swiper" | vue}}
+	</div>
+</section> #}
+
+
+<section class="assessment-section">
+	<div class="container">
+		<div class="row">
+			<div class="head">
+				<h1>{{content.model.local.assessment_title}}</h1>
+				<p>{{ content.model.local.assessment_light_text }}</p>
+			</div>
+			<div class="col col-12 col-md-6">
+				<div class="img gradiant">
+					<img src="{{content.model.attrs.assessment_image.url}}" alt="">
+				</div>
+			</div>
+			<div class="col col-12 col-md-6">
+				<div class="cont">
+					<p>{{ content.model.local.assessment_description | nl2br }}</p>
+					{{"website/AssessmentForm" | vue}}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="insights-section">
+	<div class="container">
+		<div class="row">
+			<div class="head">
+				<h1>{{content.model.local.insights_title}}</h1>
+				<p>{{ content.model.local.insights_light_text }}</p>
+			</div>
+			<div class="row">
+				{% contents type="blogs" limit="3"  %}
+				{% for content in contents %}
+
+					<div class="col col-12 col-md-4">
+						<div class="cont gradiant-black">
+							<div class="img">
+								<img src="{{content.attrs.thumbnail.url}}" alt="amr">
+							</div>
+							<div class="text">
+								<h3>{{content.local.attrs.date}}</h3>
+								<h2>{{content.local.title}}</h2>
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+				{% endcontents %}
+			</div>
+		</div>
+	</div>
+</section>
+<section class="about-section">
+	<div class="container">
+		<div class="row">
+			<div class="head">
+				<h1>{{content.model.local.about_title}}</h1>
+				<p>{{ content.model.local.about_light_text }}</p>
+			</div>
+			<div class="col col-12 col-md-6">
+				<div class="cont">
+					<p>{{ content.model.local.about_description | nl2br }}</p>
+					<a href="">READ MORE</a>
+				</div>
+			</div>
+			<div class="col col-12 col-md-6">
+				<div class="img gradiant">
+					<img src="{{content.model.attrs.about_image.url}}" alt="">
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="partners-section">
+	<div class="container">
+		{{"website/Partners" | vue({images:content.model.attrs.partners, default:content.model.local})}}
+	</div>
+</section>
+{% endcontent %}

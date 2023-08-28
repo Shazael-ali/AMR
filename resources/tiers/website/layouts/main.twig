@@ -40,9 +40,10 @@
 				<div class="row">
 					<div class="col col-12 col-md-6">
 						<h1>Subscribe for our newsletter</h1>
-						<p>> Stay tuned for our weekly newsletter for market updates</p>
+						<p>
+							Stay tuned for our weekly newsletter for market updates</p>
 					</div>
-					<div class="col col-12 col-md-6">
+					<div class="col col-12 col-md-6 ">
 						{{"website/subscribe" | vue}}
 					</div>
 				</div>
@@ -51,12 +52,12 @@
 		<section class="footer-body">
 			<div class="container">
 				<div class="row first-row">
-					<div class="logo col-12 col-md-4">
+					<div class="col-logo col-12 col-md-4">
 						<div class="cont">
 							<div class="logo">
-								<img src="" alt="">
+								<img src="{{ "general.footer_logo" | setting | at('url') }}" alt="">
 							</div>
-							<div class="socila-medias">
+							<div class="social-medias">
 								<div class="facebook"></div>
 								<div class="instagram"></div>
 								<div class="linkedin"></div>
@@ -67,22 +68,34 @@
 					</div>
 					<div class="col-12 col-md-8">
 						<div class="row row-menus">
-							<div class="col-6 col-lg-4">
-								{{"website/menu#footer1" | vue({list: footer1(),location:'footer'})}}
+							<div class="col-6 col-lg-3">
+								<div class="cont">
+									<h3>Properties</h3>
+									{{"website/menu#footer1" | vue({list: footer1(),location:'footer'})}}
+								</div>
 							</div>
-							<div class="col-6 col-lg-4">
-								{{"website/menu#footer2" | vue({list: footer2(),location:'footer'})}}
+							<div class="col-6 col-lg-3">
+								<div class="cont">
+									<h3>Services</h3>
+									{{"website/menu#footer2" | vue({list: footer2(),location:'footer'})}}
+								</div>
 							</div>
-							<div class="col-6 col-lg-4">
-								{{"website/menu#footer3" | vue({list: footer3(),location:'footer'})}}
+							<div class="col-6 col-lg-3">
+								<div class="cont">
+									<h3>About</h3>
+									{{"website/menu#footer3" | vue({list: footer3(),location:'footer'})}}
+								</div>
 							</div>
-							<div class="col-6 col-lg-4">
-								{{"website/menu#footer4" | vue({list: footer4(),location:'footer'})}}
+							<div class="col-6 col-lg-3">
+								<div class="cont">
+									<h3>Our Office</h3>
+									{{"website/menu#footer4" | vue({list: footer4(),location:'footer'})}}
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="row second-row">
+				<div class="second-row">
 					<p>All rights Reserved. A.M.R Properties 2023</p>
 					<p>Powered by
 						<a href="https://codendot.com">Codendot.</a>

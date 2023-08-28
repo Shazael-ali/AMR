@@ -2,9 +2,9 @@
 
 @layer layout {
     @import "layouts/main-layout";
-    // @import "sections/footer";
+    @import "sections/footer";
     @import "sections/header";
     @import "sections/page-loader";
     @import "sections/sidemenu";
-
+    @import "templates/home";
 }

@@ -1,305 +1,335 @@
 .footer-wrapper {
     margin-top: auto;
     z-index: 2;
-    background-color: $white;
     transition: 1s;
     filter: unset;
-    border-top: 1px solid #F0F2F7;
 
     &.blur {
         filter: blur(4px);
     }
 
-    .container {
-        .first-row {
-            padding: 5.5rem 0;
+    .footer-subscribe {
+        background-color: $gray;
+        padding: 6rem 0;
 
-            .col {
-                display: flex;
-
-
-                .cont-1 {
+        .container {
+            .row {
+                .col {
                     display: flex;
                     flex-direction: column;
-                    justify-content: space-between;
-
-                    .logo-white {
-                        width: 28rem;
-
-                        img {
-                            width: 100%;
-                            object-fit: contain;
-                        }
-                    }
-
-                    .email {
-                        display: flex;
-                        align-items: center;
-
-                        a {
-                            width: fit-content;
-                            font-size: 2rem;
-                            font-weight: 500;
-                            color: $green;
-                        }
-
-                        @include sm() {
-                            margin: 3rem 0;
-                        }
-                    }
-
-                    .social-media {
-                        display: flex;
-
-                        a {
-                            display: flex;
-
-                            &:not(:first-child) {
-                                margin-left: 5rem;
-                            }
-
-                        }
-
-                        .facebook {
-                            &::before {
-                                content: "";
-                                width: 3.5rem;
-                                height: 3.5rem;
-                                display: block;
-                                background: url('#{$imagesPath}/icon-facebook.svg') no-repeat center;
-                                background-size: contain;
-                                position: relative;
-                            }
-                        }
-
-                        .linkedin {
-                            &::before {
-                                content: "";
-                                width: 3.5rem;
-                                height: 3.5rem;
-                                display: block;
-                                background: url('#{$imagesPath}/icon-linkedin-green.svg') no-repeat center;
-                                background-size: contain;
-                                position: relative;
-                            }
-                        }
-
-                        .twitter {
-                            &::before {
-                                content: "";
-                                width: 3.5rem;
-                                height: 3.5rem;
-                                display: block;
-                                background: url('#{$imagesPath}/icon-twitter-green.svg') no-repeat center;
-                                background-size: contain;
-                                position: relative;
-                            }
-                        }
-
-                        @include sm() {
-                            a {
-                                width: 4rem;
-                                height: 4rem;
-
-                            }
-
-                        }
-                    }
-
-
-                }
-
-                .cont {
-                    height: 100%;
 
                     h1 {
-                        font-size: 2.4rem;
-                        font-weight: 700;
-                        color: $green;
-                        margin-bottom: 4rem;
+                        font-size: 2.2rem;
+                        font-weight: 600;
+                        line-height: 1.2;
                     }
-                }
 
-                .cont-2 {
-                    width: 95%;
-                    margin-left: auto;
+                    p {
+                        font-size: 1.6rem;
+                        color: $gray-font;
+                        line-height: 1.2;
+                        margin-top: 1.5rem;
+                    }
 
-                    .row {
-                        .menu-colon {
-                            .container-menu {
-                                margin-left: auto;
-                                z-index: 900;
+                    #subscribe {
+                        .form-body {
+                            form {
+                                .row {
+                                    .field {
+                                        display: flex;
 
-                                ul {
-                                    display: flex;
-                                    flex-direction: column;
+                                        .field-wrapper-email {
+                                            width: 100%;
 
-                                    li {
-                                        a {
-                                            font-size: 1.8rem;
-                                            font-weight: 500;
-                                            color: $green;
-                                            position: relative;
+                                            .form-control {
+                                                font-size: 1.6rem;
+                                                font-style: italic;
+                                                color: $gray-font-2;
+                                                border-radius: 20px;
+                                                background-color: transparent;
+                                                width: 95%;
+                                                padding: 2rem 3rem;
+                                            }
 
-
+                                            .invalid-feedback {
+                                                font-size: 1.6rem;
+                                            }
                                         }
 
-                                        &:not(:first-child) {
-                                            margin-top: 2rem;
+                                        button {
+                                            width: 90%;
+                                            height: fit-content;
+                                            margin-left: auto;
+                                            background-color: $black;
+                                            color: $white;
+                                            border-radius: 10px;
+                                            font-size: 2rem;
+                                            font-weight: 500;
+                                            text-transform: uppercase;
+                                            padding: 1.4rem 3rem;
                                         }
 
 
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    &:first-child {
+                        padding-right: 10%;
+
+                    }
+
+                    @include sm() {
+                        &:not(:first-child) {
+                            margin-top: 5rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .footer-body {
+        .container {
+            .first-row {
+                padding-top: 6rem;
+
+                .col-logo {
+                    display: flex;
+
+                    .cont {
+                        width: 30%;
+                        display: flex;
+                        flex-direction: column;
+
+                        .logo {
+                            width: 100%;
+
+                            img {
+                                width: 100%;
+                                object-fit: contain;
+                            }
+                        }
+
+                        .social-medias {
+                            display: flex;
+                            align-self: center;
+                            justify-content: space-between;
+                            margin-top: 2rem;
+                            width: 100%;
+
+                            div {
+
+                                &::before {
+                                    content: "";
+                                    width: 2.2rem;
+                                    height: 2.2rem;
+                                    display: block;
+                                    position: relative;
+                                }
+
+                                &.facebook {
+                                    &::before {
+                                        background: url("#{$imagesPath}/icon-facebook.svg") no-repeat center;
+                                        background-size: contain;
+
+                                    }
+                                }
+
+                                &.instagram {
+                                    &::before {
+                                        background: url("#{$imagesPath}/icon-instagram.svg") no-repeat center;
+                                        background-size: contain;
+
+                                    }
+                                }
+
+                                &.linkedin {
+                                    &::before {
+                                        background: url("#{$imagesPath}/icon-linkedin.svg") no-repeat center;
+                                        background-size: contain;
+
+                                    }
+                                }
+
+                                &.tiktok {
+                                    &::before {
+                                        background: url("#{$imagesPath}/icon-tiktok.svg") no-repeat center;
+                                        background-size: contain;
+
+                                    }
+                                }
+
+                                &.twitter {
+                                    &::before {
+                                        background: url("#{$imagesPath}/icon-twitter.svg") no-repeat center;
+                                        background-size: contain;
+
+                                    }
+                                }
 
                             }
+                        }
+
+                        @include md() {
+                            width: 40%;
                         }
                     }
 
                     @include sm() {
-                        width: 100%;
-                        margin-top: 4.5rem;
-                    }
-                }
+                        &:first-child {
+                            margin-bottom: 6rem;
 
-                .cont-3 {
-                    width: 90%;
-                    margin-left: auto;
-
-                    .row {
-                        .address-colon {
-                            display: flex;
-
-                            .bills {
-                                background-color: $primary;
-                                color: $white;
-                                font-size: 2rem;
-                                font-weight: 700;
-                                padding: .8rem 1.8rem;
-                                border-radius: 20px;
-                                height: fit-content;
-                                display: flex;
-                                align-items: center;
-
-                                &::after {
-                                    content: '';
-                                    display: block;
-                                    width: 1.8rem;
-                                    height: 1.8rem;
-                                    position: relative;
-                                    margin-left: 1rem;
-                                    background: url("#{$images}/arrow-white.svg") no-repeat center;
-                                    background-position: center;
-                                    background-size: contain;
-                                    transition: .5s;
-                                }
-
-                                &:hover {
-                                    &::after {
-                                        transform: translate(50%, -50%);
-                                        opacity: 0;
-                                    }
-                                }
-                            }
-
-                            .ico {
-                                width: 2rem;
-                                height: 2rem;
-                                margin-right: .7rem;
-
-                                img {
-                                    width: 100%;
-                                    object-fit: cover;
-                                    object-position: center;
-                                }
-                            }
-
-                            .location {
-                                width: calc(97% - 2rem);
-                                display: flex;
-                                flex-direction: column;
-
-                                h2 {
-                                    font-size: 2rem;
-                                    font-weight: 600;
-                                    color: $green;
-                                    line-height: 1;
-                                }
-
-                                a {
-                                    width: 95%;
-                                    font-size: 1.6rem;
-                                    margin-top: 1rem;
-                                    color: $green;
-                                    line-height: 1.2;
-                                }
-
-
-                            }
-
-                            &:not(:nth-child(-n+2)) {
-                                margin-top: 3rem;
-                            }
-
-                            @include sm() {
-                                .ico {
-                                    width: 3rem;
-                                    height: 3rem;
-                                }
-
-                                .location {
-                                    width: calc(98% - 3rem);
-
-                                }
-
-                                &:not(:nth-child(-n+2)) {
-                                    margin-top: 3.5rem;
-                                }
+                            .cont {
+                                width: 30%;
+                                margin: auto;
                             }
                         }
                     }
+                }
 
-                    @include md() {
-                        width: 100%;
-                        margin-top: 4.5rem;
+                .row-menus {
+                    h3 {
+                        font-size: 2rem;
+                        font-weight: 700;
+                        list-style: 1.2;
+                        margin-bottom: 2rem;
+
+                        @include sm() {
+                            text-align: center;
+                        }
+                    }
+
+                    .footer-menu {
+                        .container-menu {
+                            .parent-menu {
+                                display: flex;
+                                flex-direction: column;
+                                margin: 0;
+
+                                .menu-item {
+                                    position: relative;
+                                    background: none;
+
+                                    a {
+                                        position: relative;
+                                        font-size: 1.8rem;
+                                        color: $gray-font;
+                                        width: fit-content;
+                                    }
+
+                                    &:not(:first-child) {
+                                        margin-top: 1.5rem;
+                                    }
+
+                                    @include sm() {
+                                        display: flex;
+
+                                        a {
+                                            margin: auto;
+                                            text-align: center;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+
+                    }
+
+                    .col-6 {
+                        display: flex;
+                        flex-direction: column;
+
+                        .cont {
+                            width: fit-content;
+                        }
+
+                        &:nth-child(2),
+                        &:nth-child(3) {
+                            .cont {
+                                margin: 0 auto;
+                            }
+                        }
+
+                        &:last-child {
+                            .cont {
+                                margin-left: auto;
+                            }
+                        }
+
+                        @include md() {
+
+                            &:nth-child(2),
+                            &:nth-child(3) {
+                                .cont {
+                                    margin: 0;
+                                }
+                            }
+
+                            &:last-child {
+                                .cont {
+                                    margin-left: 0;
+                                }
+                            }
+
+                            &:not(:nth-child(-n+2)) {
+                                margin-top: 6rem;
+                            }
+
+
+                        }
+
+                        @include sm() {
+                            .cont {
+                                margin: 0 auto;
+                            }
+
+                            &:nth-child(2),
+                            &:nth-child(3) {
+                                .cont {
+                                    margin: 0 auto;
+                                }
+                            }
+
+                            &:last-child {
+                                .cont {
+                                    margin: 0 auto;
+                                }
+                            }
+
+                        }
                     }
                 }
             }
 
-
-        }
-
-        .second-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 3rem 0;
-            border-top: 1px solid #C2C5C8;
-
-            p {
-                font-size: 2rem;
-                color: $green;
-                width: fit-content;
-
-                a {
-                    color: $green;
-                    font-weight: 600;
-                }
-            }
-
-            @include sm() {
-                flex-direction: column;
-                justify-content: unset;
+            .second-row {
+                padding-bottom: 3.5rem;
+                display: flex;
+                justify-content: space-between;
+                margin-top: 4.5rem;
 
                 p {
-                    margin: auto;
-                    text-align: center;
+                    width: fit-content;
+                    font-size: 1.8rem;
+                    color: $gray-font-2;
+                }
 
-                    &:last-child {
-                        margin-top: 1.5rem;
+                @include sm() {
+                    flex-direction: column;
+                    align-items: center;
+
+                    p {
+                        text-align: center;
+
+                        &:last-child {
+                            margin-top: 2rem;
+                        }
                     }
                 }
             }
         }
-
     }
 }

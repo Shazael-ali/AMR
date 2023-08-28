@@ -33,7 +33,7 @@ newModel()
                     <StringInput noLabel :field="model?.email" :placeholder="model.email.label"></StringInput>
                 </div>
                 <div class="field col-3">
-                    <Button ref="buttonElt" :text="''" :loading-text="'SENDING...'">Submit</Button>
+                    <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Submit</Button>
                 </div>
             </div>
         </form>
