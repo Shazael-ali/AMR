@@ -67,7 +67,7 @@ newModel()
             </div>
             <div class="feet">
                 <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Submit</Button>
-                <span>By clicking Submit, you agree to our Terms & Privacy Policy.</span>
+                <span class="txt">By clicking Submit, you agree to our Terms & Privacy Policy.</span>
             </div>
         </form>
     </div>

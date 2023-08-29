@@ -293,9 +293,10 @@
                                             font-weight: 500;
                                             text-transform: uppercase;
                                             padding: 1.4rem 3rem;
+                                            transition: .5s;
                                         }
 
-                                        span {
+                                        .txt {
                                             font-size: 1.5rem;
                                             color: $gray-font;
                                             margin-left: 2rem;
@@ -305,12 +306,25 @@
                             }
                         }
                     }
+
+                    @include sm() {
+
+                        .cont,
+                        .img {
+                            width: 100%;
+                        }
+
+                        &:last-child {
+                            margin-top: 4.5rem;
+                        }
+                    }
+
                 }
             }
 
             @include xs() {
                 padding: 4rem 5%;
-
+                border-radius: unset;
             }
         }
     }
