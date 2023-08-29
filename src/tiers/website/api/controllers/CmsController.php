@@ -48,6 +48,25 @@ class CmsController extends Controller
 
     //custom apis...
 
+    public function actionLatestApartments($page = 1, $pageSize = 8)
+    {
+        $limit = $pageSize;
+        $offset = ($page - 1) * $pageSize;
+
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->where([
+                'content.type' => 'apartments',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+
+        $query->offset($offset)->limit($limit);
+        return  $query->all();
+    }
+
     public function actionProjects($country, $category = null, $page = 1, $pageSize = 6)
     {
 

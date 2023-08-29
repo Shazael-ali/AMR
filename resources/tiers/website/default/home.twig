@@ -8,7 +8,6 @@
 	<div class="container">
 		<div class="cont">
 			<h1>{{content.model.local.banner_title}}</h1>
-
 			{# {{"website/search" | vue({categories: categories})}} #}
 			<div class="feet">
 				<p>
@@ -19,13 +18,12 @@
 		</div>
 	</div>
 </section>
-{# 
-<section class="section-listings">
-	<div class="container">
-		{{"website/swiper" | vue}}
-	</div>
-</section> #}
 
+<section class="listings-section">
+	<div class="container">
+		{{"website/LatestListings" | vue({default:content.model.local})}}
+	</div>
+</section>
 
 <section class="assessment-section">
 	<div class="container">

@@ -149,6 +149,9 @@ class Content extends \app\components\inherits\db\ActiveRecord
         $list['url'] = function () {
             return $this->url;
         };
+        $list['local'] = function () {
+            return $this->local;
+        };
 
         $list['typeUrl'] = function () {
             return $this->typeUrl;

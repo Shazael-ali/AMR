@@ -33,19 +33,6 @@
             border-radius: 20px;
 
         }
-
-        &::before {
-            position: absolute;
-            content: '';
-            display: block;
-            z-index: -1;
-            width: 353%;
-            height: 160vh;
-            top: -242%;
-            left: -100%;
-            background: url("#{$imagesPath}/menu-bg.svg") no-repeat center;
-            background-size: contain;
-        }
     }
 
     .offcanvas-body {
