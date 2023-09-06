@@ -17,27 +17,10 @@ class ContentsNode extends Node
 
     public function compile(Compiler $compiler)
     {
-        $sortKey = "id";
-        $sortWay = "ASC";
-        $orderBy = [];
-
-        if ($this->hasAttribute("sort")) {
-            $sorts = explode(",", $this->getAttribute("sort"));
-            foreach ($sorts as $sort) {
-                $sortWay = "ASC";
-                $sort = trim($sort);
-                if (str_starts_with($sort, "-")) {
-                    $sortWay = "DESC";
-                }
-                $sortKey = str_replace("-", "", $sort);
-                $orderBy[] = $sortKey . " " . $sortWay;
-            }
-        }
-
         $options = [
             "type" => $this->hasAttribute("type") ? $this->getAttribute("type") : null,
             "limit" => $this->hasAttribute("limit") ? $this->getAttribute("limit") : 20,
-            "sort" => implode(",", $orderBy),
+            "sort" => $this->hasAttribute("sort") ? $this->getAttribute("sort") : null,
             "category" => $this->hasAttribute("category") ? $this->getAttribute("category") : null,
         ];
 
@@ -59,10 +42,11 @@ class ContentsNode extends Node
                 },
             ], true, "INNER JOIN");
         ');
+
         if ($options["sort"]) {
-            $compiler->write('$query->orderBy("');
+            $compiler->write('$query->sort(');
             $compileExpression($compiler, $options["sort"]);
-            $compiler->write('");');
+            $compiler->write(');');
         }
 
         if ($options["limit"]) {
@@ -89,7 +73,27 @@ class ContentsNode extends Node
             $compileExpression($compiler, $options["category"]);
             $compiler->write(']);');
         }
+
         $compiler->write('
+            $maxQuery = clone $query;
+        ');
+
+        if ($options["category"]) {
+            $compiler->write('
+                $maxQuery->select("MAX(content.updated_at,categories.updated_at)");
+            ');
+        } else {
+            $compiler->write('
+                $maxQuery->select("MAX(content.updated_at)");
+            ');
+        }
+
+        $compiler->write('
+            $dependency = createObject([
+                "class" => "yii\caching\DbDependency",
+                "sql" => sql($maxQuery),
+            ]);
+            $query->cache(true, $dependency);
             $context["sql"] = sql($query);
             $context["contents"] = $query->all();
         ');

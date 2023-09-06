@@ -1,0 +1,35 @@
+{{ "Property Management" | title }}
+{{ seo('property-management-' ~ language(), this.title, "", [], true) }}
+
+<section class="amr-banner">
+    <img src="{{default.attrs.banner_image.url}}" alt="amr">
+    <div class="container">
+        <div class="cont">
+            <h1>{{default.local.banner_title}}</h1>
+            <p>{{default.local.banner_subtitle | nl2br}}</p>
+        </div>
+    </div>
+</section>
+<section class="head-section">
+    <div class="container">
+        <h1>{{default.local.head_title}}</h1>
+        <p>{{default.local.head_subtitle | nl2br}}</p>
+    </div>
+</section>
+
+<section class="first-section">
+    <div class="container-start">
+        <div class="row">
+            <div class="col col-12 col-md-8">
+                <div class="cont">
+                    <p>{{default.local.section1_text | nl2br}}</p>
+                </div>
+            </div>
+            <div class="col col-12 col-md-4">
+                <div class="img gradiant">
+                    <img src="{{default.attrs.section1_image.url}}" alt="amr">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

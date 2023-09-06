@@ -1,48 +1,62 @@
-.lavajet-banner {
+.amr-banner {
     position: relative;
-    height: 600px;
 
     img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        position: relative;
-        z-index: 0;
+        object-position: center;
     }
 
     .container {
+        display: flex;
         position: absolute;
         z-index: 2;
-        top: 75%;
+        top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
 
-        h1 {
-            color: $white;
-            font-size: 5rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            line-height: 1.2;
+        .cont {
+            width: 60%;
+            margin: auto;
+
+            h1 {
+                text-align: center;
+                font-size: 4.5rem;
+                font-weight: 600;
+                color: $white;
+            }
+
+            p {
+                font-size: 3rem;
+                color: $white;
+                text-align: center;
+                margin-top: 3rem;
+            }
         }
     }
 
-    // &::before {
-    //     content: '';
-    //     z-index: 1;
-    //     position: absolute;
-    //     left: 0;
-    //     top: 0;
-    //     width: 100%;
-    //     height: 100%;
-    //     background-color: #072d0d69;
-    //     display: block;
-    // }
+    &::before {
+        content: '';
+        z-index: 1;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #3c3c3c36;
+        display: block;
+    }
+
 
     @include sm() {
-        height: 250px;
 
         .container {
-            top: 70%;
+            .cont {
+                width: 100%;
+            }
         }
+
+        height: 500px;
     }
 }

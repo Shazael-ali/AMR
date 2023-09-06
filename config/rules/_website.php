@@ -2,7 +2,11 @@
 
 return [
     'home' => '/default/index',
-    'rent' => '/default/rent',
+    'about' => '/default/about',
+    'team' => '/default/our-team',
+    'property-management' => '/default/property-management',
+
+
     // [
     //     "route" => "/default/content",
     //     "pattern" => "About",

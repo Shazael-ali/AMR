@@ -2,7 +2,8 @@ $dark: #313133;
 $gray: #f5f5f5;
 $white: #ffffff;
 $black: #000000;
-$light-blue:#D7E6ED;
+$light-black: #3C3C3C;
+$light-blue: #D7E6ED;
 
 $primary: #222a5d;
 $info: #388ac8;
@@ -17,7 +18,7 @@ $red: $danger;
 $orange: #fc4f00;
 
 //  Gray
-$gray-font:#808080;
+$gray-font: #808080;
 $gray-font-2: #3C3C3C;
 $gray-font-3: #afafaf;
 //  ───────────────────────────────────
@@ -377,16 +378,16 @@ $color-spectrum: 9;
 
 $color-list: (
   $gray-list: "gray",
-  $red-list: "red",
-  $pink-list: "pink",
-  $grape-list: "grape",
-  $violet-list: "violet",
-  $indigo-list: "indigo",
-  $blue-list: "blue",
-  $cyan-list: "cyan",
-  $teal-list: "teal",
-  $green-list: "green",
-  $lime-list: "lime",
-  $yellow-list: "yellow",
-  $orange-list: "orange"
-);
+    $red-list: "red",
+      $pink-list: "pink",
+        $grape-list: "grape",
+          $violet-list: "violet",
+            $indigo-list: "indigo",
+              $blue-list: "blue",
+                $cyan-list: "cyan",
+                  $teal-list: "teal",
+                    $green-list: "green",
+                      $lime-list: "lime",
+                        $yellow-list: "yellow",
+                          $orange-list: "orange"
+                          );

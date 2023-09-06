@@ -16,6 +16,44 @@ class DefaultController extends Controller
     {
         return $this->render("home.twig");
     }
+
+    public function actionAbout()
+    {
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.about"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.about', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+
+        return $this->render("about.twig", ['default' => $default]);
+    }
+
+
+    public function actionOurTeam()
+    {
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.team"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.team', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+
+        return $this->render("team.twig", ['default' => $default]);
+    }
+
+    public function actionPropertyManagement()
+    {
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.management"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.management', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+
+        return $this->render("property-management.twig", ['default' => $default]);
+    }
+
     public function actionRent()
     {
         return $this->render("home.twig");

@@ -16,6 +16,9 @@ return [
     [
         'name' => 'blogs',
         'label' => 'Blogs',
+    ],   [
+        'name' => 'team',
+        'label' => 'Team',
     ],
     [
         'name' => 'default',

@@ -2,7 +2,7 @@
     z-index: 3;
     padding: 1.8rem 0;
     position: sticky;
-    background-color: $light-blue;
+    background-color: $white;
     top: 0;
     left: 0;
     width: 100%;
@@ -24,14 +24,16 @@
                 .logo {
                     width: 170px;
 
-                    img{
+                    img {
                         width: 100%;
                         object-fit: contain;
-                        
+
                     }
+
                     @include lg() {
                         width: 160px;
                     }
+
                     @include sm() {
                         width: 150px;
                     }
@@ -195,6 +197,7 @@
                     @include lg() {
                         font-size: 1.6rem;
                     }
+
                     @include sm() {
                         font-size: 1.8rem;
                     }
@@ -214,7 +217,7 @@
                     background-color: transparent;
                     border: 1px solid $black;
 
-                    
+
                 }
 
                 @include md() {
@@ -293,4 +296,10 @@
         padding: 1.2rem 0;
     }
 
+}
+
+.route-default-index {
+    .header-wrapper {
+        background-color: $light-blue;
+    }
 }

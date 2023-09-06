@@ -72,7 +72,14 @@
 
 
         @include sm() {
-            height: 600px;
+
+            .container {
+                .cont {
+                    width: 100%;
+                }
+            }
+
+            height: 500px;
         }
     }
 

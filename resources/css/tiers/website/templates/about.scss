@@ -1,0 +1,513 @@
+.route-default-about {
+
+    .head-section {
+        padding: 8rem 0;
+
+        .container {
+            padding: 0 5%;
+            display: flex;
+            flex-direction: column;
+
+            h1 {
+                font-size: 3.2rem;
+                font-weight: 700;
+                text-align: center;
+                margin: auto;
+                width: fit-content;
+                color: $light-black;
+
+            }
+
+            p {
+                font-size: 2.2rem;
+                font-weight: 300;
+                text-align: center;
+                width: fit-content;
+                line-height: 1.3;
+                margin: auto;
+                margin-top: 3.5rem;
+                color: $light-black;
+
+            }
+        }
+    }
+
+    .mission-section {
+        .container-start {
+            .row {
+                .col {
+                    display: flex;
+
+                    .cont {
+                        margin: auto 20% auto auto;
+                        width: 55%;
+
+                        h2 {
+                            font-size: 3.5rem;
+                            font-weight: 500;
+                            line-height: 1;
+                            display: flex;
+                            flex-direction: column;
+                            color: $light-black;
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                width: 8rem;
+                                height: 8rem;
+                                position: relative;
+                                margin-bottom: 1.5rem;
+                                background: url("#{$imagesPath}/icon-mission.svg") no-repeat center;
+                                background-position: center;
+                                background-size: contain;
+                            }
+
+                            @include sm() {
+                                &::before {
+                                    width: 7rem;
+                                    height: 7rem;
+                                }
+                            }
+                        }
+
+                        p {
+                            font-size: 2.2rem;
+                            margin-top: 3rem;
+                            color: $light-black;
+
+                        }
+
+                        @include md() {
+                            width: 72%;
+                        }
+
+                        @include sm() {
+                            padding: 4rem 0;
+                        }
+                    }
+
+
+                    .img {
+                        width: 90%;
+                        margin: auto 0 0 auto;
+                        position: relative;
+
+                        img {
+                            width: 100%;
+                            object-fit: contain;
+                        }
+
+                        @include sm() {
+                            width: 80%;
+                            margin: auto;
+
+                        }
+                    }
+
+                    &:first-child {
+                        background-color: $gray;
+                        border-top-right-radius: 400px;
+                        border-bottom-right-radius: 400px;
+                    }
+
+                    @include sm() {
+                        &:not(:first-child) {
+                            margin-top: 6rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .vision-section {
+        margin-top: 12rem;
+
+        .container-end {
+            .row {
+                .col {
+                    display: flex;
+
+                    .cont {
+                        margin: auto auto auto 20%;
+                        width: 70%;
+
+                        h2 {
+                            font-size: 3.5rem;
+                            font-weight: 500;
+                            line-height: 1;
+                            display: flex;
+                            flex-direction: column;
+                            color: $light-black;
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                width: 8rem;
+                                height: 8rem;
+                                position: relative;
+                                margin-bottom: 1.5rem;
+                                background: url("#{$imagesPath}/icon-vision.svg") no-repeat center;
+                                background-position: center;
+                                background-size: contain;
+                            }
+
+                            @include sm() {
+                                &::before {
+                                    width: 7rem;
+                                    height: 7rem;
+                                }
+                            }
+                        }
+
+                        p {
+                            font-size: 2.2rem;
+                            margin-top: 3rem;
+                            color: $light-black;
+
+                        }
+
+                        @include md() {
+                            width: 72%;
+                        }
+
+                        @include sm() {
+                            padding: 4rem 0;
+                        }
+                    }
+
+
+                    .img {
+                        width: 90%;
+                        margin: auto auto 0 0;
+                        position: relative;
+
+                        img {
+                            width: 100%;
+                            object-fit: contain;
+                        }
+
+                        @include sm() {
+                            width: 80%;
+                            margin: auto;
+
+                        }
+                    }
+
+                    &:last-child {
+                        background-color: $gray;
+                        border-top-left-radius: 400px;
+                        border-bottom-left-radius: 400px;
+                    }
+
+
+                }
+
+                @include sm() {
+                    flex-direction: column-reverse;
+
+                    .col {
+                        &:first-child {
+                            margin-top: 6rem;
+                        }
+                    }
+
+                }
+            }
+        }
+
+        @include sm() {
+            margin-top: 8rem;
+        }
+    }
+
+    .values-section {
+        padding: 12rem 0 18rem;
+
+        .container {
+            display: flex;
+
+            .poly {
+                width: 50%;
+                position: relative;
+                margin: auto;
+                display: flex;
+                flex-direction: column-reverse;
+
+                img {
+                    width: 100%;
+                    object-fit: contain;
+                }
+
+                .items {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+
+                    .item {
+                        width: 50%;
+                        position: absolute;
+                        display: flex;
+                        flex-direction: column;
+
+                        h3 {
+                            font-size: 2.2rem;
+                            font-weight: 600;
+                            color: $light-black;
+                            line-height: 1;
+
+                        }
+
+                        p {
+                            color: $light-black;
+                            font-weight: 300;
+                            font-size: 2.2rem;
+                            line-height: 1.3;
+                            margin-top: 1.3rem;
+
+                        }
+
+                        &:nth-child(1) {
+                            top: 0;
+                            right: 100%;
+                            text-align: right;
+                        }
+
+                        &:nth-child(2) {
+                            top: 0;
+                            left: 100%;
+                            text-align: left;
+                        }
+
+                        &:nth-child(3) {
+                            bottom: 0;
+                            right: 100%;
+                            text-align: right;
+                        }
+
+                        &:nth-child(4) {
+                            bottom: 0;
+                            left: 100%;
+                            text-align: left;
+                        }
+
+                        &:nth-child(5) {
+                            width: 80%;
+                            top: 105%;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            text-align: center;
+                        }
+                    }
+
+                    @include sm() {
+                        position: relative;
+                        margin-bottom: 6rem;
+                        width: unset;
+                        height: unset;
+                        left: unset;
+                        top: unset;
+                        display: flex;
+                        flex-direction: column;
+
+                        .item {
+                            position: relative;
+
+                            width: 100%;
+
+                            &:nth-child(n) {
+                                left: 0;
+                                top: 0;
+                                right: 0;
+                                bottom: 0;
+                                text-align: left;
+                                transform: unset;
+                            }
+
+                            &:not(:first-child) {
+                                margin-top: 5rem;
+                            }
+                        }
+                    }
+                }
+
+                @include sm() {
+                    width: 100%;
+
+                    img {
+                        width: 80%;
+                        margin: auto;
+                    }
+                }
+            }
+        }
+
+        @include sm() {
+            padding: 8rem 0;
+        }
+    }
+
+    .brochure-section {
+        padding: 8rem 0;
+
+        .container {
+            .row {
+                position: relative;
+
+                .col {
+                    display: flex;
+
+                    .img {
+                        width: 90%;
+
+                        img {
+                            width: 100%;
+                            object-fit: contain;
+                        }
+                    }
+
+                    .cont {
+                        margin: auto;
+                        padding-right: 5%;
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+
+                        .text-1 {
+                            height: 50%;
+                            width: 100%;
+                            display: flex;
+
+                            p {
+                                font-size: 2.2rem;
+                                color: $black;
+                                margin: auto;
+                            }
+                        }
+
+                        .text-2 {
+                            height: 50%;
+                            width: 100%;
+                            display: flex;
+                            flex-direction: column;
+
+                            span {
+                                font-size: 2.2rem;
+                                color: $black;
+                                margin-top: auto;
+                            }
+
+                            a {
+                                margin-top: 1.5rem;
+                                margin-bottom: auto;
+                                display: flex;
+                                align-items: center;
+                                height: fit-content;
+                                width: fit-content;
+                                background-color: #000;
+                                color: #fff;
+                                border-radius: 10px;
+                                font-size: 2rem;
+                                font-weight: 500;
+                                text-transform: uppercase;
+                                padding: 1.2rem 5rem;
+
+                                &::before {
+                                    content: '';
+                                    display: block;
+                                    width: 3rem;
+                                    height: 3rem;
+                                    position: relative;
+                                    margin-right: 1.2rem;
+                                    background: url("#{$imagesPath}/icon-brochure.svg") no-repeat center;
+                                    background-position: center;
+                                    background-size: contain;
+                                    align-self: center;
+                                }
+                            }
+
+                        }
+
+
+
+
+                        @include sm() {
+                            padding-right: unset;
+                            width: 75%;
+                            text-align: center;
+                            margin: auto;
+
+                            .text-2 {
+                                a {
+                                    margin: auto;
+                                    margin-top: 3rem;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &::before {
+                    content: '';
+                    width: 100%;
+                    height: 50%;
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    z-index: -1;
+                    background-color: $gray;
+                    border-radius: 20px;
+                }
+            }
+        }
+
+        @include sm() {
+            padding: 0 0 8rem;
+        }
+    }
+
+    .amr-beyond {
+        margin-bottom: 8rem;
+
+        .container {
+            .row {
+                .col {
+                    display: flex;
+
+                    .cont {
+                        h2 {
+                            font-size: 3.5rem;
+                            font-weight: 500;
+                            color: $light-black;
+                            line-height: 1.3;
+                        }
+
+                        p {
+                            font-size: 2.2rem;
+                            color: $light-black;
+                            line-height: 1.3;
+                            margin-top: 4.5rem;
+                        }
+                    }
+
+                    .img {
+                        width: 95%;
+                        margin: auto 0 auto auto;
+
+                        img {
+                            width: 100%;
+                            object-fit: contain;
+                        }
+
+                        @include sm() {
+                            width: 100%;
+                            margin-top: 6rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

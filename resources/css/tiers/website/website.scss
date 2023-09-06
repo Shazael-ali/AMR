@@ -3,8 +3,12 @@
 @layer layout {
     @import "layouts/main-layout";
     @import "sections/footer";
+    @import "sections/banner";
     @import "sections/header";
     @import "sections/page-loader";
     @import "sections/sidemenu";
     @import "templates/home";
+    @import "templates/about";
+    @import "templates/team";
+    @import "templates/management";
 }

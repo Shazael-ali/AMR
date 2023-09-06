@@ -1,0 +1,109 @@
+{{ "About" | title }}
+{{ seo('about-' ~ language(), this.title, "", [], true) }}
+
+<section class="amr-banner">
+    <img src="{{default.attrs.banner_image.url}}" alt="amr">
+    <div class="container">
+        <div class="cont">
+            <h1>{{default.local.banner_title}}</h1>
+            <p>{{default.local.banner_subtitle | nl2br}}</p>
+        </div>
+    </div>
+</section>
+<section class="head-section">
+    <div class="container">
+        <h1>{{default.local.head_title}}</h1>
+        <p>{{default.local.head_subtitle | nl2br}}</p>
+    </div>
+</section>
+<section class="mission-section">
+    <div class="container-start">
+        <div class="row">
+            <div class="col col-12 col-md-8">
+                <div class="cont">
+                    <h2>{{default.local.mission_title}}</h2>
+                    <p>{{default.local.mission_description | nl2br}}</p>
+                </div>
+            </div>
+            <div class="col col-12 col-md-4">
+                <div class="img gradiant">
+                    <img src="{{default.attrs.mission_image.url}}" alt="amr">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="vision-section">
+    <div class="container-end">
+        <div class="row">
+            <div class="col col-12 col-md-4">
+                <div class="img gradiant">
+                    <img src="{{default.attrs.vision_image.url}}" alt="amr">
+                </div>
+            </div>
+            <div class="col col-12 col-md-8">
+                <div class="cont">
+                    <h2>{{default.local.mission_title}}</h2>
+                    <p>{{default.local.mission_description | nl2br}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="values-section">
+    <div class="container">
+        <div class="poly">
+            <img src="{{default.attrs.values_image.url}}" alt="">
+            <div class="items">
+                {% contents type="default.values" %}
+                {% for content in contents %}
+                <div class="item">
+                    <h3>{{content.local.attrs.value_title}}</h3>
+                    <p>{{content.local.attrs.Value_description | nl2br}}</p>
+                </div>
+                {% endfor %}
+                {% endcontents %}
+            </div>
+        </div>
+    </div>
+</section>
+<section class="brochure-section">
+    <div class="container">
+        <div class="row">
+            <div class="col col-12 col-md-6">
+                <div class="img">
+                    <img src="{{default.attrs.brochure_image.url}}" alt="amr">
+                </div>
+            </div>
+            <div class="col col-12 col-md-6">
+                <div class="cont">
+                    <div class="text-1">
+                        <p>Check out our company Profile PDF and keep it as your reference</p>
+                    </div>
+                    <div class="text-2">
+                        <span>Download our E-Brochure</span>
+                        <a href="{{default.attrs.brochure.url}}">Download Brochure</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="amr-beyond">
+    <div class="container">
+        <div class="row">
+            <div class="col col-12 col-md-6">
+                <div class="cont">
+                    <h2>{{default.local.attrs.amr_borders_title}}</h2>
+                    <p>{{default.local.attrs.amr_borders_description | nl2br}}</p>
+                </div>
+            </div>
+            <div class="col col-12 col-md-6">
+                <div class="img">
+                    <img src="{{default.attrs.map_image.url}}" alt="amr">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
