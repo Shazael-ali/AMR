@@ -24,7 +24,6 @@ const types: Item[] = [
 
 
 const send = () => {
-    console.log('testtttt');
 
     const data: any = model.value?.data
     buttonElt.value.start()

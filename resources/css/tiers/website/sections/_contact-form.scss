@@ -1,0 +1,182 @@
+.contact-form-section {
+    padding: 12rem 0;
+
+
+    .container {
+        background-color: $gray;
+        padding: 6rem 5rem;
+        border-radius: 20px;
+
+        p {
+            font-size: 3rem;
+            color: $light-black;
+        }
+
+        .form-body {
+            margin-top: 6rem;
+
+            form {
+                .row {
+                    .field {
+                        display: flex;
+
+                        .dark {
+                            width: 100%;
+
+                            .iti {
+                                width: 100%;
+
+                                .iti__flag-container {
+                                    .iti__country-list {
+                                        background-color: $white !important;
+
+                                        .iti__country-name {
+                                            font-size: 1.4rem !important;
+                                        }
+
+                                        .iti__dial-code {
+                                            font-size: 1.4rem !important;
+
+                                        }
+                                    }
+                                }
+
+                                .form-control {
+                                    padding-right: unset;
+                                    width: 100%;
+                                }
+                            }
+
+
+                        }
+
+                        .field-wrapper {
+                            width: 100%;
+
+                            .input-group {
+                                position: relative;
+
+                                &:has(select) {
+                                    cursor: pointer;
+
+                                    &::before {
+                                        content: '';
+                                        display: block;
+                                        position: absolute;
+                                        right: 3rem;
+                                        top: 50%;
+                                        transform: translateY(-50%);
+                                        background: url("#{$imagesPath}/icon-select.svg") no-repeat center;
+                                        background-position: center;
+                                        background-size: contain;
+                                        width: 1.5rem;
+                                        height: 1.5rem;
+                                        align-self: center;
+                                        margin: auto 0 auto auto;
+                                        z-index: 1;
+                                    }
+                                }
+
+
+
+
+                            }
+
+                            .form-control {
+                                font-size: 1.6rem;
+                                color: $gray-font;
+                                border-radius: 20px;
+                                background-color: $white;
+                                padding: 2rem 3rem;
+                                border: none;
+                            }
+
+                            .invalid-feedback {
+                                font-size: 1.6rem;
+                            }
+
+                            textarea {
+                                height: 15rem;
+                            }
+
+                            select {
+                                cursor: pointer;
+                            }
+                        }
+
+
+
+                        &:nth-child(-n+3) {
+                            .field-wrapper {
+                                width: 95%;
+                            }
+
+                        }
+
+                        &:not(:nth-child(-n+3)) {
+                            margin-top: 3rem;
+                        }
+
+
+                        &:nth-child(2) {
+                            .field-wrapper {
+                                margin: auto;
+                            }
+                        }
+
+                        &:nth-child(3) {
+                            .field-wrapper {
+                                margin-left: auto;
+                            }
+                        }
+
+                        @include sm() {
+                            &:nth-child(-n+3) {
+                                .field-wrapper {
+                                    width: 100%;
+                                }
+                            }
+
+
+
+                            &:not(:nth-child(-n+3)) {
+                                margin-top: unset;
+                            }
+
+                            &:not(:first-child) {
+                                margin-top: 4rem;
+                            }
+
+                        }
+                    }
+
+
+                }
+
+                .feet {
+                    margin-top: 3.5rem;
+                    display: flex;
+
+                    button {
+                        width: fit-content;
+                        height: fit-content;
+                        background-color: $black;
+                        color: $white;
+                        border-radius: 10px;
+                        font-size: 2rem;
+                        font-weight: 500;
+                        text-transform: uppercase;
+                        padding: 1.4rem 5rem;
+                        transition: .5s;
+                    }
+
+
+                }
+            }
+        }
+    }
+
+    @include sm() {
+        padding: 8rem 0;
+    }
+}

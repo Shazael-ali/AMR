@@ -15,6 +15,10 @@ export class ContactForm extends Model {
         return this.field("phoneNumber", 'Phone Number', this.initData?.phoneNumber ?? '')
     }
 
+    get language(): Field {
+        return this.field("language", 'language', this.initData?.language ?? '')
+    }
+
     get message(): Field {
         return this.field("message", 'Your Message', this.initData?.message ?? '')
     }
