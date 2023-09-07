@@ -16,7 +16,12 @@ return [
     [
         'name' => 'blogs',
         'label' => 'Blogs',
-    ],   [
+    ],
+    [
+        'name' => 'careers',
+        'label' => 'Careers',
+    ],
+    [
         'name' => 'team',
         'label' => 'Team',
     ],

@@ -42,6 +42,19 @@ class DefaultController extends Controller
         return $this->render("team.twig", ['default' => $default]);
     }
 
+    public function actionCareers()
+    {
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.career"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.career', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+
+        return $this->render("careers.twig", ['default' => $default]);
+    }
+
+
     public function actionPropertyManagement()
     {
         $dependency = createObject([
