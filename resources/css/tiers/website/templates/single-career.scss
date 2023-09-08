@@ -1,0 +1,112 @@
+.single-career {
+    .head {
+        .container {
+            .back {}
+
+            .breadcrumbs {
+                a {}
+
+                span {}
+            }
+        }
+    }
+
+    .job-headline {
+        .container {
+            .colon-1 {
+                h1 {}
+
+                p {}
+            }
+
+            .colon-2 {
+                .apply-button {}
+
+                p {}
+
+                .social-medias {
+                    display: flex;
+                    align-self: center;
+                    justify-content: space-between;
+                    margin-top: 2rem;
+                    width: 100%;
+
+                    a {
+                        display: block;
+
+                        &::before {
+                            content: "";
+                            width: 2.2rem;
+                            height: 2.2rem;
+                            display: block;
+                            position: relative;
+                        }
+
+                        &.facebook {
+                            &::before {
+                                background: url("#{$imagesPath}/icon-facebook.svg") no-repeat center;
+                                background-size: contain;
+
+                            }
+                        }
+
+                        &.instagram {
+                            &::before {
+                                background: url("#{$imagesPath}/icon-instagram.svg") no-repeat center;
+                                background-size: contain;
+
+                            }
+                        }
+
+                        &.linkedin {
+                            &::before {
+                                background: url("#{$imagesPath}/icon-linkedin.svg") no-repeat center;
+                                background-size: contain;
+
+                            }
+                        }
+
+                        &.tiktok {
+                            &::before {
+                                background: url("#{$imagesPath}/icon-tiktok.svg") no-repeat center;
+                                background-size: contain;
+
+                            }
+                        }
+
+                        &.twitter {
+                            &::before {
+                                background: url("#{$imagesPath}/icon-twitter.svg") no-repeat center;
+                                background-size: contain;
+
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+
+    .job-description {
+        .container {
+            background-color: red;
+
+            .editor-view-wrapper {
+
+                .editor-view {
+                    align-items: unset;
+                    padding: unset;
+                    width: unset;
+                    all: unset;
+
+                    .block {
+                        width: unset !important;
+                        all: unset;
+
+                    }
+                }
+            }
+        }
+    }
+}

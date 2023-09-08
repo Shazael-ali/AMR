@@ -36,6 +36,7 @@ const emit = defineEmits(["touch", "blur", "update", "remove", "view"]);
 
 const update = (image: any) => {
   items.value.push(image);
+  items.value = items.value.filter((tm) => tm)
   version.value++;
   emit("update", items.value, image);
 };

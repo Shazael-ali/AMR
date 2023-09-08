@@ -1,0 +1,36 @@
+<section class="head">
+    <div class="container">
+        <a class="back" href="">Back</a>
+        <div class="breadcrumbs">
+            <a href="{{ '/' | url}}">Home</a>
+            <span>></span>
+            <a href="{{ '/careers' | url}}">Join us</a>
+            <span>></span>
+            <a>Job Details</a>
+        </div>
+    </div>
+</section>
+<section class="job-headline">
+    <div class="container">
+        <div class="colon-1 col-12 col-md-8">
+            <h1>{{model.local.title}}</h1>
+            <p>{{model.local.attrs.listing_date}}</p>
+        </div>
+        <div class="colon-2 col-12 col-md-4">
+            <a class="apply-button" href="">Apply for Job</a>
+            <p>Share job with others</p>
+            <div class="social-medias">
+                <a href="" class="facebook"></a>
+                <a href="" class="insta"></a>
+                <a href="" class="li"></a>
+                <a href="" class="tiktok"></a>
+                <a href="" class="twitter"></a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="job-description">
+    <div class="container">
+        <web-view blocks="{{ model.local.blocks | json }}"></web-view>
+    </div>
+</section>

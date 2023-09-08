@@ -16,18 +16,19 @@
         <p>{{default.local.head_subtitle | nl2br}}</p>
     </div>
 </section>
-
 <section class="careers-section">
-    {% contents type="careers" sort="-position" %}
-    {% for content in contents %}
-    <div class="career">
-        <h3>{{content.local.title}}</h3>
-        <h4>{{content.local.attrs.features}}</h4>
-        <p>{{content.local.attrs.type_location}}</p>
-        <a href="{{content.url}}">
-            READ JOB DETAILS
-        </a>
+    <div class="container">
+        {% contents type="careers" sort="-position" %}
+        {% for content in contents %}
+        <div class="career">
+            <h3>{{content.local.title}}</h3>
+            <h4>{{content.local.attrs.features}}</h4>
+            <p>{{content.local.attrs.type_location}}</p>
+            <a href="{{content.url}}">
+                READ JOB DETAILS
+            </a>
+        </div>
+        {% endfor %}
+        {% endcontents %}
     </div>
-    {% endfor %}
-    {% endcontents %}
 </section>
