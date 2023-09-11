@@ -12,25 +12,40 @@
 </section>
 <section class="job-headline">
     <div class="container">
-        <div class="colon-1 col-12 col-md-8">
-            <h1>{{model.local.title}}</h1>
-            <p>{{model.local.attrs.listing_date}}</p>
-        </div>
-        <div class="colon-2 col-12 col-md-4">
-            <a class="apply-button" href="">Apply for Job</a>
-            <p>Share job with others</p>
-            <div class="social-medias">
-                <a href="" class="facebook"></a>
-                <a href="" class="insta"></a>
-                <a href="" class="li"></a>
-                <a href="" class="tiktok"></a>
-                <a href="" class="twitter"></a>
+        <div class="row">
+            <div class="colon-1 col-12 col-md-8">
+                <div class="cont">
+                    <h1>{{model.local.title}}</h1>
+                    <p>{{model.local.attrs.listing_date}}</p>
+                </div>
+            </div>
+            <div class="colon-2 col-12 col-md-4">
+                <a class="apply-button">Apply for Job</a>
+                <p>Share job with others</p>
+                <div class="social-medias">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2F{{currentUrl}}" class="facebook"
+                        target="_blank"></a>
+
+                    <a href="https://www.instagram.com/share?url={{currentUrl}}" class="insta" target="_blank"></a>
+
+                    <a href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2F{{currentUrl}}" class="li"
+                        target="_blank"></a>
+
+                    <a href="https://www.tiktok.com/share?url=https%3A%2F%2F{{currentUrl}}" class="tiktok"
+                        target="_blank"></a>
+
+                    <a href="https://twitter.com/share?url=https%3A%2F%2F{{currentUrl}}" class="twitter"
+                        target="_blank"></a>
+
+                </div>
             </div>
         </div>
+
     </div>
 </section>
 <section class="job-description">
     <div class="container">
-        <web-view blocks="{{ model.local.blocks | json }}"></web-view>
+        {{'website/UseBlocks' | vue({content:model.local.blocks})}}
     </div>
 </section>
+{{"website/CareerForm" | vue({position:model.local.title})}}

@@ -8,6 +8,7 @@ use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\Content;
 use app\models\Setting;
+use yii\helpers\Url;
 
 class DefaultController extends Controller
 {
@@ -50,8 +51,9 @@ class DefaultController extends Controller
         ]);
 
         $default = Content::find()->where(['type' => 'default.career', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+        $currentUrl = Url::to('', true);
 
-        return $this->render("careers.twig", ['default' => $default]);
+        return $this->render("careers.twig", ['default' => $default, 'currentUrl' => $currentUrl]);
     }
 
 

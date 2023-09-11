@@ -1,35 +1,148 @@
 .single-career {
+
+    .modal {
+        .modal-dialog {
+            .modal-content {
+                .modal-header {
+                    h5 {
+                        font-size: 2rem;
+                    }
+
+                    button {
+                        font-size: 2rem;
+                    }
+                }
+
+                .modal-footer {
+                    button {
+                        font-size: 2rem;
+                    }
+                }
+            }
+        }
+    }
+
     .head {
+        padding-top: 3.4rem;
+
         .container {
-            .back {}
+            display: flex;
+            align-items: center;
+
+            .back {
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                font-size: 1.6rem;
+                color: $black;
+                font-weight: 500;
+
+                &::before {
+                    content: "";
+                    width: 1.8rem;
+                    height: 1.8rem;
+                    margin-right: 1rem;
+                    display: block;
+                    position: relative;
+                    background: url("#{$imagesPath}/icon-back.svg") no-repeat center;
+                    background-size: contain;
+                    align-self: center;
+                }
+            }
 
             .breadcrumbs {
-                a {}
+                display: flex;
+                align-items: center;
+                margin-left: 3rem;
 
-                span {}
+                a {
+                    font-size: 1.6rem;
+                    text-transform: capitalize;
+                    color: $gray-font;
+                }
+
+                span {
+                    font-size: 1.6rem;
+                    color: $gray-font;
+                    padding: 0 .5rem;
+                }
             }
         }
     }
 
     .job-headline {
+        padding: 6rem 0;
+
         .container {
             .colon-1 {
-                h1 {}
+                padding-right: 3%;
+                display: flex;
 
-                p {}
+                .cont {
+                    margin: auto;
+
+                    h1 {
+                        font-size: 3.2rem;
+                        font-weight: 700;
+                        color: $light-black;
+                    }
+
+                    p {
+                        margin-top: 2rem;
+                        font-size: 2.2rem;
+                        font-weight: 300;
+                        color: $light-black;
+                    }
+                }
+
+
+                @include sm() {
+                    padding-right: unset;
+                }
             }
 
             .colon-2 {
-                .apply-button {}
+                background-color: $gray;
+                padding: 3.4rem 5rem;
+                display: flex;
+                flex-direction: column;
+                border-radius: 15px;
 
-                p {}
+                .apply-button {
+                    width: 100%;
+                    display: block;
+                    background-color: $black;
+                    border-radius: 15px;
+                    color: $white;
+                    text-align: center;
+                    padding: 1.6rem 3rem;
+                    text-transform: uppercase;
+                    margin-top: auto;
+                    font-size: 2rem;
+                    font-weight: 500;
+                    transition: .5s;
+                    border: 1px solid $black;
+                    cursor: pointer;
+
+                    &:hover {
+                        background-color: $white;
+                        color: $black;
+                    }
+                }
+
+                p {
+                    margin-top: 3.4rem;
+                    margin-bottom: 1.4rem;
+                    font-size: 1.5rem;
+                    color: $black;
+                    text-align: center;
+                }
 
                 .social-medias {
                     display: flex;
                     align-self: center;
                     justify-content: space-between;
-                    margin-top: 2rem;
-                    width: 100%;
+                    width: 70%;
 
                     a {
                         display: block;
@@ -50,7 +163,7 @@
                             }
                         }
 
-                        &.instagram {
+                        &.insta {
                             &::before {
                                 background: url("#{$imagesPath}/icon-instagram.svg") no-repeat center;
                                 background-size: contain;
@@ -58,7 +171,7 @@
                             }
                         }
 
-                        &.linkedin {
+                        &.li {
                             &::before {
                                 background: url("#{$imagesPath}/icon-linkedin.svg") no-repeat center;
                                 background-size: contain;
@@ -84,29 +197,92 @@
 
                     }
                 }
+
+                @include sm() {
+                    margin-top: 6rem;
+                }
             }
         }
     }
 
+
     .job-description {
         .container {
-            background-color: red;
 
-            .editor-view-wrapper {
+            #UseBlocks {
+                .editor-view-wrapper {
 
-                .editor-view {
-                    align-items: unset;
-                    padding: unset;
-                    width: unset;
-                    all: unset;
-
-                    .block {
-                        width: unset !important;
+                    .editor-view {
                         all: unset;
+                        align-items: unset !important;
+                        padding: unset !important;
+                        width: unset !important;
+                        display: flex;
+                        flex-direction: column;
 
+                        .block {
+                            all: unset;
+                            width: unset !important;
+
+                            &:nth-child(2n+1) {
+                                margin-top: 4rem;
+                            }
+
+                            &:first-child {
+                                margin-top: unset;
+                            }
+                        }
+
+                        .block-header {
+                            margin-bottom: 3.5rem;
+
+                            h2 {
+                                font-size: 2.5rem;
+                                font-weight: 700;
+                                color: $light-black;
+                            }
+                        }
+
+                        .block-paragraph {
+                            p {
+                                line-height: 1.4;
+                                font-size: 1.8rem;
+                                font-weight: 300;
+                                color: $light-black;
+
+                                span {
+                                    line-height: 1.4;
+
+                                }
+                            }
+                        }
+
+                        .block-list {
+                            ul {
+                                list-style: disc;
+                                padding-left: 2rem;
+
+                                li {
+                                    div {
+                                        font-size: 1.8rem;
+                                        font-weight: 300;
+                                    }
+
+                                    &:not(:first-child) {
+                                        margin-top: 2.5rem;
+                                    }
+
+                                    &::marker {
+                                        align-self: center;
+                                        margin: auto;
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
+
         }
     }
 }
