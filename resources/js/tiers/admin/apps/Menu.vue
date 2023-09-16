@@ -17,12 +17,10 @@ const subHasActive = (items): boolean => {
 <template>
   <ul class="menu">
     <template v-for="(item, i) in list" :key="i">
-      <li
-        :class="{
-          'has-sub-menu': !Array.isArray(item),
-          active: Array.isArray(item) ? item[3] : subHasActive(item.items),
-        }"
-      >
+      <li :class="{
+        'has-sub-menu': !Array.isArray(item),
+        active: Array.isArray(item) ? item[3] : subHasActive(item.items),
+      }">
         <template v-if="Array.isArray(item)">
           <a :href="item[2]">
             <Icon :path="icons[item[0]]" />
@@ -54,18 +52,22 @@ const subHasActive = (items): boolean => {
 
 .menu {
   position: relative;
-  padding: 30px 8px;
+  padding: 20px 8px;
   margin: 0;
   user-select: none;
+
   * {
     transition: all 0.25s ease;
   }
+
   li {
     list-style: none;
+
     svg {
       scale: 1.2;
     }
-    > a {
+
+    >a {
       text-decoration: none;
       display: flex;
       flex-direction: row;
@@ -74,45 +76,73 @@ const subHasActive = (items): boolean => {
       min-height: 50px;
       padding: 0 7px;
       @include font-size(1.2);
+
       svg {
         color: $gray-7;
+
         @include dark {
           color: $gray-2;
         }
       }
+
       .title {
         color: $gray-7;
+
         @include dark {
           color: $gray-2;
         }
       }
+
       &:hover {
         svg {
-          color: $orange;
+          color: $info;
         }
+
         .title {
           color: $info;
         }
       }
+
+      @include dark() {
+        &:hover {
+          svg {
+            color: $info-dark;
+          }
+
+          .title {
+            color: $info-dark;
+          }
+        }
+      }
     }
+
     &.active {
       svg {
-        color: $orange;
+        color: $info;
+
+        @include dark {
+          color: $info-dark;
+        }
       }
-      > a {
+
+      >a {
         background: $primary;
         border-radius: 10px;
+
         .title {
           color: $white;
+
           @include dark {
             color: $gray-2;
           }
         }
+
         @include dark {
-          background: $info;
+          background: $info-dark;
         }
       }
     }
+
     .heading {
       font-weight: bolder;
       color: $primary;
@@ -125,6 +155,7 @@ const subHasActive = (items): boolean => {
       cursor: pointer;
       padding: 0 7px;
       @include font-size(1.4);
+
       @include dark {
         color: $white;
       }
@@ -133,16 +164,29 @@ const subHasActive = (items): boolean => {
     .sub-menu {
       margin: 0;
       padding: 0 0 0 20px;
+
       a {
         height: 40px;
         padding: 0 0 0 20px;
+        width: calc(100% - 20px);
       }
     }
+
     &.has-sub-menu:not(.active) {
       &:hover {
         .heading {
           svg {
-            color: $orange;
+            color: $info;
+          }
+        }
+      }
+
+      @include dark() {
+        &:hover {
+          .heading {
+            svg {
+              color: $info-dark;
+            }
           }
         }
       }

@@ -14,6 +14,7 @@ import Login from "@/components/Login.vue";
 </template>
 <style lang="scss">
 @import "@scss/config";
+@import "@scss/mixins/dark";
 
 .route-default-login {
   #login {
@@ -41,6 +42,10 @@ import Login from "@/components/Login.vue";
         width: 100%;
         background: url("#{$imagesPath}/logo.svg") no-repeat center;
         background-size: contain;
+
+        @include dark() {
+          filter: invert(1);
+        }
       }
     }
   }

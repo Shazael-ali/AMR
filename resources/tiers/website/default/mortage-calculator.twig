@@ -1,0 +1,25 @@
+{{ "Mortage Calculator" | title }}
+{{ seo('mortage-calculator-' ~ language(), this.title, "", [], true) }}
+
+<section class="calculator-section">
+    <div class="container">
+        <div class="row">
+            <div class="col col-12 col-md-6">
+                <div class="cont">
+                    <h1>Mortgage Calculator</h1>
+                    <p>Our Mortgage Calculator allows you to quickly estimate your monthly mortgage payments based on
+                        various factors such as loan amount, interest rate, loan term, and down payment. By inputting
+                        these
+                        details, you'll gain a better understanding of how different scenarios can impact your monthly
+                        financial obligations.</p>
+                </div>
+            </div>
+            <div class="col col-12 col-md-6">
+                {{ 'website/MortageCalculator' | vue}}
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{{"website/ContactForm" | vue }}

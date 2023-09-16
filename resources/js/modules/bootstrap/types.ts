@@ -1,5 +1,5 @@
 // base
-export type Color = "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark"
+export type Color = "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark" | "info-dark"
 export type BreakPoint = "sm" | "md" | "lg" | "xl" | "xxl"
 
 // spinners

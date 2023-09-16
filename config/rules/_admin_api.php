@@ -34,6 +34,9 @@ return [
     'PUT seo/<id:\d+>' => '/seo/update',
     'DELETE seo/<id:\d+>' => '/seo/delete',
 
+    // Statistics
+    'GET statistic' => '/statistic/numbers',
+
     // friendly url
     'GET friendlyUrl' => '/friendly-url/index',
     'POST friendlyUrl' => '/friendly-url/create',

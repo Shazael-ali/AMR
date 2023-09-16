@@ -27,7 +27,7 @@ function navMenu()
         ],
         [
             'label' => 'Mortgage Calculator',
-            'url' => Url::to(['/default/calculator'], true),
+            'url' => Url::to(['/default/mortage-calculator'], true),
             'sub' => []
         ],
         [

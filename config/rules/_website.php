@@ -6,6 +6,7 @@ return [
     'team' => '/default/our-team',
     'careers' => '/default/careers',
     'property-management' => '/default/property-management',
+    'mortage-calculator' => '/default/mortage-calculator',
 
     // [
     //     "route" => "/default/content",

@@ -63,6 +63,7 @@ class PageLoader extends Widget
     $css = <<< CSS
       :root{
         --path: var(--bs-info);
+        --path: var(--bs-info-dark);
         --dot: var(--bs-primary);
         --duration: 3s;
         --bg: var(--bs-gray-200);
@@ -70,6 +71,7 @@ class PageLoader extends Widget
 
       html[data-bs-theme=dark]{
         --path: var(--bs-info);
+        --path: var(--bs-info-dark);
         --dot: var(--bs-orange);
         --duration: 3s;
         --bg: var(--bs-gray-900);
