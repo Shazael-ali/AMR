@@ -1,7 +1,7 @@
 /**
  * Login.vue Startup File
  *
- * @project amr
+ * @project AMR
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Tuesday, August 22, 2023 at 09:25 AM GMT+3

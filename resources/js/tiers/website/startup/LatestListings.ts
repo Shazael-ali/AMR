@@ -1,7 +1,7 @@
 /**
  * LatestListings.vue Startup File
  *
- * @project amr
+ * @project AMR
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Tuesday, August 29, 2023 at 09:05 AM GMT+3

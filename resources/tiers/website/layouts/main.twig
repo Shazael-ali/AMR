@@ -22,10 +22,10 @@
 					<a class="list-with" href="">
 						<p>List with us</p>
 					</a>
-					<a class="login" href="">
+					<a class="login" href={{ '/login' | url }} >
 						<p>Login</p>
 					</a>
-				</div>
+				</div>	
 				{{"website/sidemenu#sidemenu" | vue({list: navMenu(),location:'side'})}}
 			</nav>
 		</div>

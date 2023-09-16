@@ -8,6 +8,7 @@ class DefaultController extends Controller
 {
     public function actionLogin()
     {
-        return preLogin('customer');
+        return preLogin('client');
     }
+    
 }

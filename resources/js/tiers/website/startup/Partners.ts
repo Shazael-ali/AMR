@@ -1,7 +1,7 @@
 /**
  * Partners.vue Startup File
  *
- * @project amr
+ * @project AMR
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Friday, August 25, 2023 at 11:46 AM GMT+3

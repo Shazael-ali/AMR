@@ -2,6 +2,7 @@
 
 return [
     'home' => '/default/index',
+    'login' => '/default/login',
     'about' => '/default/about',
     'team' => '/default/our-team',
     'careers' => '/default/careers',

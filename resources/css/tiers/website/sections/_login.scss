@@ -1,0 +1,33 @@
+.route-default-login {
+    .amr-registration{
+        position: relative;
+
+        img {
+            position: relative;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-color: $dark;
+            opacity: .2;
+        }
+        @include lg(){
+            height:500px;
+        }
+        @include md(){
+            height:600px;
+        }
+        @include sm(){
+            height:800px;
+        }
+    }
+}

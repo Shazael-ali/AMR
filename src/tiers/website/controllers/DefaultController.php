@@ -18,6 +18,11 @@ class DefaultController extends Controller
         return $this->render("home.twig");
     }
 
+    public function actionLogin()
+    {
+        return $this->render("login.twig");
+    }
+
     public function actionAbout()
     {
         $dependency = createObject([

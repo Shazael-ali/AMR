@@ -1,7 +1,7 @@
 /**
  * Subscribe.vue Startup File
  *
- * @project amr
+ * @project AMR
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Wednesday, August 23, 2023 at 04:05 PM GMT+3
