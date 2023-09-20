@@ -8,10 +8,19 @@ use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\Content;
 use app\models\Setting;
+use Yii;
 use yii\helpers\Url;
 
 class DefaultController extends Controller
 {
+
+    public function beforeAction($action)
+    {
+        if (in_array($action->id, ['login', 'logout'])) {
+            $this->enableCsrfValidation = false;
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -20,7 +29,41 @@ class DefaultController extends Controller
 
     public function actionLogin()
     {
-        return $this->render("login.twig");
+
+        if (isAuth()) {
+            return $this->redirect(['/default/index']);
+        }
+
+        if (isPost()) {
+            $redirectUrl = login(['/default/index']);
+            if ($redirectUrl) {
+                return $this->redirect($redirectUrl);
+            }
+            flash("error", "Login Failed!");
+            return $this->redirect(['/default/login']);
+        }
+        return $this->render('login.twig');
+    }
+
+
+    public function actionProfile()
+    {
+        if (!isAuth()) {
+            return $this->redirect(['/default/index']);
+        }
+        $user = identity();
+        return $this->render('profile.twig', ['user' => $user]);
+    }
+
+    public function actionLogout()
+    {
+        logout();
+        return $this->redirect(['/default/index']);
+    }
+
+    public function actionSignup()
+    {
+        return $this->render("signup.twig");
     }
 
     public function actionAbout()

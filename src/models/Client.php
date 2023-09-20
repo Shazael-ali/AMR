@@ -24,7 +24,7 @@ class Client extends \app\components\inherits\db\ActiveRecord
      */
     public static function tableName()
     {
-        return '{{%admin}}';
+        return '{{%client}}';
     }
 
     /**
@@ -33,8 +33,8 @@ class Client extends \app\components\inherits\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name','phone'], 'string', 'max' => 255],
-            [['id','email'], 'unique'],
+            [['name', 'phone'], 'string', 'max' => 255],
+            [['id', 'email'], 'unique'],
             [['id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['id' => 'id']],
         ];
     }

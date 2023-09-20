@@ -22,10 +22,18 @@
 					<a class="list-with" href="">
 						<p>List with us</p>
 					</a>
-					<a class="login" href={{ '/login' | url }} >
-						<p>Login</p>
-					</a>
-				</div>	
+					{% if isAuth() %}
+						<a class="login" href={{ '/default/profile' | url }}>
+							<p>Profile</p>
+						</a>
+					{% else %}
+						<a class="login" href={{ '/default/login' | url }}>
+							<p>Login</p>
+						</a>
+					{% endif %}
+
+
+				</div>
 				{{"website/sidemenu#sidemenu" | vue({list: navMenu(),location:'side'})}}
 			</nav>
 		</div>

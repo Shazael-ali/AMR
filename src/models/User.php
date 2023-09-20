@@ -86,12 +86,18 @@ class User extends \app\components\inherits\db\ActiveRecord implements IdentityI
         return $this->hasOne(Admin::class, ['id' => 'id']);
     }
 
+    public function getClient()
+    {
+        return $this->hasOne(Client::class, ['id' => 'id']);
+    }
+
     /**
      * @return \yii\db\ActiveQuery
      */
     public function getProfile()
     {
         return match ($this->type) {
+            'client' => $this->getClient(),
             default => $this->getAdmin(),
         };
     }
@@ -213,6 +219,6 @@ class User extends \app\components\inherits\db\ActiveRecord implements IdentityI
 
     public function extraFields()
     {
-        return ['admin', 'customer', 'profile', 'sessions', 'userChannels', 'channels'];
+        return ['admin', 'client', 'profile', 'sessions', 'userChannels', 'channels'];
     }
 }

@@ -1,6 +1,8 @@
-.route-default-login {
-    .amr-registration{
+.route-default-login,
+.route-default-signup {
+    .amr-registration {
         position: relative;
+        height: 900px;
 
         img {
             position: relative;
@@ -20,14 +22,248 @@
             background-color: $dark;
             opacity: .2;
         }
-        @include lg(){
-            height:500px;
+
+        #Signup,
+        #Login {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40%;
+            padding: 5rem 6rem;
+            background-color: $gray;
+            border-radius: 15px;
+
+            .client-signup-box,
+            .client-login-box {
+
+                h1 {
+                    font-size: 3.2rem;
+                    color: $light-black;
+                    font-weight: 700;
+                }
+
+                .subtitle {
+                    font-size: 2.2rem;
+                    color: $light-black;
+                    font-weight: 300;
+                    margin-top: 2.4rem;
+                }
+
+                .form-body {
+                    margin-top: 2.4rem;
+
+                    form {
+                        .row {
+                            .field {
+                                display: flex;
+
+                                .dark {
+                                    width: 100%;
+
+                                    .iti {
+                                        width: 100%;
+
+                                        .iti__flag-container {
+                                            .iti__country-list {
+                                                background-color: $white !important;
+
+                                                .iti__country-name {
+                                                    font-size: 1.4rem !important;
+                                                }
+
+                                                .iti__dial-code {
+                                                    font-size: 1.4rem !important;
+
+                                                }
+                                            }
+                                        }
+
+                                        .form-control {
+                                            padding-right: unset;
+                                            width: 100%;
+                                        }
+                                    }
+
+
+                                }
+
+                                .field-wrapper {
+                                    width: 100%;
+
+                                    .input-group {
+                                        position: relative;
+
+                                        &:has(select) {
+                                            cursor: pointer;
+
+                                            &::before {
+                                                content: '';
+                                                display: block;
+                                                position: absolute;
+                                                right: 3rem;
+                                                top: 50%;
+                                                transform: translateY(-50%);
+                                                background: url("#{$imagesPath}/icon-select.svg") no-repeat center;
+                                                background-position: center;
+                                                background-size: contain;
+                                                width: 1.5rem;
+                                                height: 1.5rem;
+                                                align-self: center;
+                                                margin: auto 0 auto auto;
+                                                z-index: 1;
+                                            }
+                                        }
+                                    }
+
+                                    .form-control {
+                                        font-size: 1.6rem;
+                                        color: $gray-font;
+                                        border-radius: 20px;
+                                        background-color: $white;
+                                        padding: 2rem 3rem;
+                                        border: none;
+                                    }
+
+                                    .invalid-feedback {
+                                        font-size: 1.6rem;
+                                        margin-top: .8rem;
+                                    }
+
+                                    textarea {
+                                        height: 15rem;
+                                    }
+
+                                    select {
+                                        cursor: pointer;
+                                    }
+                                }
+
+
+
+                                &:not(:first-child) {
+                                    margin-top: 2.2rem;
+                                }
+                            }
+                        }
+
+                        .feet {
+                            display: flex;
+                            margin-top: 2.2rem;
+                            align-items: center;
+
+                            .form-check-input {
+                                width: 15px;
+                                height: 15px;
+                                margin-right: 1.5rem;
+                                margin-top: unset;
+                            }
+
+                            .field-wrapper-privacy {
+                                position: relative;
+
+                                .invalid-feedback {
+                                    font-size: 1rem;
+                                    position: absolute;
+                                    top: 115%;
+                                    left: 0;
+                                    width: 500%;
+                                }
+                            }
+
+                            p {
+                                font-size: 1.6rem;
+                                color: $light-black;
+                            }
+                        }
+
+                        button {
+                            display: block;
+                            width: 100%;
+                            height: fit-content;
+                            background-color: $black;
+                            color: $white;
+                            border-radius: 10px;
+                            font-size: 2rem;
+                            font-weight: 500;
+                            text-transform: uppercase;
+                            padding: 1.4rem 5rem;
+                            text-align: center;
+                            transition: .5s;
+                            margin-top: 2.8rem;
+                            transition: .6s;
+                        }
+                    }
+
+                    .login-form {
+                        .field-wrapper {
+                            width: 100%;
+
+                            .input-group {
+                                position: relative;
+                            }
+
+                            .form-control {
+                                font-size: 1.6rem;
+                                color: $gray-font;
+                                border-radius: 20px;
+                                background-color: $white;
+                                padding: 2rem 3rem;
+                                border: none;
+                            }
+
+                            .invalid-feedback {
+                                font-size: 1.6rem;
+                                margin-top: .8rem;
+                            }
+
+                            &:not(:first-child) {
+                                margin-top: 2.2rem;
+                            }
+
+                        }
+                    }
+
+                }
+
+                .signup {
+                    font-size: 1.6rem;
+                    color: $light-black;
+                    font-weight: 400;
+                    margin-top: 2.4rem;
+
+                    b {
+                        font-weight: 700;
+                    }
+                }
+            }
+
+            @include lg() {
+                width: 45%;
+            }
+
+            @include md() {
+                width: 50%;
+            }
+
+            @include sm() {
+                width: 70%;
+            }
+
+            @include fold() {
+                width: 80%;
+            }
         }
-        @include md(){
-            height:600px;
+
+        @include xl() {
+            height: 800px;
         }
-        @include sm(){
-            height:800px;
+
+        @include md() {
+            height: 700px;
         }
+
+
     }
 }

@@ -2,6 +2,8 @@
 
 return [
     'login' => '/default/login',
+    'signup' => '/default/signup',
+
     // cms
     'GET contents/search' => '/cms/search',
     'GET contents/<type:.+>/search' => '/cms/search',

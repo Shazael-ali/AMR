@@ -1,8 +1,10 @@
 <?php
 
 return [
-    'home' => '/default/index',
-    'login' => '/default/login',
+    '' => '/default/index',
+    'Login' => '/default/login',
+    'signup' => '/default/signup',
+    'profile' => '/default/profile',
     'about' => '/default/about',
     'team' => '/default/our-team',
     'careers' => '/default/careers',

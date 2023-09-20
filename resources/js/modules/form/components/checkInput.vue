@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Field } from "../lib/field";
 import FieldWrapper, { GroupSlots } from "./base/FieldWrapper.vue";
-import { ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import Icon from '@/components/Icon.vue';
 import { mdiClose } from "@mdi/js";
 
@@ -77,6 +77,7 @@ const remove = (item: Item) => {
     }
   }
 };
+
 </script>
 <template>
   <FieldWrapper :field="field" :no-label="noLabel">
@@ -91,26 +92,11 @@ const remove = (item: Item) => {
           </template>
           <template v-else>
             <div class="form-check" :class="{ 'form-check-inline': inline }">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                :name="`${field.name}[${i}]`"
-                :id="`${id}-${i}`"
-                :value="item.value"
-                v-bind="$attrs"
-                @input="update"
-                @focus="touch"
-                @blur="blur"
-                :checked="field?.value?.includes(item.value) ?? false"
-              />
-              <label
-                class="form-check-label position-relative"
-                :for="`${id}-${i}`"
-              >
-                <div
-                  v-html="item.label"
-                  :class="{ 'ps-3': item.deletable }"
-                ></div>
+              <input class="form-check-input" type="checkbox" :name="`${field.name}[${i}]`" :id="`${id}-${i}`"
+                :value="item.value" v-bind="$attrs" @input="update" @focus="touch" @blur="blur"
+                :checked="field?.value?.includes(item.value) ?? false" />
+              <label class="form-check-label position-relative" :for="`${id}-${i}`">
+                <div v-html="item.label" :class="{ 'ps-3': item.deletable }"></div>
                 <template v-if="item.deletable">
                   <Icon :path="mdiClose" color="danger" class="position-absolute top-0 start-0" />
                 </template>
@@ -126,38 +112,38 @@ const remove = (item: Item) => {
 @import "@scss/config/colors";
 
 .delimiter {
-    height: 21px;
-    position: relative;
-    min-height: 1.5rem;
-    padding-left: 1.5em;
-    margin-bottom: .125rem;
-    padding-left: 1.5em;
-    margin-bottom: .125rem;
+  height: 21px;
+  position: relative;
+  min-height: 1.5rem;
+  padding-left: 1.5em;
+  margin-bottom: .125rem;
+  padding-left: 1.5em;
+  margin-bottom: .125rem;
+
+  &:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    height: 1px;
+    background: $gray-3;
+    transform: translateX(-50%) translateY(-50%);
+  }
+
+  &.inline {
+    height: auto;
+    min-height: 24px;
+    width: 21px;
+    display: inline-block;
+    margin-right: 1rem;
+    top: 7px;
 
     &:before {
-        content: "";
-        display: block;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 90%;
-        height: 1px;
-        background: $gray-3;
-        transform: translateX(-50%) translateY(-50%);
+      width: 1px;
+      height: 90%;
     }
-
-    &.inline {
-        height: auto;
-        min-height: 24px;
-        width: 21px;
-        display: inline-block;
-        margin-right: 1rem;
-        top: 7px;
-
-        &:before {
-            width: 1px;
-            height: 90%;
-        }
-    }
+  }
 }
 </style>
