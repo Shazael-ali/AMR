@@ -58,7 +58,7 @@ export class Client extends Model {
 				[this.username,this.name, this.password, this.confirmPassword],
 				StringRule,
 			],
-			[[this.username,this.name,this.privacy], RequiredRule],
+			[[this.username,this.name,this.privacy,this.phone], RequiredRule],
 			[[this.username], EmailRule],
 			[[this.password], PasswordRule],
 			[

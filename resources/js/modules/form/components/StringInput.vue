@@ -22,6 +22,7 @@ const input = ref<any>(null);
 
 const update = (e) => {
   field.update(e.target.value);
+  emit('update')
 };
 
 const touch = (e) => {
@@ -31,7 +32,7 @@ const touch = (e) => {
 const blur = (e) => {
   field.blur(e);
 };
-
+const emit = defineEmits(['update'])
 defineExpose({ input: () => input.value });
 </script>
 <template>
@@ -46,3 +47,16 @@ defineExpose({ input: () => input.value });
     </template>
   </FieldWrapper>
 </template>
+<style lang="scss" scoped>
+/* Hide the number input arrows */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+</style>

@@ -21,6 +21,7 @@ const { field, noLabel = false, options, prompt = false } = props;
 
 const update = (e) => {
   field.update(e.target.value);
+  emit('update')
 };
 
 const touch = (e) => {
@@ -30,6 +31,8 @@ const touch = (e) => {
 const blur = (e) => {
   field.blur(e);
 };
+
+const emit = defineEmits(['update'])
 
 const optionsList = computed(() => {
   return prompt ? [{ value: "", label: prompt }, ...options] : options;
@@ -41,21 +44,9 @@ const optionsList = computed(() => {
       <slot :name="slot" v-bind="{ ...scope }" />
     </template>
     <template #="{ id }">
-      <select
-        :id="id"
-        class="form-control"
-        :class="{ 'is-invalid': field.hasErrors }"
-        v-bind="$attrs"
-        @input="update"
-        @click="touch"
-        @blur="blur"
-      >
-        <option
-          v-for="item in optionsList"
-          :key="item.value"
-          :value="item.value"
-          :selected="item.value === field.value"
-        >
+      <select :id="id" class="form-control" :class="{ 'is-invalid': field.hasErrors }" v-bind="$attrs" @input="update"
+        @click="touch" @blur="blur">
+        <option v-for="item in optionsList" :key="item.value" :value="item.value" :selected="item.value === field.value">
           {{ item.label }}
         </option>
       </select>

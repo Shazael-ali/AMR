@@ -12,11 +12,11 @@ export class CalculatorForm extends Model {
     }
 
     get loanDuration(): Field {
-        return this.field("loanDuration", "Loan Duration", this.initData?.loanDuration ?? 1)
+        return this.field("loanDuration", "Loan Duration", this.initData?.loanDuration ?? 25)
     }
 
     get interestRate(): Field {
-        return this.field("interestRate", "Interest Rate", this.initData?.interestRate ?? 3.6)
+        return this.field("interestRate", "Interest Rate", this.initData?.interestRate ?? 4.8)
     }
 
     get rules(): any[] {
