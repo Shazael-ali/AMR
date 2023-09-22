@@ -2,9 +2,11 @@ import { Field } from "@/modules/form/lib/field"
 import { Model } from "@/modules/form/lib/model"
 
 export class CalculatorForm extends Model {
-
+    get defaultPrice(): number {
+        return 5000000
+    }
     get propertyPrice(): Field {
-        return this.field("propertyPrice", "Property Price", this.initData?.propertyPrice ?? 1000000)
+        return this.field("propertyPrice", "Property Price", this.initData?.propertyPrice ?? this.defaultPrice.toLocaleString())
     }
 
     get downPayment(): Field {
@@ -16,7 +18,7 @@ export class CalculatorForm extends Model {
     }
 
     get interestRate(): Field {
-        return this.field("interestRate", "Interest Rate", this.initData?.interestRate ?? 4.8)
+        return this.field("interestRate", "Interest Rate", this.initData?.interestRate ?? 0.036)
     }
 
     get rules(): any[] {
