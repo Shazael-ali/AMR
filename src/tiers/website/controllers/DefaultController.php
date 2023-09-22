@@ -78,6 +78,17 @@ class DefaultController extends Controller
         return $this->render("about.twig", ['default' => $default]);
     }
 
+    public function actionContact()
+    {
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.contact"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.contact', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+
+        return $this->render("contact.twig", ['default' => $default]);
+    }
 
     public function actionOurTeam()
     {

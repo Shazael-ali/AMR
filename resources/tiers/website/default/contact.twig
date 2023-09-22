@@ -1,0 +1,32 @@
+{{ "Contact Us" | title }}
+{{ seo('contact-us-' ~ language(), this.title, "", [], true) }}
+<section class="amr-banner">
+	<img src="{{default.attrs.banner_image.url}}" alt="amr">
+	<div class="container">
+		<div class="cont">
+			<h1>{{default.local.banner_title}}</h1>
+		</div>
+	</div>
+</section>
+{{"website/ContactForm" | vue }}
+<section class="contact-details">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 col-md-6">
+				<div class="cont">
+					<div class="detail">
+						<h3>Address</h3>
+						<p>{{ "general.address" | setting('#') }}</p>
+					</div>
+					<div class="detail">
+						<h3>Call us</h3>
+						<a href="tel:{{ " general.phone" | setting('#') }}">{{ "general.phone" | setting('#') }}</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 col-md-6">
+				<iframe src="{{ "general.map_link" | setting('#') }}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+		</div>
+	</div>
+</section>

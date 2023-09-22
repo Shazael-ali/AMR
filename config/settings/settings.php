@@ -8,6 +8,9 @@ $general = $setting->category("general")->label("General");
 $general->field("logo")->type("image")->label("Logo")->defaultValue("")->attribute("accept", "images/*");
 $general->field("footer_logo")->type("image")->label("Footer Logo")->defaultValue("")->attribute("accept", "images/*");
 $general->field("favicon")->type("image")->label("Favicon")->defaultValue("")->attribute("accept", "images/*");
+$general->field("address")->type("string")->label("Address")->defaultValue("");
+$general->field("map_link")->type("string")->label("Map Link")->defaultValue("");
+$general->field("phone")->type("string")->label("Phone")->defaultValue("");
 
 // $general->field("year")->type("string")->label("Year")->defaultValue("1987")->attribute("type", "number")->attribute("min", 0)->attribute("max", 9999);
 

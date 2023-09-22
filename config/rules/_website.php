@@ -6,6 +6,7 @@ return [
     'signup' => '/default/signup',
     'profile' => '/default/profile',
     'about' => '/default/about',
+    'contact' => '/default/contact',
     'team' => '/default/our-team',
     'careers' => '/default/careers',
     'property-management' => '/default/property-management',
