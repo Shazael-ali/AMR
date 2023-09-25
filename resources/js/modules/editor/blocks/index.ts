@@ -379,6 +379,7 @@ export default {
   ListRepeater: ListRepeater,
   Collapse: Collapse,
   Card: Card,
+  ItemsRowTwo:ItemsRowTwo,
   Author: {
     class: Author,
     inlineToolbar: true,
