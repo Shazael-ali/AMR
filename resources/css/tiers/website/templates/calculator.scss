@@ -5,6 +5,21 @@
         .row {
             .col {
                 display: flex;
+                flex-direction: column;
+
+                .stats {
+                    width: 85%;
+
+                    img {
+                        width: 100%;
+                        object-fit: contain;
+                    }
+
+                    @include sm() {
+                        width: 100%;
+                        margin-top: 2rem;
+                    }
+                }
 
                 .cont {
                     margin: auto 0;
@@ -14,6 +29,18 @@
                         font-size: 3.5rem;
                         font-weight: 500;
                         color: $light-black;
+                        display: flex;
+                        flex-direction: column;
+
+                        &::before {
+                            content: '';
+                            width: 4.5rem;
+                            height: 4.5rem;
+                            background: url("#{$imagesPath}/calc.svg") no-repeat center;
+                            background-position: center;
+                            background-size: contain;
+                            margin-bottom: 2.5rem;
+                        }
                     }
 
                     p {
