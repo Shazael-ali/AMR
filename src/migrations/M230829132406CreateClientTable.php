@@ -21,9 +21,9 @@ class M230829132406CreateClientTable extends Migration
             $this->enum('type', ['developer', 'master', 'admin', 'client'])
         );
         $this->createTable('client', [
-            'id' => $this->foreignKey('admin.id', 'user.id', type: 'manualPrimaryKey'),
+            'id' => $this->foreignKey('client.id', 'user.id', type: 'manualPrimaryKey'),
             'name' => $this->string(),
-            'email' => $this->string()->unique(),
+            'email' => $this->string(),
             'phone' => $this->string(),
         ]);
 

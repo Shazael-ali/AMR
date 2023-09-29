@@ -16,6 +16,13 @@ class M230922131714CreateRequestTable extends Migration
     {
         $this->createTable('{{%request}}', [
             'id' => $this->primaryKey(),
+            'first_name' => $this->string(),
+            'last_name' => $this->string(),
+            'email' => $this->string(),
+            'phone' => $this->string(),
+            'type' => $this->enum('type', ['sale', 'rent']),
+            'property_address' => $this->string(),
+            'status' => $this->enum('status', ['accepted', 'pending', 'rejected', 'deleted']),
         ]);
     }
 
