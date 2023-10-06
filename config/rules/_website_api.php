@@ -15,6 +15,7 @@ return [
 
     //form 
     'POST send-form/' => '/form/form',
+    'POST list-property/' => '/form/list-property',
 
     // media
     'POST media/image' => '/media/upload-image',

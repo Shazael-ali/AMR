@@ -4,12 +4,12 @@ import { RequiredRule } from "@/modules/form/rules/required"
 
 export class AssessmentForm extends Model {
 
-    get firstName(): Field {
-        return this.field("firstName", "First Name", this.initData?.firstName ?? '')
+    get first_name(): Field {
+        return this.field("first_name", "First Name", this.initData?.firstName ?? '')
     }
 
-    get lastName(): Field {
-        return this.field("lastName", "Last Name", this.initData?.lastName ?? '')
+    get last_name(): Field {
+        return this.field("last_name", "Last Name", this.initData?.lastName ?? '')
     }
 
 
@@ -17,21 +17,21 @@ export class AssessmentForm extends Model {
         return this.field("email", 'Email Address', this.initData?.email ?? '')
     }
 
-    get phoneNumber(): Field {
-        return this.field("phoneNumber", 'Phone Number', this.initData?.phoneNumber ?? '')
+    get phone(): Field {
+        return this.field("phone", 'Phone Number', this.initData?.phoneNumber ?? '')
     }
 
-    get listingType(): Field {
-        return this.field("listingType", 'Listing Type', this.initData?.listingType ?? '')
+    get type(): Field {
+        return this.field("type", 'Listing Type', this.initData?.listingType ?? 'sale')
     }
 
-    get propertyAddress(): Field {
-        return this.field("propertyAddress", 'Property Address', this.initData?.propertyAddress ?? '')
+    get property_address(): Field {
+        return this.field("property_address", 'Property Address', this.initData?.propertyAddress ?? '')
     }
 
     get rules(): any[] {
         return [
-            [[this.firstName,this.lastName,this.email,this.phoneNumber,this.listingType,this.propertyAddress], RequiredRule],
+            [[this.first_name,this.last_name,this.email,this.phone,this.type,this.property_address], RequiredRule],
         ]
     }
 }

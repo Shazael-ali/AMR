@@ -6,6 +6,7 @@ return [
     'params' => [
         'menu' => fn () => [
             ['mdiHome', 'Dashboard', Url::to(['/panel/index'], true), route() == "panel/index"],
+            ['mdiFormatListGroupPlus', 'Listing Requests', Url::to(['/panel/requests'], true), route() == "panel/requests"],
             [
                 'title' => ['mdiShapeOutline', 'CMS'],
                 'items' => [

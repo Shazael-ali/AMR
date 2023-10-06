@@ -10,6 +10,12 @@ return [
     'PUT admins/<id:\d+>' => '/admin/update',
     'DELETE admins/<id:\d+>' => '/admin/delete',
 
+    // Requests
+    'GET requests' => '/request/index',
+    'POST requests' => '/request/create',
+    'PUT requests/<id:\d+>' => '/request/update',
+    'DELETE requests/<id:\d+>' => '/request/delete',
+
     // category
     'GET categories' => '/category/index',
     'POST categories' => '/category/create',

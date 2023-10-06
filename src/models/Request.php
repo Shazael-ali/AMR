@@ -61,7 +61,6 @@ class Request extends \app\components\inherits\db\ActiveRecord
         ];
     }
 
-
     /**
      * {@inheritdoc}
      * @return \app\queries\RequestQuery the active query used by this AR class.

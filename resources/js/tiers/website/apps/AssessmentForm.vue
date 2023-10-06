@@ -42,25 +42,25 @@ newModel()
         <form @submit.prevent="send" v-if="model">
             <div class="row">
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.firstName" :placeholder="model.firstName.label + '*'"></StringInput>
+                    <StringInput noLabel :field="model?.first_name" :placeholder="model.first_name.label + '*'">
+                    </StringInput>
                 </div>
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.lastName" :placeholder="model.lastName.label + '*'"></StringInput>
+                    <StringInput noLabel :field="model?.last_name" :placeholder="model.last_name.label + '*'"></StringInput>
                 </div>
                 <div class="field col-6">
                     <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
                 </div>
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'">
+                    <StringInput noLabel :field="model?.phone" :placeholder="model.phone.label + '*'">
                     </StringInput>
                 </div>
                 <div class="field col-12">
-                    <SelectInput noLabel :field="model?.listingType" :options="types"
-                        :placeholder="model.listingType.label + '*'">
+                    <SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">
                     </SelectInput>
                 </div>
                 <div class="field col-12">
-                    <StringInput noLabel :field="model?.propertyAddress" :placeholder="model.propertyAddress.label + '*'">
+                    <StringInput noLabel :field="model?.property_address" :placeholder="model.property_address.label + '*'">
                     </StringInput>
                 </div>
             </div>
