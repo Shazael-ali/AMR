@@ -118,3 +118,29 @@ export function daysToRows(array: any) {
 	}
 	return list
 }
+
+export function getDateAndNextNDays(inputDate: Date, numDays: number): Date[] {
+	const dates: Date[] = [inputDate];
+
+	for (let i = 1; i <= numDays; i++) {
+		const nextDate = new Date(inputDate);
+		nextDate.setDate(inputDate.getDate() + i);
+		dates.push(nextDate);
+	}
+
+	return dates;
+}
+
+export function formatDateToCustomFormat(date: Date): string {
+	const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+	const months = [
+		'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+		'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+	];
+
+	const day = date.getDate();
+	const dayOfWeek = daysOfWeek[date.getDay()];
+	const month = months[date.getMonth()];
+
+	return `${dayOfWeek} ${day} ${month}`;
+}

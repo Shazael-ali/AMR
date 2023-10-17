@@ -3,9 +3,9 @@
 namespace app\queries;
 
 /**
- * This is the ActiveQuery class for [[\app\models\Admin]].
+ * This is the ActiveQuery class for [[\app\models\Client]].
  *
- * @see \app\models\Admin
+ * @see \app\models\Client
  */
 
 class ClientQuery extends \app\components\inherits\db\ActiveQuery

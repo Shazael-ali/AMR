@@ -1,0 +1,164 @@
+<script setup lang="ts">
+import { User } from "@/forms/user";
+import { api } from "@/lib/api";
+import { metadata, translate } from "@/lib/metadata";
+import Button from "@/modules/bootstrap/components/Button.vue";
+import Crud from "@/modules/crud/components/Crud.vue";
+import { createFields, fetch } from "@/modules/crud/lib/crud";
+import { Field } from "@/modules/form/lib/field";
+import { Model } from "@/modules/form/lib/model";
+import { RequiredRule } from "@/modules/form/rules/required";
+import { StringRule } from "@/modules/form/rules/string";
+import { DataList } from "@/modules/form/types";
+import Icon from "@/components/Icon.vue";
+import { mdiPencil, mdiPlusThick } from "@mdi/js";
+import ModalForm from "@/modules/form/components/helper/ModalForm.vue";
+import { ref } from "vue";
+import StringInput from "@/modules/form/components/StringInput.vue";
+import RadioInput from "@/modules/form/components/RadioInput.vue";
+import { FieldType } from "@/modules/crud/lib/crud";
+import { successToast } from '@/modules/bootstrap/lib/toast';
+import DateInput from "@/modules/calendar/components/DateInput.vue";
+
+const fields = createFields(
+    {
+        type: FieldType.Number,
+        name: "id",
+        label: "ID",
+        fitable: true,
+        sortable: true,
+        searchable: true,
+    },
+
+    {
+        type: FieldType.String,
+        name: "status",
+        label: "Status",
+        fitable: true,
+        sortable: true,
+        searchable: true,
+    }
+);
+
+class Booking extends Model {
+    get id(): Field {
+        return this.field("id", translate("ID"), this.initData?.id ?? "");
+    }
+
+    //   get client_id(): Field {
+    //     return this.field("client_id", translate("Client ID"), this.initData?.client_id ?? "");
+    //   }
+
+    get property_id(): Field {
+        return this.field("property_id", translate("Property ID"), this.initData?.property_id ?? "");
+    }
+
+    get day(): Field {
+        return this.field("day", translate("Day"), this.initData?.day ?? "");
+    }
+
+    get from(): Field {
+        return this.field("from", translate("From"), this.initData?.from ?? "");
+    }
+
+    get to(): Field {
+        return this.field("to", translate("To"), this.initData?.to ?? "");
+    }
+
+    get status(): Field {
+        return this.field("status", translate("Status"), this.initData?.status ?? "available");
+    }
+
+    get rules(): any[] {
+        return [];
+    }
+}
+
+const crud = ref<any>(null);
+const modal = ref<any>(null);
+
+const add = () => {
+    modal.value?.open?.();
+};
+
+const edit = (data: any) => {
+    modal.value?.open?.(data);
+};
+
+const save = (model: Booking, done: () => void) => {
+    let request;
+    if (model.isNewRecord) {
+        request = api().post("/bookings", model.data);
+    } else {
+        request = api().put(`/bookings/${model.id.value}`, model.data);
+    }
+    request.then(() => {
+        successToast(`Booking Saved Successfully`);
+        crud.value?.refresh();
+        done();
+    });
+};
+</script>
+<template>
+    <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings')">
+        <template #statusValue="{ item }">
+            <span :class="{ 'text-success': item?.status === 'reserved', 'text-warning': item?.status === 'available', 'text-danger': item?.status === 'deleted' }">{{ item?.status }}</span>
+        </template>
+        <template #actions="{ item }">
+            <Button color="info" size="sm" @click="edit(item)">
+                <Icon :path="mdiPencil" color="light" />
+                <span class="text-light">Edit</span>
+            </Button>
+        </template>
+        <template #topActions>
+            <Button color="primary" @click="add">
+                <Icon :path="mdiPlusThick" color="light" /> Add New Booking
+            </Button>
+        </template>
+    </Crud>
+    <ModalForm
+    name="Booking"
+    :model-class="Booking"
+    size="lg"
+    ref="modal"
+    @save="save"
+  >
+    <template #="{ model }">
+      <div class="mb-4">
+        <DateInput :field="model.day" />
+      </div>
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <StringInput :field="model.from" />
+        </div>
+        <div class="col-md-6">
+          <StringInput :field="model.to"  />
+        </div>
+      </div>
+      <div>
+        <RadioInput
+          :field="model.status"
+          :options="[
+            {
+              value: 'available',
+              label: 'Available',
+            },
+            {
+              value: 'reserved',
+              label: 'Reserved',
+            },
+            {
+              value: 'done',
+              label: 'Done',
+            },
+            {
+              value: 'deleted',
+              label: 'Deleted',
+            },
+          ]"
+          inline
+        />
+      </div>
+    </template>
+  </ModalForm>
+</template>

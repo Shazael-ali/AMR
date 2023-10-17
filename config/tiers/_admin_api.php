@@ -7,6 +7,7 @@ return [
     'params' => [
         'menu' => fn () => [
             ['mdiHome', 'Dashboard', Url::to(['/panel/index'], true), route() == "panel/index"],
+            ['mdiBookClockOutline', 'Bookings Schedule', Url::to(['/panel/bookings'], true), route() == "panel/bookings"],
             ['mdiFormatListGroupPlus', 'Listing Requests', Url::to(['/panel/requests'], true), route() == "panel/requests"],
             [
                 'title' => ['mdiShapeOutline', 'CMS'],

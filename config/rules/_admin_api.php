@@ -10,6 +10,12 @@ return [
     'PUT admins/<id:\d+>' => '/admin/update',
     'DELETE admins/<id:\d+>' => '/admin/delete',
 
+    // Bookings
+    'GET bookings' => '/booking/index',
+    'POST bookings' => '/booking/create',
+    'PUT bookings/<id:\d+>' => '/booking/update',
+    'DELETE bookings/<id:\d+>' => '/booking/delete',
+
     // Requests
     'GET requests' => '/request/index',
     'POST requests' => '/request/create',

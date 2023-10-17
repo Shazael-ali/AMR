@@ -22,6 +22,11 @@ class PanelController extends SController
         return $this->render('requests.twig');
     }
 
+    public function actionBookings()
+    {
+        return $this->render('bookings.twig');
+    }
+
     public function actionAdmins()
     {
         return $this->render('admins.twig');

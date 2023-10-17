@@ -10,6 +10,12 @@ return [
     'GET contents/<type:.+>/<id:.+>' => '/cms/content',
     'GET contents/<type:.+>' => '/cms/contents',
 
+    // Bookings
+    'GET bookings' => '/booking/index',
+    'POST bookings' => '/booking/create',
+    'PUT bookings/<id:\d+>' => '/booking/update',
+    'DELETE bookings/<id:\d+>' => '/booking/delete',
+
     //custom
     'GET latest-apartments' => '/cms/latest-apartments',
 
