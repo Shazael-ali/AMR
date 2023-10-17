@@ -79,8 +79,15 @@ class LoginForm extends Model
         if (false === $this->_user) {
             $this->_user = User::findByUsername($this->username);
             if ($this->_user) {
-                if (in_array($this->_user->type, ['developer', 'master', 'admin']) && $this->tier != "admin") {
-                    $this->_user = false;
+
+                if ($this->tier == "admin") {
+                    if (!in_array($this->_user->type, ['developer', 'master', 'admin'])) {
+                        $this->_user = false;
+                    }
+                }else{
+                    if (in_array($this->_user->type, ['developer', 'master', 'admin'])) {
+                        $this->_user = false;
+                    }
                 }
             }
         }
