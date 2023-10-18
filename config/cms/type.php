@@ -2,6 +2,10 @@
 
 return [
     [
+        'name' => 'listings',
+        'label' => 'Listings',
+    ],
+    [
         'name' => 'apartments',
         'label' => 'Apartments',
     ],

@@ -96,8 +96,10 @@ class PixxicrmController extends Controller
                         $attrs['parking'] = $options['parking'];
                         $attrs['bathrooms'] = $options['bathrooms'];
                         $attrs['position'] = $options['position'];
-                        $attrs['view360'] = $options['view360'];
-                        $attrs['videoLink'] = $options['videoLink'];
+                        // $attrs['view360'] = $options['view360'];
+                        $attrs['video'] = [
+                            'url' => $options['videoLink']
+                        ];
                         $content->attrs = Json::encode($attrs);
 
                         if ($content->save()) {
@@ -171,8 +173,10 @@ class PixxicrmController extends Controller
                         $attrs['parking'] = $options['parking'];
                         $attrs['bathrooms'] = $options['bathrooms'];
                         $attrs['position'] = $options['position'];
-                        $attrs['view360'] = $options['view360'];
-                        $attrs['videoLink'] = $options['videoLink'];
+                        // $attrs['view360'] = $options['view360'];
+                        $attrs['video'] = [
+                            'url' => $options['videoLink']
+                        ];
                         $content->attrs = Json::encode($attrs);
 
                         if ($content->save()) {
