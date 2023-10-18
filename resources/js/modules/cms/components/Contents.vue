@@ -6,6 +6,7 @@ import { ref, computed } from "vue";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import Icon from "@/components/Icon.vue";
 import {
+  mdiAutorenew,
   mdiCogOutline,
   mdiDelete,
   mdiFileTree,
@@ -246,6 +247,19 @@ const closeCategories = () => {
 
 const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
 
+const syncListings = () => {
+  api()
+    .post(
+      `/pixxi/sync-pixxicrm`, {}
+    )
+    .then(async ({ data }: any) => {
+      successToast(
+        'Listings synchronized successfully'
+      );
+      crud.value?.refresh();
+    });
+}
+
 fetchCategories();
 </script>
 <template>
@@ -257,6 +271,13 @@ fetchCategories();
     ">
     <template #topActions>
       <template v-if="!maxContents(type)">
+        <template v-if="type == 'listings'">
+          <Button color="primary" @click="syncListings">
+            <Icon :path="mdiAutorenew" color="info" />{{
+              `${translate("Sync")}`
+            }}
+          </Button>
+        </template>
         <FriendlyUrlModal :target="`content:${realType}`" :name="type" route="/default/contents"
           :params="{ type: realType }"></FriendlyUrlModal>
         <SeoModal :target="`contents:${realType}-`" :title="type" color="primary"></SeoModal>
