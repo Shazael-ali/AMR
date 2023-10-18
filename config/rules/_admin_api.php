@@ -59,6 +59,9 @@ return [
     'POST media/image' => '/media/upload-image',
     'POST media/file' => '/media/upload-file',
 
+    //PixxiCrm
+    'POST pixxi/sync-pixxicrm' => '/pixxi/sync-pixxicrm',
+
     // settings
     'GET settings/references' => '/setting/references',
     'POST settings/references' => '/setting/save-reference',
