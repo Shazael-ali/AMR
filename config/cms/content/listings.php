@@ -32,7 +32,7 @@ $content->col3()->field('totalFloor')->label('Total Floor')->type('string');
 
 $content->col1()->field('parking')->label('Parking')->type('string');
 $content->col2()->field('bathrooms')->label('Bathrooms')->type('string');
-$content->col3()->field('position')->label('Position')->type('string');
+$content->col3()->field('location')->label('Location (Longitude, Latitude for Map)')->type('string');
 
 $content->col1()->field('video')->label('Video')->type('file')->prop("accept",  ['video/mp4', 'video/webm']);
 
