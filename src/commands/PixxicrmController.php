@@ -127,6 +127,7 @@ class PixxicrmController extends Controller
                         // ALREADY EXIST RECORD
                         $content = Content::findOne($pixxi->content_id);
                         $content->status = ContentStatus::ACTIVE->value;
+                        $attrs =  Json::decode($content->attrs);
                         //Edit ATTRS fields
                         $attrs = [
                             'price'  => $price,
@@ -141,6 +142,17 @@ class PixxicrmController extends Controller
                             ],
                             'photos' => implode(',', $photos)
                         ];
+                        $attrs['price'] = $price;
+                        $attrs['size'] = $size;
+                        $attrs['bedRooms'] = $bedRooms;
+                        $attrs['propertyType'] = implode(',', $propertyType);
+                        $attrs['agentName'] = $agent['name'];
+                        $attrs['agentEmail'] = $agent['email'];
+                        $attrs['agentPhone'] = $agent['phone'];
+                        $attrs['agentAvatar'] = [
+                            'url' => $agent['avatar']
+                        ];
+                        $attrs['photos'] = implode(',', $photos);
 
                         if ($listingType == 'SELL') {
                             $attrs['completionStatus'] = $options['completionStatus'];
