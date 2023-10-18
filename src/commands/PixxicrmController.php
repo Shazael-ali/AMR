@@ -37,7 +37,7 @@ class PixxicrmController extends Controller
             $list = $data['list'];
             $totalListings = $data['totalListings'];
             $listOfIds = [];
-            echo Console::ansiFormat("Found a list of : " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
+            echo Console::ansiFormat("Found a list of " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
             foreach ($list as $property) {
                 if ($property['listingType'] != "NEW") {
                     $id = $property['id'];
@@ -58,7 +58,7 @@ class PixxicrmController extends Controller
                     if (!$pixxi) {
                         // Remote Instance Creation
                         $pixxi = new Pixxicrm();
-                        $pixxi->remote_id = $property->id;
+                        $pixxi->remote_id = $property['id'];
                         // Local Property content creation
                         $content = new Content();
                         $content->type = 'listings';
@@ -78,7 +78,6 @@ class PixxicrmController extends Controller
                             ],
                             'photos' => implode(',', $photos)
                         ];
-
 
                         if ($listingType == 'SELL') {
                             $attrs['completionStatus'] = $options['completionStatus'];
@@ -110,7 +109,7 @@ class PixxicrmController extends Controller
                                     $local->content_id = $content->id;
                                     $local->title = $title;
                                     $local->excerpt = $description;
-                                    $local->language = $lang;
+                                    $local->language = $lang['value'];
                                     if ($local->save()) {
 
                                         $listOfIds[] = $id;
@@ -128,23 +127,78 @@ class PixxicrmController extends Controller
                         // ALREADY EXIST RECORD
                         $content = Content::findOne($pixxi->content_id);
                         $content->status = ContentStatus::ACTIVE->value;
+                        //Edit ATTRS fields
+                        $attrs = [
+                            'price'  => $price,
+                            'size' => $size,
+                            'bedRooms' => $bedRooms,
+                            'propertyType' => implode(',', $propertyType),
+                            'agentName' => $agent['name'],
+                            'agentEmail' => $agent['email'],
+                            'agentPhone' => $agent['phone'],
+                            'agentAvatar' => [
+                                'url' => $agent['avatar']
+                            ],
+                            'photos' => implode(',', $photos)
+                        ];
+
+                        if ($listingType == 'SELL') {
+                            $attrs['completionStatus'] = $options['completionStatus'];
+                            $attrs['rentExpiry'] = $options['rentExpiry'];
+                            $attrs['acCharge'] = $options['acCharge'];
+                            $attrs['serviceCharge'] = $options['serviceCharge'];
+                            $attrs['hasMortgage'] = $options['hasMortgage'];
+                        } elseif ($listingType == 'RENT') {
+                            $attrs['cheques'] = $options['cheques'];
+                            $attrs['priceType'] = $options['priceType'];
+                            $attrs['deposit'] = $options['deposit'];
+                        }
+                        $attrs['occupancy'] = $options['occupancy'];
+                        $attrs['buildYear'] = $options['buildYear'];
+                        $attrs['totalFloor'] = $options['totalFloor'];
+                        $attrs['parking'] = $options['parking'];
+                        $attrs['bathrooms'] = $options['bathrooms'];
+                        $attrs['position'] = $options['position'];
+                        $attrs['view360'] = $options['view360'];
+                        $attrs['videoLink'] = $options['videoLink'];
+                        $content->attrs = Json::encode($attrs);
+
+                        if ($content->save()) {
+                            if ($pixxi->save()) {
+                                //Contents locals creation
+                                $locals = $content->locals;
+                                foreach ($locals as $local) {
+                                    $local->title = $title;
+                                    $local->excerpt = $description;
+                                    if ($local->save()) {
+                                        $listOfIds[] = $id;
+                                    } else {
+                                        print_r($local->errors);
+                                    }
+                                }
+                            } else {
+                                print_r($pixxi->errors);
+                            }
+                        } else {
+                            print_r($content->errors);
+                        }
                     }
                 }
             }
 
-
             // Delete unactive contents
             if (count($listOfIds) > 0) {
-                $unActiveListings = Pixxicrm::find()->where(['not in', 'remote_id', $listOfIds])->all();
+                $unActiveListings = Pixxicrm::find()->joinWith('content')->where(['not in', 'remote_id', $listOfIds])->andWhere(['content.status' => 'active'])->all();
                 foreach ($unActiveListings as $pixxiItem) {
                     $pixxiContent = $pixxiItem->content;
                     $pixxiContent->status = ContentStatus::DELETED->value;
                     if ($pixxiContent->save()) {
-                        echo Console::ansiFormat("Listing:" . $pixxiContent->remote_id . ' has been deleted', [Console::FG_YELLOW]) . "\n";
+                        echo Console::ansiFormat("Listing:" . $pixxiItem->remote_id . ' has been deleted', [Console::FG_YELLOW]) . "\n";
                     } else {
                         print_r($pixxiContent->errors);
                     }
                 }
+                echo Console::ansiFormat(count($unActiveListings) . " of listing: has been deleted", [Console::FG_PURPLE]) . "\n";
             }
         } else {
             echo Console::ansiFormat("Message:" . $response->data['message'], [Console::FG_RED]) . "\n";
