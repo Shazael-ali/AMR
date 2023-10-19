@@ -16,21 +16,36 @@ use yii\base\Component;
 
 class Pixxi extends Component
 {
+    static $offplan_values = ['OFF_PLAN_PRIMARY', 'OFF_PLAN', 'OFF_PLAN_SECONDARY'];
+    static $residential_values = [
+        'APARTMENT', 'VILLA',
+        'TOWNHOUSE', 'PENTHOUSE',
+        'HOTEL_APARTMENT', 'DUPLEX',
+        'RESIDENTIAL_FLOOR',
+        'RESIDENTIAL_PLOT',
+        'RESIDENTIAL_BUILDING',
+        'COMPOUND'
+    ];
+    static  $commertial_values = [
+        'OFFICE, SHOP',
+        'COMMERCIAL_BUILDING',
+        'COMMERCIAL_FLOOR',
+        'COMMERCIAL_PLOT',
+        'LABOR_CAMP', 'RETAIL',
+        'SHOW_ROOM',
+        'COMMERCIAL_VILLA',
+        'WAREHOUSE', 'FARM', 'FACTORY,
+HOTEL'
+    ];
+
     public static function syncPixxicrm()
     {
-        // Create Http client instance and prepare request
-        $client = new Client();
-        $response = $client->createRequest()
-            ->setMethod('POST')
-            ->setFormat(Client::FORMAT_JSON)
-            ->setUrl('https://pixxicrm.ae/api/sync/pixxi/AMR')
-            ->setData([
-                "dateStart" => "2000-01-01 00:00:00",
-                "dateEnd" => "2030-01-01 23:59:59",
-                "status" => "ACTIVE"
-            ])
-            ->addHeaders(['content-type' => 'application/json'])
-            ->send();
+        // Fetch Data
+        $response = Api::post('https://pixxicrm.ae/api/sync/pixxi/AMR', [
+            "dateStart" => "2000-01-01 00:00:00",
+            "dateEnd" => "2030-01-01 23:59:59",
+            "status" => "ACTIVE"
+        ]);
 
         echo Console::ansiFormat("Request Results:", [Console::FG_YELLOW]) . "\n";
 
@@ -40,38 +55,19 @@ class Pixxi extends Component
             $list = $data['list'];
             $totalListings = $data['totalListings'];
             $listOfIds = [];
-            $offplan_values = ['OFF_PLAN_PRIMARY', 'OFF_PLAN', 'OFF_PLAN_SECONDARY'];
-            $residential_values = [];
-            $commertial_values = [];
 
-            //Parents Categories
+            //Parents Categories ( get or create )
             $countryCat = Pixxi::initCategory('Country');
             $listingTypeCat = Pixxi::initCategory('Listing Type');
             $propertyTypeCat = Pixxi::initCategory('Property Type');
             $offplanCategory = Pixxi::initCategory('OFF-PLAN');
 
-            //Children Categories
-            $uaeCategory = CategoryLocal::find()->where(['title' => 'UAE'])->one()->category_id;
-            $sellCategory = CategoryLocal::find()->where(['title' => 'SELL'])->one()->category_id;
-            $rentCategory = CategoryLocal::find()->where(['title' => 'RENT'])->one()->category_id;
-            $commercialCategory = CategoryLocal::find()->where(['title' => 'COMMERCIAL'])->one()->category_id;
-            $residentialCategory = CategoryLocal::find()->where(['title' => 'RESIDENTIAL'])->one()->category_id;
-
-            if (!$uaeCategory) {
-                $uaeCategory = Pixxi::initCategory('UAE', $countryCat);
-            }
-            if (!$sellCategory) {
-                $sellCategory = Pixxi::initCategory('SELL', $listingTypeCat);
-            }
-            if (!$rentCategory) {
-                $rentCategory = Pixxi::initCategory('RENT', $listingTypeCat);
-            }
-            if (!$commercialCategory) {
-                $commercialCategory = Pixxi::initCategory('COMMERCIAL', $propertyTypeCat);
-            }
-            if (!$residentialCategory) {
-                $residentialCategory = Pixxi::initCategory('RESIDENTIAL', $propertyTypeCat);
-            }
+            //Children Categories ( get or create )
+            $uaeCategory = Pixxi::initCategory('UAE', $countryCat);
+            $sellCategory = Pixxi::initCategory('SELL', $listingTypeCat);
+            $rentCategory = Pixxi::initCategory('RENT', $listingTypeCat);
+            $commercialCategory = Pixxi::initCategory('COMMERCIAL', $propertyTypeCat);
+            $residentialCategory = Pixxi::initCategory('RESIDENTIAL', $propertyTypeCat);
 
             echo Console::ansiFormat("Found a list of " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
 
@@ -80,6 +76,7 @@ class Pixxi extends Component
                     $id = $property['id'];
                     $title = $property['title'];
                     $description = $property['description'];
+                    $community = $property['community'];
                     $developer = $property['developer'];
                     $listingType = $property['listingType'];
                     $price = $property['price'];
@@ -104,6 +101,7 @@ class Pixxi extends Component
                         $content->position = 0;
                         //initialize ATTRS fields
                         $attrs = [
+                            'community' => $community,
                             'price'  => $price,
                             'size' => $size,
                             'bedRooms' => $bedRooms,
@@ -165,13 +163,20 @@ class Pixxi extends Component
                                 // Link to SEll (AND OFFPLAN) or RENT 
                                 if ($listingType == 'SELL') {
                                     if (Pixxi::linkContent($content->id, $sellCategory)) {
-                                        if (in_array($options['completionStatus'], $offplan_values) && $offplanCategory) {
+                                        if (in_array($options['completionStatus'], Pixxi::$offplan_values) && $offplanCategory) {
                                             Pixxi::linkContent($content->id, $offplanCategory);
                                         }
                                     }
                                 } else {
                                     Pixxi::linkContent($content->id, $rentCategory);
                                 }
+                                // Link to commertial or residential categories
+                                if (in_array($propertyType, Pixxi::$residential_values)) {
+                                    Pixxi::linkContent($content->id, $residentialCategory);
+                                } elseif (in_array($propertyType, Pixxi::$commertial_values)) {
+                                    Pixxi::linkContent($content->id, $commercialCategory);
+                                }
+                                echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Created Successfully', [Console::FG_GREEN]) . "\n";
                             } else {
                                 print_r($pixxi->errors);
                             }
@@ -184,6 +189,7 @@ class Pixxi extends Component
                         $content->status = ContentStatus::ACTIVE->value;
                         $attrs =  $content->attrs;
                         //Edit ATTRS fields
+                        $attrs['community'] = $community;
                         $attrs['price'] = $price;
                         $attrs['size'] = $size;
                         $attrs['bedRooms'] = $bedRooms;
@@ -197,6 +203,7 @@ class Pixxi extends Component
                         $attrs['photos'] = implode(',', $photos);
                         $attrs['developer'] = $developer;
 
+                        // Add specific options foreach of sell and rent listings
                         if ($listingType == 'SELL') {
                             $attrs['completionStatus'] = $options['completionStatus'];
                             $attrs['rentExpiry'] = $options['rentExpiry'];
@@ -208,6 +215,7 @@ class Pixxi extends Component
                             $attrs['priceType'] = $options['priceType'];
                             $attrs['deposit'] = $options['deposit'];
                         }
+                        //add mutual options
                         $attrs['occupancy'] = $options['occupancy'];
                         $attrs['buildYear'] = $options['buildYear'];
                         $attrs['totalFloor'] = $options['totalFloor'];
@@ -265,7 +273,7 @@ class Pixxi extends Component
 
     public static function initCategory(string $title, $parent = null)
     {
-        $category = Category::find()->joinWith(['local'])->where(['local.title' => $title])->one();
+        $category = Category::find()->joinWith(['local local'])->where(['local.title' => $title])->one();
         if (!$category) {
             $category = new Category();
             $category->type = 'listings';

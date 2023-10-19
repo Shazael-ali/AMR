@@ -5,9 +5,12 @@ use app\lib\cms\ContentType;
 $content = new ContentType();
 
 $content->linked();
+
 $content->col1()->field('price')->label('Price (AED)')->type('string');
 $content->col2()->field('size')->label('Size (sqft)')->type('string');
+$content->col3()->field('community')->label('Community')->type('string');
 $content->col3()->field('bedRooms')->label('Bed Rooms')->type('string');
+
 $content->col1()->field('propertyType')->label('Property Type')->type('string');
 $content->col2()->field('completionStatus')->label('Completion Status (SELL)')->type('string');
 $content->col3()->field('rentExpiry')->label('Rent Expiry (SELL)')->type('string');
