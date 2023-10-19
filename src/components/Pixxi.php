@@ -3,6 +3,7 @@
 namespace app\components;
 
 use app\enums\ContentStatus;
+use app\models\Category;
 use app\models\CategoryLocal;
 use app\models\Content;
 use app\models\ContentCategory;
@@ -39,7 +40,38 @@ class Pixxi extends Component
             $list = $data['list'];
             $totalListings = $data['totalListings'];
             $listOfIds = [];
-            $uaeCategory = CategoryLocal::find()->where(['title' => 'UAE'])->one();
+            $offplan_values = ['OFF_PLAN_PRIMARY', 'OFF_PLAN', 'OFF_PLAN_SECONDARY'];
+            $residential_values = [];
+            $commertial_values = [];
+
+            //Parents Categories
+            $countryCat = Pixxi::initCategory('Country');
+            $listingTypeCat = Pixxi::initCategory('Listing Type');
+            $propertyTypeCat = Pixxi::initCategory('Property Type');
+            $offplanCategory = Pixxi::initCategory('OFF-PLAN');
+
+            //Children Categories
+            $uaeCategory = CategoryLocal::find()->where(['title' => 'UAE'])->one()->category_id;
+            $sellCategory = CategoryLocal::find()->where(['title' => 'SELL'])->one()->category_id;
+            $rentCategory = CategoryLocal::find()->where(['title' => 'RENT'])->one()->category_id;
+            $commercialCategory = CategoryLocal::find()->where(['title' => 'COMMERCIAL'])->one()->category_id;
+            $residentialCategory = CategoryLocal::find()->where(['title' => 'RESIDENTIAL'])->one()->category_id;
+
+            if (!$uaeCategory) {
+                $uaeCategory = Pixxi::initCategory('UAE', $countryCat);
+            }
+            if (!$sellCategory) {
+                $sellCategory = Pixxi::initCategory('SELL', $listingTypeCat);
+            }
+            if (!$rentCategory) {
+                $rentCategory = Pixxi::initCategory('RENT', $listingTypeCat);
+            }
+            if (!$commercialCategory) {
+                $commercialCategory = Pixxi::initCategory('COMMERCIAL', $propertyTypeCat);
+            }
+            if (!$residentialCategory) {
+                $residentialCategory = Pixxi::initCategory('RESIDENTIAL', $propertyTypeCat);
+            }
 
             echo Console::ansiFormat("Found a list of " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
 
@@ -48,6 +80,7 @@ class Pixxi extends Component
                     $id = $property['id'];
                     $title = $property['title'];
                     $description = $property['description'];
+                    $developer = $property['developer'];
                     $listingType = $property['listingType'];
                     $price = $property['price'];
                     $size = $property['size'];
@@ -81,7 +114,8 @@ class Pixxi extends Component
                             'agentAvatar' => [
                                 'url' => $agent['avatar']
                             ],
-                            'photos' => implode(',', $photos)
+                            'photos' => implode(',', $photos),
+                            'developer' => $developer
                         ];
 
                         if ($listingType == 'SELL') {
@@ -89,7 +123,7 @@ class Pixxi extends Component
                             $attrs['rentExpiry'] = $options['rentExpiry'];
                             $attrs['acCharge'] = $options['acCharge'];
                             $attrs['serviceCharge'] = $options['serviceCharge'];
-                            $attrs['hasMortgage'] = $options['hasMortgage'];
+                            // $attrs['hasMortgage'] = $options['hasMortgage'];
                         } elseif ($listingType == 'RENT') {
                             $attrs['cheques'] = $options['cheques'];
                             $attrs['priceType'] = $options['priceType'];
@@ -124,13 +158,19 @@ class Pixxi extends Component
                                         print_r($local->errors);
                                     }
                                 }
+                                //link to UAE country
                                 if ($uaeCategory) {
-                                    $ContentCategory = new ContentCategory();
-                                    $ContentCategory->content_id = $content->id;
-                                    $ContentCategory->category_id = $uaeCategory->category_id;
-                                    if (!$ContentCategory->save()) {
-                                        print_r($ContentCategory->errors);
+                                    Pixxi::linkContent($content->id, $uaeCategory);
+                                }
+                                // Link to SEll (AND OFFPLAN) or RENT 
+                                if ($listingType == 'SELL') {
+                                    if (Pixxi::linkContent($content->id, $sellCategory)) {
+                                        if (in_array($options['completionStatus'], $offplan_values) && $offplanCategory) {
+                                            Pixxi::linkContent($content->id, $offplanCategory);
+                                        }
                                     }
+                                } else {
+                                    Pixxi::linkContent($content->id, $rentCategory);
                                 }
                             } else {
                                 print_r($pixxi->errors);
@@ -144,19 +184,6 @@ class Pixxi extends Component
                         $content->status = ContentStatus::ACTIVE->value;
                         $attrs =  $content->attrs;
                         //Edit ATTRS fields
-                        $attrs = [
-                            'price'  => $price,
-                            'size' => $size,
-                            'bedRooms' => $bedRooms,
-                            'propertyType' => implode(',', $propertyType),
-                            'agentName' => $agent['name'],
-                            'agentEmail' => $agent['email'],
-                            'agentPhone' => $agent['phone'],
-                            'agentAvatar' => [
-                                'url' => $agent['avatar']
-                            ],
-                            'photos' => implode(',', $photos)
-                        ];
                         $attrs['price'] = $price;
                         $attrs['size'] = $size;
                         $attrs['bedRooms'] = $bedRooms;
@@ -168,13 +195,14 @@ class Pixxi extends Component
                             'url' => $agent['avatar']
                         ];
                         $attrs['photos'] = implode(',', $photos);
+                        $attrs['developer'] = $developer;
 
                         if ($listingType == 'SELL') {
                             $attrs['completionStatus'] = $options['completionStatus'];
                             $attrs['rentExpiry'] = $options['rentExpiry'];
                             $attrs['acCharge'] = $options['acCharge'];
                             $attrs['serviceCharge'] = $options['serviceCharge'];
-                            $attrs['hasMortgage'] = $options['hasMortgage'];
+                            // $attrs['hasMortgage'] = $options['hasMortgage'];
                         } elseif ($listingType == 'RENT') {
                             $attrs['cheques'] = $options['cheques'];
                             $attrs['priceType'] = $options['priceType'];
@@ -231,6 +259,47 @@ class Pixxi extends Component
             }
         } else {
             echo Console::ansiFormat("Request failed with message:" . $response->data['message'], [Console::FG_RED]) . "\n";
+        }
+    }
+
+
+    public static function initCategory(string $title, $parent = null)
+    {
+        $category = Category::find()->joinWith(['local'])->where(['local.title' => $title])->one();
+        if (!$category) {
+            $category = new Category();
+            $category->type = 'listings';
+            $category->parent_id = $parent;
+            $category->path = '';
+            $category->position = 0;
+            if ($category->save()) {
+                foreach (languages() as $lang) {
+                    $local = new CategoryLocal();
+                    $local->category_id = $category->id;
+                    $local->title = $title;
+                    $local->excerpt = '';
+                    $local->language = $lang['value'];
+                    if ($local->save()) {
+                    } else {
+                        print_r($local->errors);
+                    }
+                }
+                return $category->id;
+            }
+        } else {
+            return $category->id;
+        }
+    }
+    public static function linkContent(int $content, int $category)
+    {
+        $contentCategory = new ContentCategory();
+        $contentCategory->content_id = $content;
+        $contentCategory->category_id = $category;
+        if (!$contentCategory->save()) {
+            print_r($contentCategory->errors);
+            return false;
+        } else {
+            return true;
         }
     }
 }

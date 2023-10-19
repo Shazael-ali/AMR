@@ -14,20 +14,20 @@ import TagsInput from '@/modules/form/components/TagsInput.vue';
 import EditorInput from '@/modules/editor/components/EditorInput.vue';
 import PhoneInput from "@/modules/phone/components/PhoneInput.vue";
 
-export const fields: {[name: string]: any} = {
-    string: StringInput,
-    text: TextInput,
-    radio: RadioInput,
-    checkbox: CheckInput,
-    date: DateInput,
-    image: ImageInput,
-    file: FileInput,
-    range: RangeInput,
-    select: SelectInput,
-    toggle: ToggleInput,
-    gallery: GalleryInput,
-    tags: TagsInput,
-    editor: EditorInput,
-    repeater: RepeaterInput,
-    phone: PhoneInput,
-  }
+export const fields: { [name: string]: any } = {
+  string: StringInput,
+  text: TextInput,
+  radio: RadioInput,
+  checkbox: CheckInput,
+  date: DateInput,
+  image: ImageInput,
+  file: FileInput,
+  range: RangeInput,
+  select: SelectInput,
+  toggle: ToggleInput,
+  gallery: GalleryInput,
+  tags: TagsInput,
+  editor: EditorInput,
+  repeater: RepeaterInput,
+  phone: PhoneInput,
+}
