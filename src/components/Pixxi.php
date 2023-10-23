@@ -210,7 +210,9 @@ class Pixxi extends Component
                         $attrs['totalFloor'] = $options['totalFloor'];
                         $attrs['parking'] = $options['parking'];
                         $attrs['bathrooms'] = $options['bathrooms'];
-                        $attrs['location'] = $options['position'];
+                        if (isset($options['position'])) {
+                            $attrs['location'] = $options['position'];
+                        }
                         // $attrs['view360'] = $options['view360'];
                         // $attrs['video'] = [
                         //     'url' => $options['videoLink']
@@ -230,7 +232,11 @@ class Pixxi extends Component
                                         print_r($local->errors);
                                     }
                                 }
-                                Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $options['completionStatus'], $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                                if (isset($options['completionStatus'])) {
+                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory, $options['completionStatus']);
+                                } else {
+                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                                }
                                 echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Updated Successfully', [Console::FG_CYAN]) . "\n";
                             } else {
                                 print_r($pixxi->errors);
