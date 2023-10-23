@@ -132,7 +132,10 @@ class Pixxi extends Component
                         $attrs['totalFloor'] = $options['totalFloor'];
                         $attrs['parking'] = $options['parking'];
                         $attrs['bathrooms'] = $options['bathrooms'];
-                        $attrs['location'] = $options['position'];
+                        if (isset($options['position'])) {
+                            $attrs['location'] = $options['position'];
+                        }
+
                         // $attrs['view360'] = $options['view360'];
                         // $attrs['video'] = [
                         //     'url' => $options['videoLink']
@@ -156,7 +159,11 @@ class Pixxi extends Component
                                         print_r($local->errors);
                                     }
                                 }
-                                Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $options['completionStatus'], $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                                if (isset($options['completionStatus'])) {
+                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory, $options['completionStatus']);
+                                } else {
+                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                                }
                                 echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Created Successfully', [Console::FG_GREEN]) . "\n";
                             } else {
                                 print_r($pixxi->errors);
@@ -296,7 +303,7 @@ class Pixxi extends Component
         }
     }
 
-    public static function linkToCategories(int $uaeCategory, int $content, string $listingType, int $sellCategory, string $completionStatus, int $offplanCategory, string $rentCategory, string $propertyType, int $residentialCategory, int $commercialCategory)
+    public static function linkToCategories(int $uaeCategory, int $content, string $listingType, int $sellCategory, int $offplanCategory, string $rentCategory, string $propertyType, int $residentialCategory, int $commercialCategory, string $completionStatus = null)
     {
         //link to UAE country
         if ($uaeCategory) {
@@ -304,10 +311,8 @@ class Pixxi extends Component
         }
         // Link to SEll (AND OFFPLAN) or RENT 
         if ($listingType == 'SELL') {
-            if (Pixxi::linkContent($content, $sellCategory)) {
-                if (in_array($completionStatus, Pixxi::$offplan_values) && $offplanCategory) {
-                    Pixxi::linkContent($content, $offplanCategory);
-                }
+            if (Pixxi::linkContent($content, $sellCategory) && $completionStatus && in_array($completionStatus, Pixxi::$offplan_values) && $offplanCategory) {
+                Pixxi::linkContent($content, $offplanCategory);
             }
         } else {
             Pixxi::linkContent($content, $rentCategory);
