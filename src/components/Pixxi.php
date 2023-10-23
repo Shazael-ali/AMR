@@ -2,6 +2,7 @@
 
 namespace app\components;
 
+use app\enums\CategoryStatus;
 use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\CategoryLocal;
@@ -278,6 +279,8 @@ class Pixxi extends Component
             $category->parent_id = $parent;
             $category->path = '';
             $category->position = 0;
+            $category->status = CategoryStatus::ACTIVE->value;
+
             if ($category->save()) {
                 foreach (languages() as $lang) {
                     $local = new CategoryLocal();

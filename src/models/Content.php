@@ -136,7 +136,7 @@ class Content extends \app\components\inherits\db\ActiveRecord
         $query = new \app\queries\ContentQuery(get_called_class());
         if (!empty(static::$joins) && is_array(static::$joins)) {
             $query->from(['content' => static::tableName()]);
-            $query->joinWith(static::$joins, true, 'INNER JOIN');
+            $query->joinWith(static::$joins, true, 'LEFT JOIN');
             $query->groupBy('content.id');
         }
         return $query;
