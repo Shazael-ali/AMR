@@ -9,6 +9,7 @@ use app\models\ContentCategory;
 use app\models\ContentLocal;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
+use yii\data\ActiveDataProvider;
 
 class ContentController extends ActiveController
 {
@@ -20,6 +21,9 @@ class ContentController extends ActiveController
             Content::$joins = [
                 'locals' => function ($query) {
                     $query->from(['locals' => ContentLocal::tableName()]);
+                },
+                'contentCategories' => function ($query) {
+                    $query->from(['categories' => ContentCategory::tableName()]);
                 }
             ];
         } else if (in_array($action->id, ['create', 'update'])) {
@@ -64,15 +68,19 @@ class ContentController extends ActiveController
             'class' => ActiveDataFilter::class,
             'searchModel' => function () {
                 $fields = (new $this->modelClass())->attributes;
-                return (new DynamicModel($fields))
-                    ->addRule(['id'], 'safe')
+                return (new DynamicModel([...$fields, 'cid' => null]))
+                    ->addRule(['id', 'cid'], 'safe')
                     ->addRule(['title', 'excerpt', 'type', 'blocks', 'status'], 'trim')
                     ->addRule(['title', 'excerpt', 'type', 'blocks', 'status'], 'string');
             },
+            'attributeMap' => [
+                'cid' => '{{categories}}.[[category_id]]',
+            ],
         ];
 
         return $actions;
     }
+
 
     public function actionSoftDelete($id)
     {

@@ -192,6 +192,8 @@ const select = (tab: any) => {
 const updateTextCol = (el: any) => {
   textCols.value.push(el);
 };
+const categoriesList = ref<any[]>([]);
+const selectedCategory = ref<any>('all');
 
 const statusList = computed(() => {
   return [
@@ -228,12 +230,7 @@ const fetchCategories = () => {
       `/categories?expand=local&filter[type]=${type}&sort=position,local.name`
     )
     .then(async ({ data }: any) => {
-      // const icon = await (createComponent<IconProps, IconExpose, any>(Icon))({
-      //       path: mdiRayStart,
-      //     });
-      //     console.log(icon)
-      // console.log(mdiRayStart)
-      // console.log(icon.svg())
+      categoriesList.value = data
       categories.value = displayTree(
         (item: any, prefix: string, level: number, hasChildren: boolean) => {
           return {
@@ -260,6 +257,10 @@ const closeCategories = () => {
 
 const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
 
+const refresh = () => {
+  crud.value?.refresh();
+}
+
 const syncListings = () => {
   api()
     .post(
@@ -275,13 +276,33 @@ const syncListings = () => {
 
 fetchCategories();
 </script>
+<style lang="scss" scoped>
+.select-category {
+  background-color: white;
+  border: none;
+  overflow: hidden;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  width: 7rem;
+  font-size: .8rem;
+  text-align: center;
+}
+</style>
 <template>
-  <Crud ref="crud" :fields="fields" :fetch="fetch<
+  <Crud :key="selectedCategory" ref="crud" :fields="fields" :fetch="fetch<
     Item>
     ('/contents',
       'local,locals,categories',
-      { filter: { type: { like: realType } } })
+      { filter: { type: { like: realType }, ...(selectedCategory === 'all' ? {} : { cid: selectedCategory }) } })
     ">
+    <template #before-search>
+      <select class="select-category" v-model="selectedCategory" @change="refresh()">
+        <option value="all">All</option>
+        <template v-for="(item, i) in categoriesList">
+          <option :value="item.id">{{ item.local.title }}</option>
+        </template>
+      </select>
+    </template>
     <template #topActions>
       <template v-if="!maxContents(type)">
         <template v-if="type == 'listings'">
