@@ -100,6 +100,7 @@ class Pixxi extends Component
                         $content->position = 0;
                         //initialize ATTRS fields
                         $attrs = [
+                            'listingType' => $listingType,
                             'community' => $community,
                             'price'  => $price,
                             'size' => $size,
@@ -169,6 +170,7 @@ class Pixxi extends Component
                         $content->status = ContentStatus::ACTIVE->value;
                         $attrs =  $content->attrs;
                         //Edit ATTRS fields
+                        $attrs['listingType'] = $listingType;
                         $attrs['community'] = $community;
                         $attrs['price'] = $price;
                         $attrs['size'] = $size;

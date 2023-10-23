@@ -9,6 +9,7 @@ import {
   mdiAutorenew,
   mdiCogOutline,
   mdiDelete,
+  mdiContentDuplicate,
   mdiFileTree,
   mdiPencil,
   mdiPlusThick,
@@ -159,6 +160,18 @@ const remove = (data: any) => {
   });
 };
 
+const duplicate = (data: any) => {
+  let request;
+  delete data.id;
+  request = api().post("/contents", data);
+  request.then(() => {
+    successToast(
+      `${title.value} ${data.locals[0].title} duplicated Successfully`
+    );
+    crud.value?.refresh();
+  });
+};
+
 const tabs = computed(() => {
   return [
     ...languages().map((language: any) => {
@@ -300,6 +313,11 @@ fetchCategories();
       </Button>
       <Button color="danger" class="text-light" @click="remove(item)" size="sm">
         <Icon :path="mdiDelete" color="light" />Delete
+      </Button>
+    </template>
+    <template #moreActions="{ item }">
+      <Button color="warning" class="text-light" @click="duplicate(item)" size="sm">
+        <Icon :path="mdiContentDuplicate" color="light" />Duplicate
       </Button>
     </template>
     <template #idValue="{ item }">
