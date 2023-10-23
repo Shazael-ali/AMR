@@ -11,7 +11,6 @@ use app\models\ContentLocal;
 use app\models\Pixxicrm;
 use yii\helpers\Console;
 use yii\helpers\Json;
-use yii\httpclient\Client;
 use yii\base\Component;
 
 class Pixxi extends Component
@@ -27,15 +26,15 @@ class Pixxi extends Component
         'COMPOUND'
     ];
     static  $commertial_values = [
-        'OFFICE, SHOP',
+        'OFFICE', 'SHOP',
         'COMMERCIAL_BUILDING',
         'COMMERCIAL_FLOOR',
         'COMMERCIAL_PLOT',
         'LABOR_CAMP', 'RETAIL',
         'SHOW_ROOM',
         'COMMERCIAL_VILLA',
-        'WAREHOUSE', 'FARM', 'FACTORY,
-HOTEL'
+        'WAREHOUSE', 'FARM', 'FACTORY',
+        'HOTEL'
     ];
 
     public static function syncPixxicrm()
@@ -156,26 +155,7 @@ HOTEL'
                                         print_r($local->errors);
                                     }
                                 }
-                                //link to UAE country
-                                if ($uaeCategory) {
-                                    Pixxi::linkContent($content->id, $uaeCategory);
-                                }
-                                // Link to SEll (AND OFFPLAN) or RENT 
-                                if ($listingType == 'SELL') {
-                                    if (Pixxi::linkContent($content->id, $sellCategory)) {
-                                        if (in_array($options['completionStatus'], Pixxi::$offplan_values) && $offplanCategory) {
-                                            Pixxi::linkContent($content->id, $offplanCategory);
-                                        }
-                                    }
-                                } else {
-                                    Pixxi::linkContent($content->id, $rentCategory);
-                                }
-                                // Link to commertial or residential categories
-                                if (in_array($propertyType, Pixxi::$residential_values)) {
-                                    Pixxi::linkContent($content->id, $residentialCategory);
-                                } elseif (in_array($propertyType, Pixxi::$commertial_values)) {
-                                    Pixxi::linkContent($content->id, $commercialCategory);
-                                }
+                                Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $options['completionStatus'], $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
                                 echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Created Successfully', [Console::FG_GREEN]) . "\n";
                             } else {
                                 print_r($pixxi->errors);
@@ -241,6 +221,8 @@ HOTEL'
                                         print_r($local->errors);
                                     }
                                 }
+                                Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $options['completionStatus'], $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                                echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Updated Successfully', [Console::FG_CYAN]) . "\n";
                             } else {
                                 print_r($pixxi->errors);
                             }
@@ -275,6 +257,7 @@ HOTEL'
     {
         $category = Category::find()->joinWith(['local local'])->where(['local.title' => $title])->one();
         if (!$category) {
+
             $category = new Category();
             $category->type = 'listings';
             $category->parent_id = $parent;
@@ -308,6 +291,30 @@ HOTEL'
             return false;
         } else {
             return true;
+        }
+    }
+
+    public static function linkToCategories(int $uaeCategory, int $content, string $listingType, int $sellCategory, string $completionStatus, int $offplanCategory, string $rentCategory, string $propertyType, int $residentialCategory, int $commercialCategory)
+    {
+        //link to UAE country
+        if ($uaeCategory) {
+            Pixxi::linkContent($content, $uaeCategory);
+        }
+        // Link to SEll (AND OFFPLAN) or RENT 
+        if ($listingType == 'SELL') {
+            if (Pixxi::linkContent($content, $sellCategory)) {
+                if (in_array($completionStatus, Pixxi::$offplan_values) && $offplanCategory) {
+                    Pixxi::linkContent($content, $offplanCategory);
+                }
+            }
+        } else {
+            Pixxi::linkContent($content, $rentCategory);
+        }
+        // Link to commertial or residential categories
+        if (in_array($propertyType, Pixxi::$residential_values)) {
+            Pixxi::linkContent($content, $residentialCategory);
+        } elseif (in_array($propertyType, Pixxi::$commertial_values)) {
+            Pixxi::linkContent($content, $commercialCategory);
         }
     }
 }
