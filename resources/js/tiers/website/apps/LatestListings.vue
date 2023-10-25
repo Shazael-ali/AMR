@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, onMounted, nextTick, Teleport } from 'vue';
 import Swiper, { Autoplay } from 'swiper';
 import { metadata } from '@/lib/metadata';
 import { api } from '@/lib/api';
 import { successToast, warningToast } from '@/modules/bootstrap/lib/toast';
+import { confirm } from '@/modules/bootstrap/lib/confirm';
 
 type Props = {
     default: any,
@@ -14,7 +15,7 @@ const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
 const baseUrl = metadata()?.url?.base.absolute;
 const apartments = ref<any[]>([]);
-
+const popup = ref<boolean>(false)
 const fetchLatestApartments = () => {
     api().get('/latest-apartments').then(({ data }: any) => {
         apartments.value = data;
@@ -48,7 +49,7 @@ const create = () => {
         speed: 1500,
         effect: 'fade',
         spaceBetween: 15,
-
+        autoHeight: true,
         breakpoints: {
             0: {
                 slidesPerView: 1.4,
@@ -65,7 +66,6 @@ const create = () => {
 
 
 const addToWishlist = (id: number, event) => {
-
     api().post("/add-to-wishlist", { 'id': id }).then((response: any) => {
         switch (response.data) {
             case 1:
@@ -83,7 +83,11 @@ const addToWishlist = (id: number, event) => {
                 childElement.classList.remove('active');
                 break;
             case -1:
-
+                confirm(`You Must be logged in`, "Click Yes Button to redirect into The Login's Page").then((confirmed: boolean) => {
+                    if (confirmed) {
+                        window.location.href = baseUrl + '/Login';
+                    }
+                });
                 break;
             default:
                 console.log('default');
@@ -100,6 +104,16 @@ const addToWishlist = (id: number, event) => {
 
         .swiper-slide {
             display: flex;
+
+            .apapartment {
+                .image {
+                    .purpose {
+                        p {
+                            text-transform: capitalize;
+                        }
+                    }
+                }
+            }
 
             .cont {
                 display: flex;
@@ -138,7 +152,7 @@ const addToWishlist = (id: number, event) => {
                             <img class="img" :src="apartment.attrs.images[0].image.url" alt="">
                         </template>
                         <div class="purpose">
-                            <p>{{ apartment.listingType }}</p>
+                            <p>{{ apartment.listingType.toLowerCase() }}</p>
                             <img :src="baseUrl + '/images/purposeTab.svg'" alt="">
                         </div>
                         <div class="favorite" @click="addToWishlist(apartment.id, $event)">
@@ -153,7 +167,7 @@ const addToWishlist = (id: number, event) => {
 
                     <div class="content">
                         <div class="white-area">
-                            <p class="type">{{ apartment.propertyType }}</p>
+                            <p class="type">{{ apartment.propertyType.toLowerCase() }}</p>
                             <p class="area">{{ apartment.attrs.size }} sq.ft</p>
                         </div>
                         <div class="cont">
@@ -180,4 +194,7 @@ const addToWishlist = (id: number, event) => {
             </div>
         </div>
     </div>
+    <template v-if="popup">
+
+    </template>
 </template>

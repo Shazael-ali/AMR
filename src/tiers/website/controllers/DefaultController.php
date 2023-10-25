@@ -115,6 +115,21 @@ class DefaultController extends Controller
         return $this->render("careers.twig", ['default' => $default, 'currentUrl' => $currentUrl]);
     }
 
+    public function actionWishlist()
+    {
+        if (!isAuth()) {
+            return $this->redirect(['/default/index']);
+        }
+   
+        $wishlist= getWishlist(identity()->id);
+        $items= $wishlist->items;
+        $contents=[];
+        foreach ($items as $item) {
+            $contents[]= $item->content;
+        }
+
+        return $this->render("wishlist.twig", ['wishlistItemsModels'=> $contents]);
+    }
 
     public function actionPropertyManagement()
     {

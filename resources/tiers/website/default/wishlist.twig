@@ -1,0 +1,14 @@
+{{ "Wishlist" | title }}
+{{ seo('wishlist-' ~ language(), this.title, "", [], true) }}
+{% if isAuth() %}
+{% set wishlistItems = getWishlistItems(identity().id) %}
+{% else %}
+{% set wishlistItems = [] %}
+{% endif %}
+
+<section class="listings-section">
+	<div class="container">
+		{{"website/WishlistListings" | vue({wishlistItems:wishlistItems,wishlistItemsModels:wishlistItemsModels})}}
+	</div>
+</section>
+

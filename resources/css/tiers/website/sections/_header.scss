@@ -220,6 +220,36 @@
 
                 }
 
+                .favorite {
+                    position: relative;
+                    width: 4rem;
+                    height: 4rem;
+                    border-radius: 2rem;
+                    display: flex;
+                    background-color: rgba(0, 0, 0, 1);
+                    margin-left: 1rem;
+                    padding: 0;
+                    svg {
+                        width: 2rem;
+                        object-fit: contain;
+                        stroke: $white;
+                        margin: auto;
+                        overflow: visible;
+                        pointer-events: none;
+
+                        path {
+                            fill: transparent;
+                            transition: .5s;
+                        }
+
+                        &.active {
+                            path {
+                                fill: $white;
+                            }
+                        }
+                    }
+                }
+
                 @include md() {
                     margin: auto 0 auto auto;
 

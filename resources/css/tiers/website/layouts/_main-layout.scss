@@ -73,6 +73,24 @@ html {
         }
     }
 
+    .modal-content {
+        font-size: 2rem;
+
+        .modal-header {
+            h5 {
+                font-size: 2.2rem;
+
+            }
+        }
+
+        .modal-footer {
+            button {
+                font-size: 2rem;
+
+            }
+        }
+    }
+
     .main-layout {
         display: flex;
         flex-direction: column;

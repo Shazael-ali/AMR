@@ -6,6 +6,7 @@ return [
     'Logout' => '/default/logout',
     'signup' => '/default/signup',
     'profile' => '/default/profile',
+    'wishlist' => '/default/wishlist',
     'about' => '/default/about',
     'contact' => '/default/contact',
     'team' => '/default/our-team',
