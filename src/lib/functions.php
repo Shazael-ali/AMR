@@ -16,6 +16,8 @@ use app\models\Notification;
 use app\models\Seo;
 use app\models\Session;
 use app\models\User;
+use app\models\Wishlist;
+use app\models\WishlistItem;
 use yii\helpers\Console;
 use yii\helpers\Inflector;
 use yii\helpers\Json;
@@ -766,4 +768,35 @@ function seo($target, $title, $description, $keywords = [], $isDefault = false)
 function uploadManager(): UploadManager
 {
     return app()->uploadManager;
+}
+
+
+//wishlist
+
+function getWishlist(int $client_id)
+{
+    $wishlist = Wishlist::find()->where(['client_id' => $client_id])->one();
+
+    if (!$wishlist) {
+        $wishlist = new Wishlist();
+
+        $wishlist->client_id = $client_id;
+
+        if (!$wishlist->save()) {
+            error('Error while saving client wishlist');
+        }
+    }
+    return $wishlist;
+}
+
+function getWishlistItems(int $client_id)
+{
+    $items = [];
+
+    $wishlist = getWishlist($client_id);
+    $wishlistItems = WishlistItem::find()->where(['wishlist_id' => $wishlist->id, 'status' => 'active'])->all();
+    foreach ($wishlistItems as $item) {
+        $items[] = $item->content_id;
+    }
+    return $items;
 }

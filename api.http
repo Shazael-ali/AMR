@@ -2,8 +2,10 @@ POST https://pixxicrm.ae/api/sync/pixxi/AMR HTTP/1.1
 Content-Type: application/json
 
 {
-"dateStart": "2023-10-01 00:00:00",
-"dateEnd": "2023-10-10 23:59:59"
+    "listingType":"RENT",
+"dateStart": "2000-01-01 00:00:00",
+"dateEnd": "2030-01-01 23:59:59",
+"status":"ACTIVE"
 }
 
 ###

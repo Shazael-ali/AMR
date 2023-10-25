@@ -1,5 +1,10 @@
 {{ "Home" | title }}
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
+{% if isAuth() %}
+{% set wishlistItems = getWishlistItems(identity().id) %}
+{% else %}
+{% set wishlistItems = [] %}
+{% endif %}
 
 {% content "cms.contents.default.home" %}
 
@@ -12,7 +17,8 @@
 			<div class="feet">
 				<p>
 					<b>Need help?</b>
-					We are happy to support</p>
+					We are happy to support
+				</p>
 				<a href="{{ '/default/contact' | url}}">Contact Us</a>
 			</div>
 		</div>
@@ -21,7 +27,7 @@
 
 <section class="listings-section">
 	<div class="container">
-		{{"website/LatestListings" | vue({default:content.model.local})}}
+		{{"website/LatestListings" | vue({default:content.model.local,wishlistItems:wishlistItems})}}
 	</div>
 </section>
 
@@ -55,20 +61,20 @@
 				<p>{{ content.model.local.insights_light_text }}</p>
 			</div>
 			<div class="row">
-				{% contents type="blogs" limit="3"  %}
+				{% contents type="blogs" limit="3" %}
 				{% for content in contents %}
 
-					<div class="col col-12 col-md-4">
-						<div class="cont gradiant-black">
-							<div class="img">
-								<img src="{{content.attrs.thumbnail.url}}" alt="amr">
-							</div>
-							<div class="text">
-								<h3>{{content.local.attrs.date}}</h3>
-								<h2>{{content.local.title}}</h2>
-							</div>
+				<div class="col col-12 col-md-4">
+					<div class="cont gradiant-black">
+						<div class="img">
+							<img src="{{content.attrs.thumbnail.url}}" alt="amr">
+						</div>
+						<div class="text">
+							<h3>{{content.local.attrs.date}}</h3>
+							<h2>{{content.local.title}}</h2>
 						</div>
 					</div>
+				</div>
 				{% endfor %}
 				{% endcontents %}
 			</div>

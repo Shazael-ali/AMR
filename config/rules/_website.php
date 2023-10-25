@@ -3,6 +3,7 @@
 return [
     '' => '/default/index',
     'Login' => '/default/login',
+    'Logout' => '/default/logout',
     'signup' => '/default/signup',
     'profile' => '/default/profile',
     'about' => '/default/about',

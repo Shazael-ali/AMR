@@ -31,7 +31,7 @@ class Wishlist extends \app\components\inherits\db\ActiveRecord
     public function rules()
     {
         return [
-            [['id', 'client_id'], 'unique', 'targetAttribute' => ['content_id'], 'skipOnEmpty' => true],
+            [['id', 'client_id'], 'unique', 'targetAttribute' => ['client_id'], 'skipOnEmpty' => true],
         ];
     }
 

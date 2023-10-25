@@ -223,6 +223,7 @@
                                         stroke: $white;
                                         margin: auto;
                                         overflow: visible;
+                                        pointer-events: none;
 
                                         path {
                                             fill: transparent;
@@ -249,7 +250,7 @@
                                 .white-area {
                                     position: absolute;
                                     right: 0;
-                                    width: 90%;
+                                    width: 92%;
                                     z-index: 1;
                                     background-color: $white;
                                     top: 2px;
@@ -257,7 +258,7 @@
                                     display: flex;
                                     align-items: center;
                                     justify-content: space-between;
-                                    padding: 1.5rem;
+                                    padding: 1.5rem 1rem;
 
                                     .type {
                                         font-size: 1.6rem;
@@ -269,8 +270,8 @@
                                         &::before {
                                             content: '';
                                             display: block;
-                                            width: 3rem;
-                                            height: 3rem;
+                                            width: 2.8rem;
+                                            height: 2.8rem;
                                             position: relative;
                                             margin-right: .7rem;
                                             background: url("#{$imagesPath}/residential.svg") no-repeat center;
@@ -290,8 +291,8 @@
                                         &::before {
                                             content: '';
                                             display: block;
-                                            width: 3rem;
-                                            height: 3rem;
+                                            width: 2.8rem;
+                                            height: 2.8rem;
                                             position: relative;
                                             margin-right: .7rem;
                                             background: url("#{$imagesPath}/area.svg") no-repeat center;

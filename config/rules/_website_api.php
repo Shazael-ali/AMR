@@ -27,5 +27,7 @@ return [
     'POST media/image' => '/media/upload-image',
     'POST media/file' => '/media/upload-file',
 
+    //wishlist
+    'POST add-to-wishlist/' => '/wishlist/add-to-wishlist',
 
 ];
