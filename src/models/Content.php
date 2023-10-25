@@ -24,6 +24,9 @@ use yii\helpers\Url;
  * 
  * @property string $url
  * @property string $typeUrl
+ * @property string $country
+ * @property string $propertyType
+ * @property string $listingType
  */
 class Content extends \app\components\inherits\db\ActiveRecord
 {
@@ -119,12 +122,52 @@ class Content extends \app\components\inherits\db\ActiveRecord
         return createUrl('/default/content', ['id' => $this->id], "/");
     }
 
+
     /**
      * @return string
      */
     public function getTypeUrl()
     {
         return createUrl('/default/contents', ['type' => $this->type], "/");
+    }
+
+    /**
+     * @return string
+     */
+    public function getCountry()
+    {
+        $setting = Setting::reference('cms.categories.listings.countries');
+        $category = ContentCategory::find()->joinWith(['category'])->where(['content_id' => $this->id, 'category.parent_id' => $setting->value])->one();
+        if ($category && $setting->value) {
+            return CategoryLocal::find()->where(['category_id' => $category->category_id, 'language' => language()])->one()->title;
+        }
+        return '';
+    }
+
+    /**
+     * @return string
+     */
+    public function getListingType()
+    {
+        $setting = Setting::reference('cms.categories.listings.listing-types');
+        $category = ContentCategory::find()->joinWith(['category'])->where(['content_id' => $this->id, 'category.parent_id' => $setting->value])->one();
+        if ($category && $setting->value) {
+            return CategoryLocal::find()->where(['category_id' => $category->category_id, 'language' => language()])->one()->title;
+        }
+        return '';
+    }
+
+    /**
+     * @return string
+     */
+    public function getPropertyType()
+    {
+        $setting = Setting::reference('cms.categories.listings.property-types');
+        $category = ContentCategory::find()->joinWith(['category'])->where(['content_id' => $this->id, 'category.parent_id' => $setting->value])->one();
+        if ($category && $setting->value) {
+            return CategoryLocal::find()->where(['category_id' => $category->category_id, 'language' => language()])->one()->title;
+        }
+        return '';
     }
 
     /**
@@ -155,6 +198,15 @@ class Content extends \app\components\inherits\db\ActiveRecord
 
         $list['typeUrl'] = function () {
             return $this->typeUrl;
+        };
+        $list['country'] = function () {
+            return $this->country;
+        };
+        $list['propertyType'] = function () {
+            return $this->propertyType;
+        };
+        $list['listingType'] = function () {
+            return $this->listingType;
         };
 
         return $list;

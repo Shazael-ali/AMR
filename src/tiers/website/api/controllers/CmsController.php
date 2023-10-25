@@ -56,7 +56,7 @@ class CmsController extends Controller
         $query = Content::find()
             ->innerJoin('content_local', 'content.id = content_local.content_id')
             ->where([
-                'content.type' => 'apartments',
+                'content.type' => 'listings',
                 'content_local.language' => language(),
                 'content.status' => ContentStatus::ACTIVE->value
             ]);

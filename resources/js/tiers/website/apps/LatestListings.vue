@@ -36,6 +36,10 @@ const goToPrevSlide = () => {
     }
 };
 
+function numberWithCommas(number: number) {
+    return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
 const create = () => {
     swiper.value = new Swiper(swiperElt.value, {
         slidesPerGroup: 1,
@@ -96,9 +100,15 @@ const create = () => {
             <div v-for="(apartment, i) in apartments" :key="i" class="swiper-slide">
                 <div class="apartment">
                     <div class="image">
-                        <img class="img" :src="apartment.attrs.thumbnail.url" alt="">
+                        <template
+                            v-if="apartment.attrs.photos.split(',').length > 0 && apartment.attrs.photos.split(',')[0] != ''">
+                            <img class="img" :src="apartment.attrs.photos.split(',')[0]" alt="">
+                        </template>
+                        <template v-else>
+                            <img class="img" :src="apartment.attrs.images[0].image.url" alt="">
+                        </template>
                         <div class="purpose">
-                            <p>Sale</p>
+                            <p>{{ apartment.listingType }}</p>
                             <img :src="baseUrl + '/images/purposeTab.svg'" alt="">
                         </div>
                         <div class="favorite">
@@ -112,21 +122,26 @@ const create = () => {
 
                     <div class="content">
                         <div class="white-area">
-                            <p class="type">Residential</p>
-                            <p class="area">{{ apartment.local.attrs.area }}</p>
+                            <p class="type">{{ apartment.propertyType }}</p>
+                            <p class="area">{{ apartment.attrs.size }} sq.ft</p>
                         </div>
                         <div class="cont">
                             <h3>{{ apartment.local.title }}</h3>
-                            <p>{{ apartment.local.attrs.address }}</p>
+                            <p>{{ apartment.attrs.community }}</p>
                         </div>
                     </div>
                     <div class="feet">
                         <div class="rooms">
-                            <p class="bedrooms">{{ apartment.attrs.bedrooms }}</p>
+                            <p class="bedrooms">{{ apartment.attrs.bedRooms }}</p>
                             <p class="bathrooms">{{ apartment.attrs.bathrooms }}</p>
                         </div>
                         <div class="price">
-                            <h4>{{ apartment.local.attrs.price }}</h4>
+                            <template v-if="apartment.listingType == 'SELL'">
+                                <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / Year</h4>
+                            </template>
+                            <template v-else>
+                                <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / {{ apartment.attrs.priceType }}</h4>
+                            </template>
                             <a :href="apartment.url"></a>
                         </div>
                     </div>

@@ -36,8 +36,8 @@ function navMenu()
             'sub' => []
         ],
         [
-            'label' => 'Offplan',
-            'url' => Url::to(['/default/offplan'], true),
+            'label' => 'Explore More',
+            'url' => Url::to(['/default/about'], true),
             'sub' => []
         ],
     ];
