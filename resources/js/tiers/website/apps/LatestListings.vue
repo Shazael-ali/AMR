@@ -3,8 +3,8 @@ import { ref, onMounted, nextTick, Teleport } from 'vue';
 import Swiper, { Autoplay } from 'swiper';
 import { metadata } from '@/lib/metadata';
 import { api } from '@/lib/api';
-import { successToast, warningToast } from '@/modules/bootstrap/lib/toast';
-import { confirm } from '@/modules/bootstrap/lib/confirm';
+import { numberWithCommas } from '@/lib/helper/numbers';
+import { addToWishlist } from '@/lib/helper/property';
 
 type Props = {
     default: any,
@@ -39,10 +39,6 @@ const goToPrevSlide = () => {
     }
 };
 
-function numberWithCommas(number: number) {
-    return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
-
 const create = () => {
     swiper.value = new Swiper(swiperElt.value, {
         slidesPerGroup: 1,
@@ -64,36 +60,6 @@ const create = () => {
     });
 }
 
-
-const addToWishlist = (id: number, event) => {
-    api().post("/add-to-wishlist", { 'id': id }).then((response: any) => {
-        switch (response.data) {
-            case 1:
-                successToast(
-                    `Item added to Your Wishlist`
-                );
-                var childElement = event.target.querySelector('svg');
-                childElement.classList.add('active');
-                break;
-            case 0:
-                warningToast(
-                    `Item has been removed to Your Wishlist`
-                );
-                var childElement = event.target.querySelector('svg');
-                childElement.classList.remove('active');
-                break;
-            case -1:
-                confirm(`You Must be logged in`, "Click Yes Button to redirect into The Login's Page").then((confirmed: boolean) => {
-                    if (confirmed) {
-                        window.location.href = baseUrl + '/Login';
-                    }
-                });
-                break;
-            default:
-                console.log('default');
-        }
-    });
-}
 </script>
 <style scoped lang="scss">
 .swiper {

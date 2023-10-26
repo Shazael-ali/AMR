@@ -6,9 +6,11 @@ use app\components\inherits\web\Controller;
 use app\enums\CategoryStatus;
 use app\enums\ContentStatus;
 use app\models\Category;
+use app\models\CategoryLocal;
 use app\models\Content;
 use app\models\Setting;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 
 class DefaultController extends Controller
@@ -66,6 +68,62 @@ class DefaultController extends Controller
         return $this->render("signup.twig");
     }
 
+
+    public function actionListings(string $type)
+    {
+        if ($type == 'Buy') {
+            $listingsType = CategoryLocal::find()->joinWith('category')->where(['title' => 'SELL', 'language' => language(), 'category.status' => CategoryStatus::ACTIVE->value])->one();
+        } elseif ($type == 'Rent') {
+            $listingsType = CategoryLocal::find()->joinWith('category')->where(['title' => 'RENT', 'language' => language(), 'category.status' => CategoryStatus::ACTIVE->value])->one();
+        }
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM content 
+              INNER JOIN content_category ON content_category.content_id = content.id
+              WHERE content.type = "listings" 
+              AND content_category.category_id = :listingsType',
+            'params' => [':listingsType' => $listingsType->category_id],
+        ]);
+
+        $query = Content::find()->joinWith(['contentCategories contentCategories'])->where(['type' => 'listings', 'contentCategories.category_id' => $listingsType->category_id, 'status' => ContentStatus::ACTIVE->value])->orderBy(['position' => SORT_ASC, 'updated_at' => SORT_DESC]);
+
+        $listingsCount = $query->count();
+        $isThereMore = ($listingsCount - 8) > 0  ? true : false;
+
+        $countriesRef = Setting::reference("cms.categories.listings.countries");
+        $propertyTypesRef = Setting::reference("cms.categories.listings.property-types");
+        $listingTypesRef = Setting::reference("cms.categories.listings.listing-types");
+        $countries = array_map(function ($child) {
+            return [
+                'value' => $child->id,
+                'label' => $child->local->title,
+            ];
+        }, Category::findOne($countriesRef->value)->children);
+        $propertyTypes = array_map(function ($child) {
+            return [
+                'value' => $child->id,
+                'label' => $child->local->title,
+            ];
+        }, Category::findOne($propertyTypesRef->value)->children);
+        $listingTypes = array_map(function ($child) {
+            return [
+                'value' => $child->id,
+                'label' => $child->local->title,
+            ];
+        }, Category::findOne($listingTypesRef->value)->children);
+
+        $listings = $query->limit(8)->cache(true, $dependency)->all();
+        return $this->render("listings.twig", [
+            'listings' => $listings,
+            'listingsCount' => $listingsCount,
+            'isThereMore' => $isThereMore,
+            'countries' => $countries,
+            'propertyTypes' => $propertyTypes,
+            'listingTypes' => $listingTypes,
+            'activeCategory' => $listingsType
+        ]);
+    }
+
     public function actionAbout()
     {
         $dependency = createObject([
@@ -120,15 +178,15 @@ class DefaultController extends Controller
         if (!isAuth()) {
             return $this->redirect(['/default/index']);
         }
-   
-        $wishlist= getWishlist(identity()->id);
-        $items= $wishlist->items;
-        $contents=[];
+
+        $wishlist = getWishlist(identity()->id);
+        $items = $wishlist->items;
+        $contents = [];
         foreach ($items as $item) {
-            $contents[]= $item->content;
+            $contents[] = $item->content;
         }
 
-        return $this->render("wishlist.twig", ['wishlistItemsModels'=> $contents]);
+        return $this->render("wishlist.twig", ['wishlistItemsModels' => $contents]);
     }
 
     public function actionPropertyManagement()

@@ -1,0 +1,180 @@
+<script setup lang="ts">
+import { createModel } from '@/modules/form/hooks/model';
+import { ListingsFilter } from '@/forms/listings-filter';
+import { ref, onMounted, nextTick, Teleport } from 'vue';
+import Swiper, { Autoplay } from 'swiper';
+import { api } from '@/lib/api';
+import { numberWithCommas } from '@/lib/helper/numbers';
+import SelectInput from '@/modules/form/components/SelectInput.vue';
+import { beds, baths, prices } from '@/lib/helper/property';
+import { metadata } from '@/lib/metadata';
+import { addToWishlist } from '@/lib/helper/property';
+
+type Props = {
+    listings: any[],
+    wishlistItems: any[],
+    listingsCount: number,
+    isThereMore: boolean,
+    countries: Item[],
+    propertyTypes: Item[],
+    listingTypes: Item[],
+    activeCategory: any
+}
+const props = defineProps<Props>();
+
+const listings = ref<any[]>(props.listings)
+const listingsCount = ref<number>(props.listingsCount)
+const isThereMore = ref<boolean>(props.isThereMore)
+const displayFlex = ref<boolean>(false)
+const baseUrl = metadata()?.url?.base.absolute;
+
+const [model, newModel, destroyModel] = createModel(ListingsFilter)
+
+interface Item {
+    value: any;
+    label: string;
+}
+
+const displayAsRows = () => {
+    displayFlex.value = false
+}
+const displayAsGrid = () => {
+    displayFlex.value = true
+}
+
+const create = (target: string) => {
+    new Swiper(target, {
+        slidesPerGroup: 1,
+        speed: 500,
+        effect: 'fade',
+        spaceBetween: 0,
+        slidesPerView: 1
+    });
+}
+
+onMounted(() => {
+    listings.value.forEach(listing => {
+        create('#swiper-' + listing.id)
+    });
+})
+
+newModel({ listingType: props.activeCategory.category_id })
+</script>
+<style scoped lang="scss"></style>
+<template>
+    <div class="container">
+        <div class="head">
+            <h1>Properties for {{ props.activeCategory.title.toLowerCase() }}</h1>
+            <p>> {{ numberWithCommas(listingsCount) }} Properties found in</p>
+        </div>
+        <div v-if="model" class="filters">
+            <SelectInput no-label :options="props.listingTypes" :field="model?.listingType"></SelectInput>
+            <SelectInput no-label :options="props.countries" :field="model?.listingCountry"></SelectInput>
+            <SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType" prompt="Property Type">
+            </SelectInput>
+            <SelectInput no-label :options="beds" :field="model?.beds" prompt="Beds"></SelectInput>
+            <SelectInput no-label :options="baths" :field="model?.baths" prompt="Baths"></SelectInput>
+            <SelectInput no-label :options="prices" :field="model?.price" prompt="Price Max"></SelectInput>
+        </div>
+        <div class="display-options">
+            <div class="option grid" :class="{ 'active': displayFlex }" @click="displayAsGrid">
+                <svg width="22" height="22" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M0 10C0 4.47715 4.47715 0 10 0H19C24.5228 0 29 4.47715 29 10V19C29 24.5228 24.5228 29 19 29H10C4.47715 29 0 24.5228 0 19V10ZM6 7H13V14H6V7ZM13 16H6V23H13V16ZM16 7H23V14H16V7ZM23 16H16V23H23V16Z"
+                        fill="#F5F5F5" />
+                </svg>
+            </div>
+            <div class="option rows" :class="{ 'active': !displayFlex }" @click="displayAsRows">
+                <svg width="22" height="22" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M10 0C4.47715 0 0 4.47715 0 10V19C0 24.5228 4.47715 29 10 29H19C24.5228 29 29 24.5228 29 19V10C29 4.47715 24.5228 0 19 0H10ZM24 20H6V22H24V20ZM6 14H24V16H6V14ZM24 8H6V10H24V8Z"
+                        fill="#3C3C3C" />
+                </svg>
+            </div>
+        </div>
+        <template v-if="listings.length > 0">
+            <div class="row">
+                <template v-for="(listing, i) in  listings " :key="listing.id">
+                    <div class="listing col-12" :class="{ 'col-md-6 vertically': displayFlex }">
+                        <div class="cont">
+                            <div class="swiper-area">
+                                <div :id="'swiper-' + listing.id" class="swiper listings-swiper" data-aos="fade">
+                                    <div v-if="listing.attrs.photos && listing.attrs.photos.split(',').length > 0 || listing.attrs.images.length > 0"
+                                        class="swiper-wrapper">
+                                        <template v-for="(photo, i) in listing.attrs.photos.split(',')" :key="i">
+                                            <div v-if="photo != ''" class="swiper-slide">
+                                                <img :src="photo" alt="img">
+                                            </div>
+                                        </template>
+                                        <template v-if="listing.attrs.images && listing.attrs.images.length > 0">
+                                            <div v-for="(image, i) in listing.attrs.images"
+                                                :key="i + listing.attrs.photos.split(',').length" class="swiper-slide">
+                                                <img :src="image.url" alt="img">
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="purpose">
+                                    <p>{{ listing.listingType.toLowerCase() }}</p>
+                                    <img :src="baseUrl + '/images/purposeTab.svg'" alt="">
+                                </div>
+                            </div>
+                            <div class="content-area">
+                                <div class="head-data">
+                                    <div class="title">
+                                        <h2>{{ listing.local.title }}</h2>
+                                        <p>{{ listing.attrs.community }}</p>
+                                    </div>
+                                    <div class="favorite" @click="addToWishlist(listing.id, $event)">
+                                        <svg width="20" height="19" viewBox="0 0 20 19" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            :class="{ 'active': wishlistItems.includes(listing.id) }">
+                                            <path
+                                                d="M10 18.35L8.55 17.05C6.86667 15.5333 5.475 14.225 4.375 13.125C3.275 12.025 2.4 11.0373 1.75 10.162C1.1 9.28733 0.646 8.48333 0.388 7.75C0.13 7.01667 0.000666667 6.26667 0 5.5C0 3.93333 0.525 2.625 1.575 1.575C2.625 0.525 3.93333 0 5.5 0C6.36667 0 7.19167 0.183333 7.975 0.55C8.75833 0.916667 9.43333 1.43333 10 2.1C10.5667 1.43333 11.2417 0.916667 12.025 0.55C12.8083 0.183333 13.6333 0 14.5 0C16.0667 0 17.375 0.525 18.425 1.575C19.475 2.625 20 3.93333 20 5.5C20 6.26667 19.8707 7.01667 19.612 7.75C19.3533 8.48333 18.8993 9.28733 18.25 10.162C17.6 11.0373 16.725 12.025 15.625 13.125C14.525 14.225 13.1333 15.5333 11.45 17.05L10 18.35Z"
+                                                fill="white" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="rooms">
+                                    <p class="area">{{ numberWithCommas(listing.attrs.size) }} sq.ft</p>
+                                    <p class="bedrooms">{{ listing.attrs.bedRooms }}</p>
+                                    <p class="bathrooms">{{ listing.attrs.bathrooms }}</p>
+                                </div>
+                                <div class="line"></div>
+                                <div class="price">
+                                    <p>{{ listing.attrs.bedRooms }} bedrooms apartment {{
+                                        numberWithCommas(listing.attrs.size) }} sqft</p>
+                                    <template v-if="listing.listingType == 'SELL'">
+                                        <h4>AED {{ numberWithCommas(listing.attrs.price) }} / Year</h4>
+                                    </template>
+                                    <template v-else>
+                                        <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{ listing.attrs.priceType
+                                        }}</h4>
+                                    </template>
+                                </div>
+                                <div class="agent">
+                                    <div class="profile">
+                                        <img :src="listing.attrs.agentAvatar.url" alt="">
+                                        <h5>{{ listing.attrs.agentName }}</h5>
+                                    </div>
+                                    <div class="contact-agent">
+                                        <template v-if="displayFlex">
+                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp"></a>
+                                            <a :href="'tel:' + listing.attrs.agentPhone" class="call"></a>
+                                        </template>
+                                        <template v-else>
+                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone"
+                                                class="whatsapp">Whatsapp</a>
+                                            <a :href="'tel:' + listing.attrs.agentPhone" class="call">Call Agent</a>
+                                        </template>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

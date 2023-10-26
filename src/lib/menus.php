@@ -12,12 +12,12 @@ function navMenu()
     $menu = [
         [
             'label' => 'Buy',
-            'url' => Url::to(['/default/buy'], true),
+            'url' => Url::to(['/listings/Buy'], true),
             'sub' => []
         ],
         [
             'label' => 'Rent',
-            'url' => Url::to(['/default/rent'], true),
+            'url' => Url::to(['/listings/Rent'], true),
             'sub' => []
         ],
         [

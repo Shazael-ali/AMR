@@ -7,6 +7,7 @@ return [
     'signup' => '/default/signup',
     'profile' => '/default/profile',
     'wishlist' => '/default/wishlist',
+    'listings/<type:.+>' => '/default/listings',
     'about' => '/default/about',
     'contact' => '/default/contact',
     'team' => '/default/our-team',
