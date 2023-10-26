@@ -53,7 +53,9 @@ const create = () => {
         }
     });
 }
-
+onMounted(()=>{
+                create()
+})
 
 const addToWishlist = (id: number, event) => {
     api().post("/add-to-wishlist", { 'id': id }).then((response: any) => {

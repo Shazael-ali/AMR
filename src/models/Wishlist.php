@@ -61,7 +61,7 @@ class Wishlist extends \app\components\inherits\db\ActiveRecord
      */
     public function getItems()
     {
-        return $this->hasMany(WishlistItem::class, ['wishlist_id' => 'id']);
+        return $this->hasMany(WishlistItem::class, ['wishlist_id' => 'id'])->where(['status' => 'active']);
     }
 
     /**
