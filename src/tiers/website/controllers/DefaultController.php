@@ -8,6 +8,7 @@ use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\CategoryLocal;
 use app\models\Content;
+use app\models\ContentCategory;
 use app\models\Setting;
 use Yii;
 use yii\helpers\ArrayHelper;
@@ -86,6 +87,18 @@ class DefaultController extends Controller
         ]);
 
         $query = Content::find()->joinWith(['contentCategories contentCategories'])->where(['type' => 'listings', 'contentCategories.category_id' => $listingsType->category_id, 'status' => ContentStatus::ACTIVE->value])->orderBy(['position' => SORT_ASC, 'updated_at' => SORT_DESC]);
+        // Exclude Offplans
+        $offplanRef = Setting::reference("cms.categories.listings.off-plans");
+        $offplan = Category::findOne($offplanRef->value)->id ?? 0;
+
+        if ($offplan) {
+            $query->andWhere([
+                'not in', 'content.id',
+                ContentCategory::find()
+                    ->select('content_id')
+                    ->where(['category_id' => $offplan])
+            ]);
+        }
 
         $listingsCount = $query->count();
         $isThereMore = ($listingsCount - 8) > 0  ? true : false;

@@ -6,6 +6,7 @@ use app\components\inherits\rest\Controller;
 use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\Content;
+use app\models\ContentCategory;
 use app\models\Setting;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
@@ -53,6 +54,9 @@ class CmsController extends Controller
         $limit = $pageSize;
         $offset = ($page - 1) * $pageSize;
         $data = post('data');
+        $offplanRef = Setting::reference("cms.categories.listings.off-plans");
+        $offplan = Category::findOne($offplanRef->value)->id ?? 0;
+
         $query = Content::find()
             ->innerJoin('content_local', 'content.id = content_local.content_id')
             ->where([
@@ -60,6 +64,16 @@ class CmsController extends Controller
                 'content_local.language' => language(),
                 'content.status' => ContentStatus::ACTIVE->value
             ]);
+
+        //exclude offplans    
+        if ($offplan) {
+            $query->andWhere([
+                'not in', 'content.id',
+                ContentCategory::find()
+                    ->select('content_id')
+                    ->where(['category_id' => $offplan])
+            ]);
+        }
 
         if ($data['price']) {
             $query->andWhere(['<=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.price\') AS DECIMAL(10,2))'), $data['price']]);
