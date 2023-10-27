@@ -48,6 +48,54 @@ class CmsController extends Controller
 
     //custom apis...
 
+    public function actionListings($page = 1, $pageSize = 8)
+    {
+        $limit = $pageSize;
+        $offset = ($page - 1) * $pageSize;
+        $data = post('data');
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->where([
+                'content.type' => 'listings',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+
+        if ($data['price']) {
+            $query->andWhere(['<=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.price\') AS DECIMAL(10,2))'), $data['price']]);
+        }
+        if ($data['baths']) {
+            $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bathrooms\')' => $data['baths']]);
+        }
+        if ($data['beds']) {
+            $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bedRooms\')' => $data['beds']]);
+        }
+        if ($data['listingType']) {
+            $query->innerJoin('content_category listingTypeCat', 'content.id = listingTypeCat.content_id');
+            $query->andWhere(['listingTypeCat.category_id' => $data['listingType']]);
+        }
+        if ($data['propertyType']) {
+            $query->innerJoin('content_category propertyTypeCat', 'content.id = propertyTypeCat.content_id');
+            $query->andWhere(['propertyTypeCat.category_id' => $data['propertyType']]);
+        }
+        if ($data['listingCountry']) {
+            $query->innerJoin('content_category listingCountryCat', 'content.id = listingCountryCat.content_id');
+            $query->andWhere(['listingCountryCat.category_id' => $data['listingCountry']]);
+        }
+
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+        $listingsCount = $query->count();
+        $query->offset($offset)->limit($limit);
+        $listings =  $query->all();
+        $isThereMore = ($listingsCount - ($pageSize * $page)) > 0  ? true : false;
+
+        return [
+            'listings' => $listings,
+            'isThereMore' => $isThereMore,
+        ];
+    }
+
     public function actionLatestApartments($page = 1, $pageSize = 8)
     {
         $limit = $pageSize;

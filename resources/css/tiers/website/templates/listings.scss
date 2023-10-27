@@ -76,12 +76,12 @@
 
                     .filters {
                         display: flex;
-                        justify-content: space-between;
+                        justify-content: space-around;
                         background-color: $gray;
                         border-radius: 10px;
                         margin-bottom: 1.5rem;
                         padding: 1rem;
-                        overflow: hidden;
+                        z-index: 2;
 
                         .field-wrapper {
 
@@ -118,13 +118,120 @@
                                     background-color: $white;
                                     padding: 1rem 5rem 1rem 2rem;
                                     border: none;
-                                    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+                                    box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
                                     cursor: pointer;
 
                                     option {}
                                 }
                             }
                         }
+
+                        .parent-filter {
+                            @include sm() {
+
+                                &:nth-child(-n+6):not(:nth-child(-n+2)) {
+                                    display: none;
+                                }
+                            }
+                        }
+
+                        .more-filters {
+                            flex-direction: column;
+                            position: relative;
+                            display: none;
+
+
+                            button {
+                                font-size: 2rem;
+                                font-weight: 500;
+                                color: $light-black;
+                                border-radius: 10px;
+                                background-color: $white;
+                                padding: 1rem 5rem 1rem 2rem;
+                                border: none;
+                                box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                cursor: pointer;
+                            }
+
+                            .content {
+                                position: absolute;
+                                right: 0;
+                                top: calc(100% + 1rem);
+                                padding: 1rem;
+                                gap: 2rem;
+                                display: grid;
+                                grid-template-columns: calc(50% - 1rem) calc(50% - 1rem);
+                                width: 250%;
+                                background-color: $gray;
+                                border-radius: 10px;
+
+                                .field-wrapper {
+
+                                    .input-group {
+                                        position: relative;
+
+                                        &:has(select) {
+                                            cursor: pointer;
+
+                                            &::before {
+                                                content: '';
+                                                display: block;
+                                                position: absolute;
+                                                right: 1.5rem;
+                                                top: 50%;
+                                                transform: translateY(-50%);
+                                                background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+                                                background-position: center;
+                                                background-size: contain;
+                                                width: 2.2rem;
+                                                height: 2.2rem;
+                                                align-self: center;
+                                                margin: auto 0 auto auto;
+                                                z-index: 10;
+                                                pointer-events: none;
+                                            }
+                                        }
+
+                                        select {
+                                            font-size: 2rem;
+                                            font-weight: 500;
+                                            color: $light-black;
+                                            border-radius: 10px;
+                                            background-color: $white;
+                                            padding: 1rem 5rem 1rem 2rem;
+                                            border: none;
+                                            box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                            cursor: pointer;
+
+                                            option {}
+                                        }
+                                    }
+                                }
+                            }
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                position: absolute;
+                                right: 1.5rem;
+                                top: 50%;
+                                transform: translateY(-50%);
+                                background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+                                background-position: center;
+                                background-size: contain;
+                                width: 2.2rem;
+                                height: 2.2rem;
+                                align-self: center;
+                                margin: auto 0 auto auto;
+                                z-index: 10;
+                                pointer-events: none;
+                            }
+
+                            @include sm() {
+                                display: flex;
+                            }
+                        }
+
                     }
 
 
@@ -139,7 +246,7 @@
                                 .swiper-area {
                                     position: relative;
                                     width: 30%;
-                                    height: 35rem;
+                                    height: 38rem;
                                     z-index: 1;
 
                                     .swiper {
@@ -162,6 +269,39 @@
                                                     object-fit: cover;
                                                 }
                                             }
+
+
+                                        }
+
+                                        .swiper-pagination {
+                                            width: fit-content !important;
+                                            position: absolute !important;
+                                            right: unset !important;
+                                            left: 50% !important;
+                                            bottom: 5% !important;
+                                            transform: translateX(-50%);
+                                            z-index: 1;
+                                            display: flex;
+                                            gap: 5px;
+
+                                            .swiper-pagination-bullet,
+                                            span {
+                                                width: 1.3rem !important;
+                                                height: 1.3rem !important;
+                                                background: transparent !important;
+                                                border-radius: .65rem !important;
+                                                transition: .5s;
+                                                display: block;
+                                                cursor: pointer;
+                                                background: white !important;
+                                                opacity: .7;
+
+                                                &.swiper-pagination-bullet-active {
+                                                    width: 4rem !important;
+                                                    opacity: 1;
+                                                }
+                                            }
+
                                         }
                                     }
 
@@ -188,6 +328,32 @@
                                             object-fit: contain;
                                         }
                                     }
+
+                                    .media-count {
+                                        position: absolute;
+                                        top: 4%;
+                                        right: 4%;
+                                        z-index: 1;
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 1rem;
+                                        padding: .6rem 1rem;
+                                        background-color: rgba(0, 0, 0, 0.808);
+                                        border-radius: 10px;
+
+                                        img {
+                                            width: 2.4rem;
+                                            height: 2.4rem;
+                                            object-fit: contain;
+                                        }
+
+                                        span {
+                                            font-size: 1.1rem;
+                                            font-weight: 600;
+                                            color: $white;
+                                        }
+
+                                    }
                                 }
 
                                 .content-area {
@@ -205,7 +371,7 @@
                                         .title {
                                             display: flex;
                                             flex-direction: column;
-                                            width: 80%;
+                                            width: 92%;
 
                                             h2 {
                                                 font-size: 2.2rem;
@@ -219,6 +385,10 @@
                                                 font-weight: 300;
                                                 color: $gray-font-2;
                                                 margin-top: 1rem;
+                                            }
+
+                                            @include sm() {
+                                                width: 90%;
                                             }
                                         }
 
@@ -428,14 +598,61 @@
                                 margin-top: 3.5rem;
                             }
 
+                            &.horizantally {
+                                .cont {
+
+
+                                    .swiper-area {
+                                        @include lg() {
+                                            height: 41rem;
+                                        }
+                                    }
+
+                                    .content-area {}
+                                }
+
+                                @include sm() {
+                                    .cont {
+                                        flex-direction: column;
+
+                                        .swiper-area {
+                                            height: 35rem;
+                                            width: 100%;
+                                        }
+
+                                        .content-area {
+                                            width: 100%;
+
+                                            .agent {
+                                                .contact-agent {
+                                                    a {
+                                                        padding: 2rem;
+                                                        border-radius: 3.4rem;
+
+                                                        span {
+                                                            display: none;
+                                                        }
+
+                                                        &::before {
+                                                            margin-right: unset;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                }
+                            }
+
                             &.vertically {
                                 .cont {
                                     flex-direction: column;
-                                    width: 100%;
                                     width: 97%;
 
                                     .swiper-area {
                                         width: 100%;
+
                                     }
 
                                     .content-area {
@@ -469,8 +686,34 @@
                                 &:not(:nth-child(-n+2)) {
                                     margin-top: 3.5rem;
                                 }
+
+                                @include sm() {
+                                    .cont {
+                                        width: 100%;
+                                    }
+
+                                    &:not(:nth-child(-n+2)) {
+                                        margin-top: unset;
+                                    }
+
+                                    &:not(:first-child) {
+                                        margin-top: 3.5rem;
+                                    }
+                                }
                             }
                         }
+                    }
+
+                    .loadMore {
+                        font-size: 2.2rem;
+                        font-weight: 600;
+                        color: $light-black;
+                        background-color: transparent;
+                        border: none;
+                        margin: 6rem auto 0;
+                        padding-bottom: 1rem;
+                        border-bottom: 1px solid $light-black;
+                        transition: .5s;
                     }
                 }
             }

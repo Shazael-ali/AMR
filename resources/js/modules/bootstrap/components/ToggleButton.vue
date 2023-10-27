@@ -16,7 +16,12 @@ const elementRef = ref<any>(null);
 const opened = ref<boolean>(false);
 
 const open = () => {
-  opened.value = true;
+  if (opened.value) {
+    opened.value = false;
+  } else {
+    opened.value = true;
+
+  }
   nextTick(() => {
     elementRef.value?.open?.();
     nextTick(() => {
@@ -30,16 +35,18 @@ const elementRefHandler = (el: any) => {
 };
 
 const closed = () => {
-    opened.value = false;
+  opened.value = false;
 }
 
-onMounted(() => {});
+onMounted(() => { });
 </script>
 <template>
   <Button @click="open" v-bind="$attrs">
     <slot></slot>
   </Button>
   <template v-if="opened">
-    <slot name="content" :element="elementRefHandler" :closed="closed"></slot>
+    <div class="content">
+      <slot name="content" :element="elementRefHandler" :closed="closed"></slot>
+    </div>
   </template>
 </template>

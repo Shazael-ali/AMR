@@ -2,13 +2,16 @@
 import { createModel } from '@/modules/form/hooks/model';
 import { ListingsFilter } from '@/forms/listings-filter';
 import { ref, onMounted, nextTick, Teleport } from 'vue';
-import Swiper, { Autoplay } from 'swiper';
+import Swiper, { Pagination } from 'swiper';
 import { api } from '@/lib/api';
 import { numberWithCommas } from '@/lib/helper/numbers';
 import SelectInput from '@/modules/form/components/SelectInput.vue';
 import { beds, baths, prices } from '@/lib/helper/property';
 import { metadata } from '@/lib/metadata';
 import { addToWishlist } from '@/lib/helper/property';
+import Button from '@/modules/bootstrap/components/Button.vue';
+import AOS from 'aos';
+import ToggleButton from '@/modules/bootstrap/components/ToggleButton.vue';
 
 type Props = {
     listings: any[],
@@ -27,7 +30,8 @@ const listingsCount = ref<number>(props.listingsCount)
 const isThereMore = ref<boolean>(props.isThereMore)
 const displayFlex = ref<boolean>(false)
 const baseUrl = metadata()?.url?.base.absolute;
-
+const btnElt = ref<any>(null)
+const numPage = ref<number>(1);
 const [model, newModel, destroyModel] = createModel(ListingsFilter)
 
 interface Item {
@@ -44,18 +48,48 @@ const displayAsGrid = () => {
 
 const create = (target: string) => {
     new Swiper(target, {
+        modules: [Pagination],
         slidesPerGroup: 1,
         speed: 500,
-        effect: 'fade',
         spaceBetween: 0,
-        slidesPerView: 1
+        slidesPerView: 1,
+        pagination: {
+            el: target + '-pagination',
+            type: 'bullets',
+            clickable: true,
+        },
     });
 }
 
-onMounted(() => {
+const refresh = (loadMore = false) => {
+    api().post(`/listings/${numPage.value}`, { data: model.value?.data }).then(({ data }: any) => {
+        if (loadMore) {
+            listings.value = [...listings.value, ...data.listings];
+            btnElt.value.stop()
+        } else {
+            listings.value = data.listings;
+        }
+        AOS.init({
+            once: true,
+            duration: 650, // values from 0 to 3000, with step 50ms
+        });
+        isThereMore.value = data.isThereMore;
+    });
+}
+
+const loadMore = () => {
+    numPage.value += 1
+    btnElt.value.start()
+    refresh(true)
+}
+
+const initSwipers = () => {
     listings.value.forEach(listing => {
         create('#swiper-' + listing.id)
     });
+}
+onMounted(() => {
+    initSwipers()
 })
 
 newModel({ listingType: props.activeCategory.category_id })
@@ -68,13 +102,36 @@ newModel({ listingType: props.activeCategory.category_id })
             <p>> {{ numberWithCommas(listingsCount) }} Properties found in</p>
         </div>
         <div v-if="model" class="filters">
-            <SelectInput no-label :options="props.listingTypes" :field="model?.listingType"></SelectInput>
-            <SelectInput no-label :options="props.countries" :field="model?.listingCountry"></SelectInput>
-            <SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType" prompt="Property Type">
+            <SelectInput class="parent-filter" no-label :options="props.listingTypes" :field="model?.listingType"
+                @update="refresh" prompt="All">
             </SelectInput>
-            <SelectInput no-label :options="beds" :field="model?.beds" prompt="Beds"></SelectInput>
-            <SelectInput no-label :options="baths" :field="model?.baths" prompt="Baths"></SelectInput>
-            <SelectInput no-label :options="prices" :field="model?.price" prompt="Price Max"></SelectInput>
+            <SelectInput class="parent-filter" no-label :options="props.countries" :field="model?.listingCountry"
+                @update="refresh"></SelectInput>
+            <SelectInput class="parent-filter" no-label :options="props.propertyTypes" :field="model?.propertyType"
+                prompt="Property Type" @update="refresh">
+            </SelectInput>
+            <SelectInput class="parent-filter" no-label :options="beds" :field="model?.beds" prompt="Beds"
+                @update="refresh"></SelectInput>
+            <SelectInput class="parent-filter" no-label :options="baths" :field="model?.baths" prompt="Baths"
+                @update="refresh"></SelectInput>
+            <SelectInput class="parent-filter" no-label :options="prices" :field="model?.price" prompt="Price Max"
+                @update="refresh">
+            </SelectInput>
+            <div class="more-filters">
+                <ToggleButton>More Filters
+                    <template #content>
+                        <SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType"
+                            prompt="Property Type" @update="refresh">
+                        </SelectInput>
+                        <SelectInput no-label :options="beds" :field="model?.beds" prompt="Beds" @update="refresh">
+                        </SelectInput>
+                        <SelectInput no-label :options="baths" :field="model?.baths" prompt="Baths" @update="refresh">
+                        </SelectInput>
+                        <SelectInput no-label :options="prices" :field="model?.price" prompt="Price Max" @update="refresh">
+                        </SelectInput>
+                    </template>
+                </ToggleButton>
+            </div>
         </div>
         <div class="display-options">
             <div class="option grid" :class="{ 'active': displayFlex }" @click="displayAsGrid">
@@ -95,10 +152,12 @@ newModel({ listingType: props.activeCategory.category_id })
         <template v-if="listings.length > 0">
             <div class="row">
                 <template v-for="(listing, i) in  listings " :key="listing.id">
-                    <div class="listing col-12" :class="{ 'col-md-6 vertically': displayFlex }">
+                    <div class="listing col-12"
+                        :class="{ 'col-md-6 vertically': displayFlex, 'horizantally': displayFlex == false }"
+                        :data-aos="i > 1 ? 'fade-up' : null">
                         <div class="cont">
                             <div class="swiper-area">
-                                <div :id="'swiper-' + listing.id" class="swiper listings-swiper" data-aos="fade">
+                                <div :id="'swiper-' + listing.id" class="swiper listings-swiper">
                                     <div v-if="listing.attrs.photos && listing.attrs.photos.split(',').length > 0 || listing.attrs.images.length > 0"
                                         class="swiper-wrapper">
                                         <template v-for="(photo, i) in listing.attrs.photos.split(',')" :key="i">
@@ -106,17 +165,36 @@ newModel({ listingType: props.activeCategory.category_id })
                                                 <img :src="photo" alt="img">
                                             </div>
                                         </template>
-                                        <template v-if="listing.attrs.images && listing.attrs.images.length > 0">
-                                            <div v-for="(image, i) in listing.attrs.images"
+                                        <template
+                                            v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0">
+                                            <div v-for="(row, i) in listing.attrs.images"
                                                 :key="i + listing.attrs.photos.split(',').length" class="swiper-slide">
-                                                <img :src="image.url" alt="img">
+                                                <img :src="row.image.url" alt="img">
                                             </div>
                                         </template>
                                     </div>
+                                    <div :id="'swiper-' + listing.id + '-pagination'" class="swiper-pagination"></div>
                                 </div>
                                 <div class="purpose">
                                     <p>{{ listing.listingType.toLowerCase() }}</p>
                                     <img :src="baseUrl + '/images/purposeTab.svg'" alt="">
+                                </div>
+                                <div class="media-count">
+                                    <img :src="baseUrl + '/images/media.svg'" alt="">
+                                    <span>
+                                        <template
+                                            v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0 && listing.attrs.photos.split(',').length > 0 && listing.attrs.photos.split(',')[0] != ''">
+                                            {{ listing.attrs.images.length + listing.attrs.photos.split(',').length }}
+                                        </template>
+                                        <template
+                                            v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0 && listing.attrs.photos == ''">
+                                            {{ listing.attrs.images.length }}
+                                        </template>
+                                        <template
+                                            v-if="(!listing.attrs.images || !listing.attrs.images[0].image.url || listing.attrs.images.length == 0) && listing.attrs.photos.split(',').length > 0">
+                                            {{ listing.attrs.photos.split(',').length }}
+                                        </template>
+                                    </span>
                                 </div>
                             </div>
                             <div class="content-area">
@@ -158,16 +236,18 @@ newModel({ listingType: props.activeCategory.category_id })
                                         <h5>{{ listing.attrs.agentName }}</h5>
                                     </div>
                                     <div class="contact-agent">
-                                        <template v-if="displayFlex">
+                                        <template v-if="!displayFlex">
+                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp">
+                                                <span>Whatsapp</span>
+                                            </a>
+                                            <a :href="'tel:' + listing.attrs.agentPhone" class="call">
+                                                <span>Call Agent</span>
+                                            </a>
+                                        </template>
+                                        <template v-else>
                                             <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp"></a>
                                             <a :href="'tel:' + listing.attrs.agentPhone" class="call"></a>
                                         </template>
-                                        <template v-else>
-                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone"
-                                                class="whatsapp">Whatsapp</a>
-                                            <a :href="'tel:' + listing.attrs.agentPhone" class="call">Call Agent</a>
-                                        </template>
-
                                     </div>
                                 </div>
                             </div>
@@ -176,5 +256,7 @@ newModel({ listingType: props.activeCategory.category_id })
                 </template>
             </div>
         </template>
-    </div>
-</template>
+        <template v-if="isThereMore">
+            <Button class="loadMore" ref="btnElt" @click="loadMore">Load More</Button>
+    </template>
+</div></template>

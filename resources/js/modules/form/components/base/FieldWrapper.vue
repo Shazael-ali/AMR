@@ -46,12 +46,7 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div
-    v-if="field"
-    class="field-wrapper"
-    :class="{ [`field-wrapper-${field.name}`]: true }"
-    v-bind="$attrs"
-  >
+  <div v-if="field" class="field-wrapper" :class="{ [`field-wrapper-${field.name}`]: true }" v-bind="$attrs">
     <slot v-if="field && !noLabel" name="label">
       <Label :field="field" :for="id" />
     </slot>

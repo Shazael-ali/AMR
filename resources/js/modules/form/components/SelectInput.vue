@@ -39,7 +39,7 @@ const optionsList = computed(() => {
 });
 </script>
 <template>
-  <FieldWrapper :field="field" :no-label="noLabel">
+  <FieldWrapper :field="field" :no-label="noLabel" v-bind="$attrs">
     <template v-for="(_, slot) in $slots" v-slot:[slot]="scope">
       <slot :name="slot" v-bind="{ ...scope }" />
     </template>

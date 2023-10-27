@@ -18,6 +18,7 @@ return [
 
     //custom
     'GET latest-apartments' => '/cms/latest-apartments',
+    'POST listings/<page:\d+>' => '/cms/listings',
 
     //form 
     'POST send-form/' => '/form/form',
