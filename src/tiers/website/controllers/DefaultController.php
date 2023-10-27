@@ -69,7 +69,6 @@ class DefaultController extends Controller
         return $this->render("signup.twig");
     }
 
-
     public function actionListings(string $type)
     {
         if ($type == 'Buy') {

@@ -114,6 +114,8 @@ class CmsController extends Controller
     {
         $limit = $pageSize;
         $offset = ($page - 1) * $pageSize;
+        $offplanRef = Setting::reference("cms.categories.listings.off-plans");
+        $offplan = Category::findOne($offplanRef->value)->id ?? 0;
 
         $query = Content::find()
             ->innerJoin('content_local', 'content.id = content_local.content_id')
@@ -122,6 +124,14 @@ class CmsController extends Controller
                 'content_local.language' => language(),
                 'content.status' => ContentStatus::ACTIVE->value
             ]);
+        if ($offplan) {
+            $query->andWhere([
+                'not in', 'content.id',
+                ContentCategory::find()
+                    ->select('content_id')
+                    ->where(['category_id' => $offplan])
+            ]);
+        }
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
 

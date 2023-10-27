@@ -10,7 +10,66 @@
         // justify-content: space-between;
         // align-items: center;
         padding: 4rem 5% 0;
+        .actions {
+            display: flex;
+            align-items: center;
+            a {
+                font-size: 2.2rem;
+                font-weight: 500;
+                padding: .8rem 1.8rem;
+                border-radius: 15px;
+            }
 
+            .list-with {
+                background-color: $black;
+                color: $white;
+
+            }
+
+            .login {
+                display: flex;
+                align-items: center;
+                margin-left: 1rem;
+                color: $black;
+                background-color: transparent;
+                border: 1px solid $black;
+
+
+            }
+
+            .favorite {
+                position: relative;
+                width: 5rem;
+                height: 5rem;
+                border-radius: 2.5rem;
+                display: flex;
+                background-color: rgba(0, 0, 0, 1);
+                margin-left: 1rem;
+                padding: 0;
+
+                svg {
+                    width: 2.5rem;
+                    object-fit: contain;
+                    stroke: $white;
+                    margin: auto;
+                    overflow: visible;
+                    pointer-events: none;
+
+                    path {
+                        fill: transparent;
+                        transition: .5s;
+                    }
+
+                    &.active {
+                        path {
+                            fill: $white;
+                        }
+                    }
+                }
+            }
+
+            
+        }
         .btn-close {
             width: 4rem;
             height: 6rem;

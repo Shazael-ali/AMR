@@ -187,6 +187,7 @@
             .actions {
                 display: flex;
                 margin: auto 0 auto 3rem;
+                align-items: center;
 
                 a {
                     font-size: 1.8rem;
@@ -229,6 +230,7 @@
                     background-color: rgba(0, 0, 0, 1);
                     margin-left: 1rem;
                     padding: 0;
+
                     svg {
                         width: 2rem;
                         object-fit: contain;
@@ -263,6 +265,10 @@
                         font-size: 1.8rem;
                         margin-right: 1rem;
                     }
+                }
+
+                @include sm() {
+                    display: none;
                 }
             }
 
@@ -314,6 +320,10 @@
 
                 @include md() {
                     display: block;
+                }
+
+                @include sm() {
+                    margin-left: auto;
                 }
 
             }
