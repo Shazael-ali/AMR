@@ -1,0 +1,98 @@
+
+<script setup lang="ts">
+import Search from '@/components/Search.vue';
+import { ref } from 'vue';
+import { createModel } from '@/modules/form/hooks/model';
+import { ListingsFilter } from '@/forms/listings-filter';
+import { api } from '@/lib/api';
+import SelectInput from '@/modules/form/components/SelectInput.vue';
+import { metadata } from '@/lib/metadata';
+import ToggleButton from '@/modules/bootstrap/components/ToggleButton.vue';
+import { beds, baths, prices } from '@/lib/helper/property';
+
+interface Item {
+  value: any;
+  label: string;
+}
+
+type Props = {
+  listingTypes: Item[],
+  propertyTypes: Item[],
+}
+const props = defineProps<Props>();
+
+const listings = ref<any[]>([])
+const keywords = ref<any>("");
+const baseUrl = metadata()?.url?.base.absolute;
+const activePT = ref<any>(props.propertyTypes[0].value)
+const [model, newModel, destroyModel] = createModel(ListingsFilter)
+
+const search = () => {
+  refresh()
+}
+const update = () => {
+  if (keywords.value == '')
+    clear()
+  else refresh()
+}
+
+const clear = () => {
+  keywords.value = ""
+  listings.value = []
+}
+
+const setPropertyTypes = (type) => {
+  model.value?.propertyType.update(type.value)
+  activePT.value = model.value?.propertyType.value
+}
+
+const refresh = () => {
+  api().post(`/listings/1`, { data: model.value?.data, keywords: keywords.value }).then(({ data }: any) => {
+    listings.value = data.listings;
+  });
+}
+
+newModel({ listingType: props.listingTypes[0].value, propertyType: props.propertyTypes[0].value })
+</script>
+<style scoped lang="scss"></style>
+<template>
+  <template v-if="model">
+    <div class="buttons">
+      <template v-for="(type, x) in props.propertyTypes" :key="x">
+        <a @click.pervent="setPropertyTypes(type)" :class="activePT == type.value ? 'active' : ''">{{ type.label }}</a>
+      </template>
+      <a :href="baseUrl + '/off-plan'">Off-Plan</a>
+    </div>
+    <div class="search-area">
+      <Search v-model="keywords" @clear="clear" @search="search" @update:modelValue="update"
+        placeholder="Search a Property">
+        <template #before-search>
+          <SelectInput class="parent-filter" no-label :options="props.listingTypes" :field="model?.listingType">
+          </SelectInput>
+        </template>
+
+      </Search>
+      <div class="more-filters">
+        <ToggleButton>More Filters
+          <template #content>
+            <SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType" prompt="Property Type">
+            </SelectInput>
+            <SelectInput no-label :options="beds" :field="model?.beds" prompt="Beds">
+            </SelectInput>
+            <SelectInput no-label :options="baths" :field="model?.baths" prompt="Baths">
+            </SelectInput>
+            <SelectInput no-label :options="prices" :field="model?.price" prompt="Price Max">
+            </SelectInput>
+          </template>
+        </ToggleButton>
+      </div>
+    </div>
+  </template>
+  <div v-if="listings.length > 0" class="search-results">
+    <template v-for="(listing, i) in listings" :key="listing.id">
+      <div class="serch-result">
+        <p>{{ listing.local.title }}</p>
+      </div>
+    </template>
+  </div>
+</template>

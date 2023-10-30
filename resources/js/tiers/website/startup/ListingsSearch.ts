@@ -1,5 +1,5 @@
 /**
- * search.vue Startup File
+ * ListingsSearch.vue Startup File
  *
  * @project AMR
  * @company Codendot <https://codendot.com>
@@ -9,9 +9,9 @@
  */
 
 import { createApp } from "@/lib/app"
-import AppComponent from "../apps/search.vue"
-import bootstrap from "../bootstrap/search"
+import AppComponent from "../apps/ListingsSearch.vue"
+import bootstrap from "../bootstrap/ListingsSearch"
 
-const app = createApp("search", AppComponent)
+const app = createApp("listingssearch", AppComponent)
 bootstrap(app)
 app.mount()

@@ -54,6 +54,7 @@ class CmsController extends Controller
         $limit = $pageSize;
         $offset = ($page - 1) * $pageSize;
         $data = post('data');
+        $keywords = post('keywords');
         $offplanRef = Setting::reference("cms.categories.listings.off-plans");
         $offplan = Category::findOne($offplanRef->value)->id ?? 0;
 
@@ -97,6 +98,10 @@ class CmsController extends Controller
             $query->andWhere(['listingCountryCat.category_id' => $data['listingCountry']]);
         }
 
+        if (!empty($keywords)) {
+            $query->andWhere(['like', 'content_local.title', $keywords]);
+        }
+        
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
         $listingsCount = $query->count();

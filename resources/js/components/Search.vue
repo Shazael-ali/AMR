@@ -6,9 +6,10 @@ import { ref } from "vue";
 
 type Props = {
   modelValue: string;
+  placeholder?:any;
 };
 
-const { modelValue } = defineProps<Props>();
+const { modelValue,placeholder=false } = defineProps<Props>();
 
 const emit = defineEmits(["update:modelValue", "clear", "search"]);
 
@@ -41,7 +42,7 @@ const search = () => {
     <input
       type="text"
       class="form-control"
-      :placeholder="translate('Search...')"
+      :placeholder="placeholder ?? translate('Search...')"
       :value="modelValue"
       @input="changeValue($event)"
       @keydown.stop.enter="search"

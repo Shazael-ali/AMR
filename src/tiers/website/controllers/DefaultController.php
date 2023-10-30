@@ -27,7 +27,26 @@ class DefaultController extends Controller
 
     public function actionIndex()
     {
-        return $this->render("home.twig");
+        $listingTypesRef = Setting::reference("cms.categories.listings.listing-types");
+        $propertyTypesRef = Setting::reference("cms.categories.listings.property-types");
+
+        $listingTypes = array_map(function ($child) {
+            return [
+                'value' => $child->id,
+                'label' => $child->local->title,
+            ];
+        }, Category::findOne($listingTypesRef->value)->children);
+        $propertyTypes = array_map(function ($child) {
+            return [
+                'value' => $child->id,
+                'label' => $child->local->title,
+            ];
+        }, Category::findOne($propertyTypesRef->value)->children);
+
+        return $this->render("home.twig",[
+            'listingTypes' => $listingTypes,
+            'propertyTypes' => $propertyTypes
+        ]);
     }
 
     public function actionLogin()

@@ -329,8 +329,8 @@ class Pixxi extends Component
                                     print_r($local->errors);
                                 }
                             }
-                         
-                                Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+
+                            Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
                             echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Updated Successfully', [Console::FG_CYAN]) . "\n";
                         } else {
                             print_r($pixxi->errors);
