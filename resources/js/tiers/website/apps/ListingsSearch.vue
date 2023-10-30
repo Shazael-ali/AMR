@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 import Search from '@/components/Search.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { createModel } from '@/modules/form/hooks/model';
 import { ListingsFilter } from '@/forms/listings-filter';
 import { api } from '@/lib/api';
@@ -25,6 +25,7 @@ const listings = ref<any[]>([])
 const keywords = ref<any>("");
 const baseUrl = metadata()?.url?.base.absolute;
 const activePT = ref<any>(props.propertyTypes[0].value)
+const toggleElt = ref<any>(null)
 const [model, newModel, destroyModel] = createModel(ListingsFilter)
 
 const search = () => {
@@ -52,6 +53,15 @@ const refresh = () => {
   });
 }
 
+onMounted(() => {
+  document.addEventListener('click', function (event) {
+    let target = event.target as HTMLElement
+    if (!(target?.classList.contains('more-filters') || target?.classList.contains('toggle-select') || target?.classList.contains('btn-filters') || target?.classList.contains('toggle-content') ) ) {
+      toggleElt.value.closed()
+    }
+  });
+})
+
 newModel({ listingType: props.listingTypes[0].value, propertyType: props.propertyTypes[0].value })
 </script>
 <style scoped lang="scss"></style>
@@ -73,15 +83,16 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
 
       </Search>
       <div class="more-filters">
-        <ToggleButton>More Filters
+        <ToggleButton class="btn-filters" ref="toggleElt">Filter
           <template #content>
-            <SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType" prompt="Property Type">
+            <SelectInput class="toggle-select" no-label :options="props.propertyTypes" :field="model?.propertyType"
+              prompt="Property Type">
             </SelectInput>
-            <SelectInput no-label :options="beds" :field="model?.beds" prompt="Beds">
+            <SelectInput class="toggle-select" no-label :options="beds" :field="model?.beds" prompt="Beds">
             </SelectInput>
-            <SelectInput no-label :options="baths" :field="model?.baths" prompt="Baths">
+            <SelectInput class="toggle-select" no-label :options="baths" :field="model?.baths" prompt="Baths">
             </SelectInput>
-            <SelectInput no-label :options="prices" :field="model?.price" prompt="Price Max">
+            <SelectInput class="toggle-select" no-label :options="prices" :field="model?.price" prompt="Price Max">
             </SelectInput>
           </template>
         </ToggleButton>

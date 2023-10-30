@@ -11,6 +11,7 @@ type Slots = {
   content(props: { element: (el: any) => void, closed: () => void }): any;
 };
 defineSlots<Slots>();
+  const emit = defineEmits(["opened","closed"]);
 
 const elementRef = ref<any>(null);
 const opened = ref<boolean>(false);
@@ -18,9 +19,10 @@ const opened = ref<boolean>(false);
 const open = () => {
   if (opened.value) {
     opened.value = false;
+    emit("closed")
   } else {
     opened.value = true;
-
+    emit("opened")
   }
   nextTick(() => {
     elementRef.value?.open?.();
@@ -37,6 +39,7 @@ const elementRefHandler = (el: any) => {
 const closed = () => {
   opened.value = false;
 }
+defineExpose({ open,closed });
 
 onMounted(() => { });
 </script>
@@ -45,7 +48,7 @@ onMounted(() => { });
     <slot></slot>
   </Button>
   <template v-if="opened">
-    <div class="content">
+    <div class="content toggle-content">
       <slot name="content" :element="elementRefHandler" :closed="closed"></slot>
     </div>
   </template>

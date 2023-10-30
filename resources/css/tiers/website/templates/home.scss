@@ -355,7 +355,6 @@
             transform: translate(-50%, -50%);
 
             .cont {
-                width: 60%;
                 margin: auto;
 
                 h1 {
@@ -363,6 +362,249 @@
                     font-size: 4.5rem;
                     font-weight: 600;
                     color: $white;
+                }
+
+                #ListingsSearch {
+                    display: flex;
+                    flex-direction: column;
+                    margin-top: 4rem;
+
+                    .buttons {
+                        display: flex;
+                        align-items: center;
+                        gap: 1.7rem;
+                        margin: auto;
+
+                        a {
+                            background-color: rgba(255, 255, 255, 0.753);
+                            color: $light-black;
+                            font-size: 2.5rem;
+                            font-weight: 500;
+                            text-transform: capitalize;
+                            text-align: center;
+                            padding: 2rem 3.2rem;
+                            transition: .5s;
+                            cursor: pointer;
+                            border-radius: 15px;
+
+                            &.active {
+                                background-color: #3c3c3cce;
+                                color: $white;
+                            }
+                        }
+
+                        @include xs() {
+                            gap: 1.6rem;
+
+                            a {
+                                font-size: 2rem;
+                                padding: 2rem 2.2rem;
+                            }
+                        }
+                    }
+
+                    .search-area {
+                        margin-top: 4rem;
+                        padding: 1.2rem;
+                        display: flex;
+                        align-items: center;
+                        position: relative;
+                        gap: 1rem;
+
+                        .search-input-group {
+                            display: flex;
+                            align-items: center;
+                            gap: 1rem;
+
+                            .field-wrapper {
+
+                                .input-group {
+                                    position: relative;
+
+                                    &:has(select) {
+                                        cursor: pointer;
+
+                                        &::before {
+                                            content: '';
+                                            display: block;
+                                            position: absolute;
+                                            right: 1.5rem;
+                                            top: 50%;
+                                            transform: translateY(-50%);
+                                            background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+                                            background-position: center;
+                                            background-size: contain;
+                                            width: 2.2rem;
+                                            height: 2.2rem;
+                                            align-self: center;
+                                            margin: auto 0 auto auto;
+                                            z-index: 10;
+                                            pointer-events: none;
+                                        }
+                                    }
+
+                                    select {
+                                        font-size: 2rem;
+                                        font-weight: 500;
+                                        color: $light-black;
+                                        border-radius: 10px;
+                                        background-color: rgba(255, 255, 255, 0.801);
+                                        border: 2px solid $white;
+                                        padding: 1rem 5rem 1rem 2rem;
+                                        border: none;
+                                        box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                        cursor: pointer;
+
+                                        option {}
+                                    }
+                                }
+                            }
+
+                            input {
+                                background-color: transparent;
+                                font-size: 1.6rem;
+                                border: 1px solid $white;
+                                border-radius: 10px;
+                                color: $white;
+                                outline: none;
+                                box-shadow: 0;
+                                height: 35px;
+                                &::placeholder {
+                                    font-style: italic;
+                                    color: $white;
+                                }
+                                @include sm() {
+                                    height: 30px;
+                                }
+                            }
+
+                            .btn-primary {
+                                border-radius: 50%;
+                                width: 35px;
+                                height: 35px;
+
+                                svg {
+                                    width: 90%;
+                                    object-fit: contain;
+                                    object-position: center;
+                                }
+
+                                @include sm() {
+                                    width: 30px;
+                                    height: 30px;
+                                }
+                            }
+
+                        }
+
+                        .more-filters {
+                            display: flex;
+                            position: relative;
+
+                            button {
+                                font-size: 2rem;
+                                font-weight: 500;
+                                color: $light-black;
+                                border-radius: 10px;
+                                background-color: rgba(255, 255, 255, 0.801);
+                                border: 2px solid $white;                                padding: 1rem 5rem 1rem 2rem;
+                                border: none;
+                                box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                cursor: pointer;
+                            }
+
+                            .content {
+                                position: absolute;
+                                right: 0;
+                                top: calc(100% + 2rem);
+                                padding: 1rem;
+                                gap: 2rem;
+                                display: grid;
+                                grid-template-columns: calc(50% - 1rem) calc(50% - 1rem);
+                                width: 400%;
+                                background-color: rgba(255, 255, 255, 0.801);
+                                                border-radius: 10px;
+
+                                .field-wrapper {
+
+                                    .input-group {
+                                        position: relative;
+
+                                        &:has(select) {
+                                            cursor: pointer;
+
+                                            &::before {
+                                                content: '';
+                                                display: block;
+                                                position: absolute;
+                                                right: 1.5rem;
+                                                top: 50%;
+                                                transform: translateY(-50%);
+                                                background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+                                                background-position: center;
+                                                background-size: contain;
+                                                width: 2.2rem;
+                                                height: 2.2rem;
+                                                align-self: center;
+                                                margin: auto 0 auto auto;
+                                                z-index: 10;
+                                                pointer-events: none;
+                                            }
+                                        }
+
+                                        select {
+                                            font-size: 2rem;
+                                            font-weight: 500;
+                                            color: $light-black;
+                                            border-radius: 10px;
+                                            background-color: $white;
+                                            padding: 1rem 5rem 1rem 2rem;
+                                            border: none;
+                                            box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                            cursor: pointer;
+
+                                            option {}
+                                        }
+                                    }
+                                }
+                            }
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                position: absolute;
+                                right: 1.5rem;
+                                top: 50%;
+                                transform: translateY(-50%);
+                                background: url("#{$imagesPath}/filters.svg") no-repeat center;
+                                background-position: center;
+                                background-size: contain;
+                                width: 2.2rem;
+                                height: 2.2rem;
+                                align-self: center;
+                                margin: auto 0 auto auto;
+                                z-index: 10;
+                                pointer-events: none;
+                            }
+
+
+                        }
+
+                        &::before {
+                            content: '';
+                            display: block;
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            width: calc(100% + 1.2rem);
+                            height: calc(100% + 1.2rem);
+                            background-color: rgba(255, 255, 255, 0.4);
+                            border-radius: 20px;
+                            z-index: -1;
+                        }
+
+                    }
                 }
 
                 .feet {
@@ -407,14 +649,8 @@
             display: block;
         }
 
-
         @include sm() {
 
-            .container {
-                .cont {
-                    width: 100%;
-                }
-            }
 
             height: 500px;
         }
