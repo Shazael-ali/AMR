@@ -38,6 +38,15 @@ class Pixxi extends Component
         'HOTEL'
     ];
 
+    // public static function truePixxi($list){
+    //     foreach ($list as $property) {
+    //         $id = $property['id'];
+    //         $pixxi = Pixxicrm::find()->where(['remote_id' => $id])->one();
+    //         $pixxi->remote_id=$property['propertyId'];
+    //         $pixxi->save();
+    //     }
+    // }
+
     public static function syncPixxicrm()
     {
         // Fetch Data
@@ -72,179 +81,262 @@ class Pixxi extends Component
             echo Console::ansiFormat("Found a list of " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
 
             foreach ($list as $property) {
-                if ($property['listingType'] != "NEW") {
-                    $id = $property['id'];
-                    $title = $property['title'];
-                    $description = $property['description'];
-                    $community = $property['community'];
-                    $developer = $property['developer'];
-                    $listingType = $property['listingType'];
-                    $price = $property['price'];
-                    $size = $property['size'];
-                    $photos = $property['photos']; //array
-                    $bedRooms = $property['bedRooms'];
-                    $propertyType = $property['propertyType']; //array exemple RESIDENTIAL
-                    $agent = $property['agent']; // id-phone-email-avatar-name
-                    $options = $property[strtolower($listingType) . 'Param'];
+                $id = $property['propertyId'];
+                $title = $property['title'];
+                $description = $property['description'];
+                $community = $property['community'];
+                $developer = $property['developer'];
+                $listingType = $property['listingType'];
+                $price = $property['price'];
+                $size = $property['size'];
+                $photos = $property['photos']; //array
+                $bedRooms = $property['bedRooms'];
+                $propertyType = $property['propertyType']; //array exemple RESIDENTIAL
+                $agent = $property['agent']; // id-phone-email-avatar-name
+                $options = $property[strtolower($listingType) . 'Param'];
 
 
-                    $pixxi = Pixxicrm::find()->where(['remote_id' => $id])->one();
-                    //NEW RECORD
-                    if (!$pixxi) {
-                        // Remote Instance Creation
-                        $pixxi = new Pixxicrm();
-                        $pixxi->remote_id = $property['id'];
-                        // Local Property content creation
-                        $content = new Content();
-                        $content->type = 'listings';
-                        $content->status = ContentStatus::ACTIVE->value;
-                        $content->position = 0;
-                        //initialize ATTRS fields
-                        $attrs = [
-                            'listingType' => $listingType,
-                            'community' => $community,
-                            'price'  => $price,
-                            'size' => $size,
-                            'bedRooms' => $bedRooms,
-                            'propertyType' => implode(',', $propertyType),
-                            'agentName' => $agent['name'],
-                            'agentEmail' => $agent['email'],
-                            'agentPhone' => $agent['phone'],
-                            'agentAvatar' => [
-                                'url' => $agent['avatar']
-                            ],
-                            'photos' => implode(',', $photos),
-                            'developer' => $developer
-                        ];
+                $pixxi = Pixxicrm::find()->where(['remote_id' => $id])->one();
+                //NEW RECORD
+                if (!$pixxi) {
+                    // Remote Instance Creation
+                    $pixxi = new Pixxicrm();
+                    $pixxi->remote_id = $id;
+                    // Local Property content creation
+                    $content = new Content();
+                    $content->type = 'listings';
+                    $content->status = ContentStatus::ACTIVE->value;
+                    $content->position = 0;
+                    //initialize ATTRS fields
+                    $attrs = [
+                        'listingType' => $listingType,
+                        'community' => $community,
+                        'price'  => $price,
+                        'size' => $size,
+                        'bedRooms' => $bedRooms,
+                        'propertyType' => implode(',', $propertyType),
+                        'agentName' => $agent['name'],
+                        'agentEmail' => $agent['email'],
+                        'agentPhone' => $agent['phone'],
+                        'agentAvatar' => [
+                            'url' => $agent['avatar']
+                        ],
+                        'photos' => implode(',', $photos),
+                        'developer' => $developer
+                    ];
 
-                        if ($listingType == 'SELL') {
-                            $attrs['completionStatus'] = $options['completionStatus'];
-                            $attrs['rentExpiry'] = $options['rentExpiry'];
-                            $attrs['acCharge'] = $options['acCharge'];
-                            $attrs['serviceCharge'] = $options['serviceCharge'];
-                            // $attrs['hasMortgage'] = $options['hasMortgage'];
-                        } elseif ($listingType == 'RENT') {
-                            $attrs['cheques'] = $options['cheques'];
-                            $attrs['priceType'] = $options['priceType'];
-                            $attrs['deposit'] = $options['deposit'];
-                        }
+                    if ($listingType == 'SELL') {
+                        $attrs['completionStatus'] = $options['completionStatus'];
+                        $attrs['rentExpiry'] = $options['rentExpiry'];
+                        $attrs['acCharge'] = $options['acCharge'];
+                        $attrs['serviceCharge'] = $options['serviceCharge'];
                         $attrs['occupancy'] = $options['occupancy'];
                         $attrs['buildYear'] = $options['buildYear'];
-                        $attrs['totalFloor'] = $options['totalFloor'];
-                        $attrs['parking'] = $options['parking'];
                         $attrs['bathrooms'] = $options['bathrooms'];
-                        if (isset($options['position'])) {
-                            $attrs['location'] = $options['position'];
+
+                        // $attrs['hasMortgage'] = $options['hasMortgage'];
+                    } elseif ($listingType == 'RENT') {
+                        $attrs['cheques'] = $options['cheques'];
+                        $attrs['priceType'] = $options['priceType'];
+                        $attrs['deposit'] = $options['deposit'];
+                        $attrs['occupancy'] = $options['occupancy'];
+                        $attrs['buildYear'] = $options['buildYear'];
+                        $attrs['bathrooms'] = $options['bathrooms'];
+                    } elseif ($listingType == 'NEW') {
+                        $attrs['handoverTime'] = $options['handoverTime'];
+                        $attrs['totalUnits'] = $options['totalUnits'];
+                        $attrs['maxSize'] = $options['maxSize'];
+                        $attrs['minSize'] = $options['minSize'];
+                        $attrs['bedroomMax'] = $options['bedroomMax'];
+                        $attrs['bedroomMin'] = $options['bedroomMin'];
+                        $attrs['serviceCharge'] = $options['serviceCharge'];
+                        $floorPlans = [];
+                        foreach ($options['floorPlan'] as $floorPlan) {
+                            $floorPlans[] = [
+                                'name' => $floorPlan['name'],
+                                'planImages' => implode(',', $floorPlan['imgUrl'])
+                            ];
                         }
-
-                        // $attrs['view360'] = $options['view360'];
-                        // $attrs['video'] = [
-                        //     'url' => $options['videoLink']
-                        // ];
-                        $content->attrs = Json::encode($attrs);
-
-                        if ($content->save()) {
-                            $pixxi->content_id = $content->id;
-                            if ($pixxi->save()) {
-                                //Contents locals creation
-                                foreach (languages() as $lang) {
-                                    $local = new ContentLocal();
-                                    $local->content_id = $content->id;
-                                    $local->title = $title;
-                                    $local->excerpt = $description;
-                                    $local->language = $lang['value'];
-                                    if ($local->save()) {
-
-                                        $listOfIds[] = $id;
-                                    } else {
-                                        print_r($local->errors);
-                                    }
-                                }
-                                if (isset($options['completionStatus'])) {
-                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory, $options['completionStatus']);
-                                } else {
-                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
-                                }
-                                echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Created Successfully', [Console::FG_GREEN]) . "\n";
-                            } else {
-                                print_r($pixxi->errors);
+                        $attrs['floorPlans'] = $floorPlans;
+                        $paymentPlan = Json::decode($options['paymentPlan']);
+                        $paymentPlans = [];
+                        foreach ($paymentPlan as $key => $value) {
+                            switch ($key) {
+                                case 'one':
+                                    $payment = 'First Installment ' . $value;
+                                    break;
+                                case 'two':
+                                    $payment = 'Under Construction ' . $value;
+                                    break;
+                                case 'three':
+                                    $payment = 'On Handover ' . $value;
+                                    break;
+                                case 'four':
+                                    $payment = 'Post Handover ' . $value;
+                                    break;
+                                default:
+                                    $payment = false;
                             }
+                            if ($payment) {
+                                $paymentPlans[] = [
+                                    'payment' => $payment . '%'
+                                ];
+                            }
+                            $attrs['paymentPlans'] = $paymentPlans;
+                        }
+                    }
+
+                    $attrs['totalFloor'] = $options['totalFloor'];
+                    $attrs['parking'] = $options['parking'];
+                    if (isset($options['position'])) {
+                        $attrs['location'] = $options['position'];
+                    }
+
+                    // $attrs['view360'] = $options['view360'];
+                    // $attrs['video'] = [
+                    //     'url' => $options['videoLink']
+                    // ];
+                    $content->attrs = Json::encode($attrs);
+
+                    if ($content->save()) {
+                        $pixxi->content_id = $content->id;
+                        if ($pixxi->save()) {
+                            //Contents locals creation
+                            foreach (languages() as $lang) {
+                                $local = new ContentLocal();
+                                $local->content_id = $content->id;
+                                $local->title = $title;
+                                $local->excerpt = $description;
+                                $local->language = $lang['value'];
+                                if ($local->save()) {
+
+                                    $listOfIds[] = $id;
+                                } else {
+                                    print_r($local->errors);
+                                }
+                            }
+                            Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                            echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Created Successfully', [Console::FG_GREEN]) . "\n";
                         } else {
-                            print_r($content->errors);
+                            print_r($pixxi->errors);
                         }
                     } else {
-                        // ALREADY EXIST RECORD
-                        $content = Content::findOne($pixxi->content_id);
-                        $content->status = ContentStatus::ACTIVE->value;
-                        $attrs =  $content->attrs;
-                        //Edit ATTRS fields
-                        $attrs['listingType'] = $listingType;
-                        $attrs['community'] = $community;
-                        $attrs['price'] = $price;
-                        $attrs['size'] = $size;
-                        $attrs['bedRooms'] = $bedRooms;
-                        $attrs['propertyType'] = implode(',', $propertyType);
-                        $attrs['agentName'] = $agent['name'];
-                        $attrs['agentEmail'] = $agent['email'];
-                        $attrs['agentPhone'] = $agent['phone'];
-                        $attrs['agentAvatar'] = [
-                            'url' => $agent['avatar']
-                        ];
-                        $attrs['photos'] = implode(',', $photos);
-                        $attrs['developer'] = $developer;
+                        print_r($content->errors);
+                    }
+                } else {
+                    // ALREADY EXIST RECORD
+                    $content = Content::findOne($pixxi->content_id);
+                    $content->status = ContentStatus::ACTIVE->value;
+                    $attrs =  $content->attrs;
+                    //Edit ATTRS fields
+                    $attrs['listingType'] = $listingType;
+                    $attrs['community'] = $community;
+                    $attrs['price'] = $price;
+                    $attrs['size'] = $size;
+                    $attrs['bedRooms'] = $bedRooms;
+                    $attrs['propertyType'] = implode(',', $propertyType);
+                    $attrs['agentName'] = $agent['name'];
+                    $attrs['agentEmail'] = $agent['email'];
+                    $attrs['agentPhone'] = $agent['phone'];
+                    $attrs['agentAvatar'] = [
+                        'url' => $agent['avatar']
+                    ];
+                    $attrs['photos'] = implode(',', $photos);
+                    $attrs['developer'] = $developer;
 
-                        // Add specific options foreach of sell and rent listings
-                        if ($listingType == 'SELL') {
-                            $attrs['completionStatus'] = $options['completionStatus'];
-                            $attrs['rentExpiry'] = $options['rentExpiry'];
-                            $attrs['acCharge'] = $options['acCharge'];
-                            $attrs['serviceCharge'] = $options['serviceCharge'];
-                            // $attrs['hasMortgage'] = $options['hasMortgage'];
-                        } elseif ($listingType == 'RENT') {
-                            $attrs['cheques'] = $options['cheques'];
-                            $attrs['priceType'] = $options['priceType'];
-                            $attrs['deposit'] = $options['deposit'];
-                        }
-                        //add mutual options
+                    // Add specific options foreach of sell and rent listings
+                    if ($listingType == 'SELL') {
+                        $attrs['completionStatus'] = $options['completionStatus'];
+                        $attrs['rentExpiry'] = $options['rentExpiry'];
+                        $attrs['acCharge'] = $options['acCharge'];
+                        $attrs['serviceCharge'] = $options['serviceCharge'];
+                        // $attrs['hasMortgage'] = $options['hasMortgage'];
+                        $attrs['bathrooms'] = $options['bathrooms'];
                         $attrs['occupancy'] = $options['occupancy'];
                         $attrs['buildYear'] = $options['buildYear'];
-                        $attrs['totalFloor'] = $options['totalFloor'];
-                        $attrs['parking'] = $options['parking'];
+                    } elseif ($listingType == 'RENT') {
+                        $attrs['cheques'] = $options['cheques'];
+                        $attrs['priceType'] = $options['priceType'];
+                        $attrs['deposit'] = $options['deposit'];
                         $attrs['bathrooms'] = $options['bathrooms'];
-                        if (isset($options['position'])) {
-                            $attrs['location'] = $options['position'];
+                        $attrs['occupancy'] = $options['occupancy'];
+                        $attrs['buildYear'] = $options['buildYear'];
+                    } elseif ($listingType == 'NEW') {
+                        $attrs['handoverTime'] = $options['handoverTime'];
+                        $attrs['totalUnits'] = $options['totalUnits'];
+                        $attrs['maxSize'] = $options['maxSize'];
+                        $attrs['minSize'] = $options['minSize'];
+                        $attrs['bedroomMax'] = $options['bedroomMax'];
+                        $attrs['bedroomMin'] = $options['bedroomMin'];
+                        $attrs['serviceCharge'] = $options['serviceCharge'];
+                        $floorPlans = [];
+                        foreach ($options['floorPlan'] as $floorPlan) {
+                            $floorPlans[] = [
+                                'name' => $floorPlan['name'],
+                                'planImages' => implode(',', $floorPlan['imgUrl'])
+                            ];
                         }
-                        // $attrs['view360'] = $options['view360'];
-                        // $attrs['video'] = [
-                        //     'url' => $options['videoLink']
-                        // ];
-                        $content->attrs = Json::encode($attrs);
-
-                        if ($content->save()) {
-                            if ($pixxi->save()) {
-                                //Contents locals creation
-                                $locals = $content->locals;
-                                foreach ($locals as $local) {
-                                    $local->title = $title;
-                                    $local->excerpt = $description;
-                                    if ($local->save()) {
-                                        $listOfIds[] = $id;
-                                    } else {
-                                        print_r($local->errors);
-                                    }
-                                }
-                                if (isset($options['completionStatus'])) {
-                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory, $options['completionStatus']);
-                                } else {
-                                    Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
-                                }
-                                echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Updated Successfully', [Console::FG_CYAN]) . "\n";
-                            } else {
-                                print_r($pixxi->errors);
+                        $attrs['floorPlans'] = $floorPlans;
+                        $paymentPlan = Json::decode($options['paymentPlan']);
+                        $paymentPlans = [];
+                        foreach ($paymentPlan as $key => $value) {
+                            switch ($key) {
+                                case 'one':
+                                    $payment = 'First Installment ' . $value;
+                                    break;
+                                case 'two':
+                                    $payment = 'Under Construction ' . $value;
+                                    break;
+                                case 'three':
+                                    $payment = 'On Handover ' . $value;
+                                    break;
+                                case 'four':
+                                    $payment = 'Post Handover ' . $value;
+                                    break;
+                                default:
+                                    $payment = false;
                             }
-                        } else {
-                            print_r($content->errors);
+                            if ($payment) {
+                                $paymentPlans[] = [
+                                    'payment' => $payment . '%'
+                                ];
+                            }
+                            $attrs['paymentPlans'] = $paymentPlans;
                         }
+                    }
+                    //add mutual options
+                    $attrs['totalFloor'] = $options['totalFloor'];
+                    $attrs['parking'] = $options['parking'];
+                    if (isset($options['position'])) {
+                        $attrs['location'] = $options['position'];
+                    }
+                    // $attrs['view360'] = $options['view360'];
+                    // $attrs['video'] = [
+                    //     'url' => $options['videoLink']
+                    // ];
+                    $content->attrs = Json::encode($attrs);
+
+                    if ($content->save()) {
+                        if ($pixxi->save()) {
+                            //Contents locals creation
+                            $locals = $content->locals;
+                            foreach ($locals as $local) {
+                                $local->title = $title;
+                                $local->excerpt = $description;
+                                if ($local->save()) {
+                                    $listOfIds[] = $id;
+                                } else {
+                                    print_r($local->errors);
+                                }
+                            }
+                         
+                                Pixxi::linkToCategories($uaeCategory, $content->id, $listingType, $sellCategory, $offplanCategory, $rentCategory, $propertyType[0], $residentialCategory, $commercialCategory);
+                            echo Console::ansiFormat("Listing:" . $pixxi->remote_id . ' has been Updated Successfully', [Console::FG_CYAN]) . "\n";
+                        } else {
+                            print_r($pixxi->errors);
+                        }
+                    } else {
+                        print_r($content->errors);
                     }
                 }
             }
@@ -318,14 +410,18 @@ class Pixxi extends Component
         if ($uaeCategory) {
             Pixxi::linkContent($content, $uaeCategory);
         }
-        // Link to SEll (AND OFFPLAN) or RENT 
-        if ($listingType == 'SELL') {
-            if (Pixxi::linkContent($content, $sellCategory) && $completionStatus && in_array($completionStatus, Pixxi::$offplan_values) && $offplanCategory) {
+        // Link to SEll, RENT or OFFPLAN
+        switch ($listingType) {
+            case 'SELL':
+                Pixxi::linkContent($content, $sellCategory);
+                break;
+            case 'RENT':
+                Pixxi::linkContent($content, $rentCategory);
+                break;
+            default:
                 Pixxi::linkContent($content, $offplanCategory);
-            }
-        } else {
-            Pixxi::linkContent($content, $rentCategory);
         }
+
         // Link to commertial or residential categories
         if (in_array($propertyType, Pixxi::$residential_values)) {
             Pixxi::linkContent($content, $residentialCategory);

@@ -48,4 +48,31 @@ $content->col3()->field('photos')->label('Photos')->type('string');
 $content->col3()->field('developer')->label('Developer')->type('string');
 $content->col3()->field('developerLogo')->label('Developer Logo')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
 
+$floorPlans = $setting->repeater("floorPlans");
+$content->col1()->field("floorPlans")->label("Floor Plans ( OFF-PLAN )")->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $floorPlans->field("name")->label("Name")->type("string")->toArray()
+    ] , 
+    [
+        $floorPlans->field("planImages")->label("Plan Images")->type("string")->toArray()
+    ]
+]);
+
+
+$floorPlans = $setting->repeater("floorPlans");
+$content->col2()->field("paymentPlans")->label("Payment Plans (OFF_PLAN)")->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $floorPlans->field("payment")->label("Payment")->type("string")->toArray()
+    ] 
+]);
+$content->col3()->field('handoverTime')->label('Handover Time (OFF_PLAN)')->type('string');
+$content->col3()->field('totalUnits')->label('Total Units (OFF_PLAN)')->type('string');
+
+$content->col1()->field('maxSize')->label('Max Size (OFF_PLAN)')->type('string');
+$content->col1()->field('minSize')->label('Min Size (OFF_PLAN)')->type('string');
+
+$content->col2()->field('bedroomMin')->label('Bedroom Min (OFF_PLAN)')->type('string');
+$content->col2()->field('bedroomMax')->label('Medroom Max (OFF_PLAN)')->type('string');
+$content->col3()->field('serviceCharge')->label('Service Charge (OFF_PLAN)')->type('string');
+
 return $content();
