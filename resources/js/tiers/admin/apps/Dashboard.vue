@@ -8,14 +8,13 @@ type NumberItem = {
   count: number;
 };
 
-const numbers = ref<any[]>([]);
+const numbers = ref<null |any>(null);
 
 const fetchNumbers = () => {
   api()
     .get("/statistic")
     .then(({ data }: any) => {
       numbers.value = JSON.parse(data.numbers);
-      console.log(numbers.value);        
     });
 };
 
@@ -26,8 +25,8 @@ fetchNumbers();
     <div v-if="numbers" class="numbers">
       <template v-for="item in numbers" :key="item.name">
         <div class="item" :data-name="item.name">
-          <div class="name">{{ item.name }}</div>
-          <div class="count">{{ item.count }}</div>
+          <div class="name">{{ JSON.parse(item).name }}</div>
+          <div class="count">{{ JSON.parse(item).count }}</div>
         </div>
       </template>
     </div>
