@@ -9,7 +9,7 @@ type Props = {
   placeholder?: any;
 };
 
-const { modelValue, placeholder = false } = defineProps<Props>();
+const { modelValue, placeholder = '' } = defineProps<Props>();
 
 const emit = defineEmits(["update:modelValue", "clear", "search"]);
 
@@ -34,7 +34,7 @@ const search = () => {
     <template v-if="$slots['before-search']">
       <slot name="before-search"> </slot>
     </template>
-    <input type="text" class="form-control" :placeholder="placeholder ?? translate('Search...')" :value="modelValue"
+    <input type="text" class="form-control" :placeholder="placeholder =='' ? translate('Search...') : placeholder " :value="modelValue"
       @input="changeValue($event)" @keydown.stop.enter="search" @keydown.stop.esc="clear" />
     <template v-if="$slots['after-search']">
       <slot name="after-search"> </slot>
