@@ -43,7 +43,7 @@ class DefaultController extends Controller
             ];
         }, Category::findOne($propertyTypesRef->value)->children);
 
-        return $this->render("home.twig",[
+        return $this->render("home.twig", [
             'listingTypes' => $listingTypes,
             'propertyTypes' => $propertyTypes
         ]);
@@ -153,6 +153,26 @@ class DefaultController extends Controller
             'listingTypes' => $listingTypes,
             'activeCategory' => $listingsType
         ]);
+    }
+
+    public function actionOffPlan()
+    {
+        $offplanRef = Setting::reference("cms.categories.listings.off-plans");
+        $offplan = Category::findOne($offplanRef->value);
+
+        $dependency = new \yii\caching\DbDependency([
+            'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
+             WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
+            'params' => [':offplan' => $offplan->id],
+        ]);
+
+        $offPlans = Content::find()
+            ->joinWith(['contentCategories contentCategories'])
+            ->where(['contentCategories.category_id' => $offplan->id])
+            ->cache(true, $dependency)
+            ->all();
+
+        return $this->render("offplans.twig", ['offplans' => $offPlans]);
     }
 
     public function actionAbout()

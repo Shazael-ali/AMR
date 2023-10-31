@@ -1,0 +1,156 @@
+.route-default-off-plan {
+    .body-wrapper {
+        .offplans-section {
+            padding: 10rem 0;
+            .container {
+                display: grid;
+                grid-template-columns: 24% 24% 24% 24%;
+                justify-content: space-between;
+                .offplan {
+                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+
+                    .image {
+                        width: 100%;
+                        height: 35rem;
+                        position: relative;
+
+                        .img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        }
+                    }
+
+                    .content {
+                        display: flex;
+                        flex-direction: column;
+                        margin-top: 4px;
+                        position: relative;
+                        background-color: $gray;
+                        padding: 5rem 4% 1.2rem;
+                        flex-grow: 1;
+
+                        .white-area {
+                            position: absolute;
+                            right: 0;
+                            width: fit-content;
+                            z-index: 1;
+                            background-color: $white;
+                            top: 2px;
+                            transform: translateY(calc(-50% + -4px));
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: .8rem 1.2rem;
+
+                            img {
+                                height: 7rem;
+                                max-width: 12rem;
+                                object-fit: contain;
+                                object-position: center;
+                            }
+
+                        }
+
+                        .cont {
+                            display: flex;
+                            flex-direction: column;
+
+                            h3 {
+                                font-size: 2.2rem;
+                                font-weight: 500;
+                                color: $gray-font-2;
+                                line-height: 1.3;
+                            }
+
+                            p {
+                                font-size: 1.6rem;
+                                font-weight: 300;
+                                color: $gray-font-2;
+                                margin-top: 1.2rem;
+                            }
+                        }
+                    }
+
+                    .feet {
+                        background-color: $gray;
+                        border-top: 1px solid #E6E6E6;
+                        padding: 1.5rem 4%;
+                        margin-top: auto;
+
+
+
+                        .price {
+                            a {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                font-size: 2.2rem;
+                                font-weight: 500;
+                                color: $gray-font-2;
+                                line-height: 1.3;
+
+
+                                .arrow {
+                                    width: 4.4rem;
+                                    height: 4.4rem;
+                                    background-color: $black;
+                                    display: flex;
+                                    border-radius: 5px;
+
+                                    &::after {
+                                        content: '';
+                                        display: block;
+                                        width: 3rem;
+                                        height: 3rem;
+                                        margin: auto;
+                                        position: relative;
+                                        margin-right: .7rem;
+                                        background: url("#{$imagesPath}/arrow-inner.svg") no-repeat center;
+                                        background-position: center;
+                                        background-size: contain;
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                    &:not(:nth-child(-n+4)){
+                        margin-top: 2rem;
+                    }
+                }
+                
+            }
+            @include md(){
+                .container{
+                    grid-template-columns: 31% 31% 31%;
+                    .offplan{
+                        &:not(:nth-child(-n+4)){
+                            margin-top: unset;
+                        }
+                        &:not(:nth-child(-n+3)){
+                            margin-top: 3rem;
+                        }
+                    }
+                }
+            }
+            @include sm(){
+                padding: 8rem 0;
+                .container{
+                    grid-template-columns: 100%;
+                    .offplan{
+                  
+                        &:not(:nth-child(-n+3)){
+                            margin-top: unset;
+                        }
+                        &:not(:first-child){
+                            margin-top: 3rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

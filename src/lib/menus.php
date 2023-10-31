@@ -22,7 +22,7 @@ function navMenu()
         ],
         [
             'label' => 'Offplan',
-            'url' => Url::to(['/default/offplan'], true),
+            'url' => Url::to(['/default/off-plan'], true),
             'sub' => []
         ],
         [

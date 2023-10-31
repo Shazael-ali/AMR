@@ -1,0 +1,66 @@
+.route-default-profile{
+    .user-profile{
+        padding: 8rem 0;
+        .container{
+            h1{
+                font-size: 3rem;
+                color: $light-black;
+                margin-bottom: 4.2rem;
+            }
+            nav{
+                display: flex;
+                gap:12rem ;
+                align-items: center;
+                a{
+                    font-size: 2.2rem;
+                    font-weight: 600;
+                    position: relative;
+                    text-align: center;
+                    width: fit-content;
+                    display: block;
+                }
+                .nav-item{
+                    color: $black;
+                    &.active{
+                        &::before{
+                            content: '';
+                            width: 100%;
+                            height: 1px;
+                            background-color: $black;
+                            position: absolute;
+                            left: 0;
+                            top: 105%;
+                        }
+                    }
+                }
+                .logout{
+                    padding: 1.2rem 2.2rem;
+                    color: $white;
+                    background-color: $black;
+                    border-radius: 15px;
+                }
+            }
+            .content{
+                margin-top:4.5rem;
+                display: flex;
+                flex-direction: column;
+                gap:2.5rem ;    
+                .line{
+                    display: flex;
+                    align-items: center;
+                    span{
+                        width: 20rem;
+                        font-size: 1.8rem;
+                        font-weight: 500;
+                        color: $black;
+
+                    }
+                    p{
+                        font-size: 1.8rem;
+color: $black;
+                    }
+                }
+            }
+        }
+    }
+}
