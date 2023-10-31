@@ -1,0 +1,309 @@
+/**
+ * Copyright 2018 Google Inc. All Rights Reserved.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// If the loader is already loaded, just stop.
+if (!self.define) {
+  let registry = {};
+
+  // Used for `eval` and `importScripts` where we can't get script URL by other means.
+  // In both cases, it's safe to use a global var because those functions are synchronous.
+  let nextDefineUri;
+
+  const singleRequire = (uri, parentUri) => {
+    uri = new URL(uri + ".js", parentUri).href;
+    return registry[uri] || (
+      
+        new Promise(resolve => {
+          if ("document" in self) {
+            const script = document.createElement("script");
+            script.src = uri;
+            script.onload = resolve;
+            document.head.appendChild(script);
+          } else {
+            nextDefineUri = uri;
+            importScripts(uri);
+            resolve();
+          }
+        })
+      
+      .then(() => {
+        let promise = registry[uri];
+        if (!promise) {
+          throw new Error(`Module ${uri} didn’t register its module`);
+        }
+        return promise;
+      })
+    );
+  };
+
+  self.define = (depsNames, factory) => {
+    const uri = nextDefineUri || ("document" in self ? document.currentScript.src : "") || location.href;
+    if (registry[uri]) {
+      // Module is already loading or loaded.
+      return;
+    }
+    let exports = {};
+    const require = depUri => singleRequire(depUri, uri);
+    const specialDeps = {
+      module: { uri },
+      exports,
+      require
+    };
+    registry[uri] = Promise.all(depsNames.map(
+      depName => specialDeps[depName] || require(depName)
+    )).then(deps => {
+      factory(...deps);
+      return exports;
+    });
+  };
+}
+define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
+
+  self.addEventListener('message', event => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+      self.skipWaiting();
+    }
+  });
+
+  /**
+   * The precacheAndRoute() method efficiently caches and responds to
+   * requests for URLs in the manifest.
+   * See https://goo.gl/S9QRab
+   */
+  workbox.precacheAndRoute([{
+    "url": "images/about-banner.jpg",
+    "revision": "dc6ca890f1e6e3d884a413fcb297e8dc"
+  }, {
+    "url": "images/about.png",
+    "revision": "e5b48c747d637d410f3af987fc7e9444"
+  }, {
+    "url": "images/app1.jpg",
+    "revision": "b943eb8ce18d54c339550d7c86cb43a8"
+  }, {
+    "url": "images/app2.jpg",
+    "revision": "06cd0a35d651e011124e8dc005777f90"
+  }, {
+    "url": "images/app3.jpg",
+    "revision": "62d56c17df0e1fb7fd62d31eb352d7d8"
+  }, {
+    "url": "images/app4.jpg",
+    "revision": "2e9f2fb1fa2e7fd84c968326f09f4351"
+  }, {
+    "url": "images/area.svg",
+    "revision": "cdf483740a213cb2c6e03a60c05813b4"
+  }, {
+    "url": "images/arrow-inner.svg",
+    "revision": "f0251b9327a2b7b00dff6e0acdf1f711"
+  }, {
+    "url": "images/arrow-menu.svg",
+    "revision": "919b989313987a94b32ed92cfe1b6cfc"
+  }, {
+    "url": "images/arrow-minus.svg",
+    "revision": "d66cf27e0d3279aed891cdcc864bffce"
+  }, {
+    "url": "images/arrow-plus.svg",
+    "revision": "92cd68e209086c72ed9eba779493afef"
+  }, {
+    "url": "images/assessment.png",
+    "revision": "2d9164849738448b82f14d6b013f3b09"
+  }, {
+    "url": "images/bathroom.svg",
+    "revision": "f578dbb2c20786a57d4e8820cc0b546f"
+  }, {
+    "url": "images/bedroom.svg",
+    "revision": "c8538ccd622826bba8f1979eb8fba358"
+  }, {
+    "url": "images/brochure-image.png",
+    "revision": "a4790eafcc8cc105d37be62ca628a029"
+  }, {
+    "url": "images/calc.svg",
+    "revision": "0058a6beed9ceb729c80ac9ac65c214c"
+  }, {
+    "url": "images/careers.jpg",
+    "revision": "f751016504c124b288a47438ccaeaf49"
+  }, {
+    "url": "images/contact.jpg",
+    "revision": "c842139918cb670437bacc7ef7d8ebda"
+  }, {
+    "url": "images/download (4) 1.png",
+    "revision": "d31311fe8e97036a4f2af246587128e4"
+  }, {
+    "url": "images/Ellington-properties-Logo 1.png",
+    "revision": "3ddcd57948405ad15ef03a9ade57c552"
+  }, {
+    "url": "images/EMAAR_WORD_MARK_EN 1.png",
+    "revision": "74cc8b265a3889d6d8cb238a78edd67c"
+  }, {
+    "url": "images/emar.png",
+    "revision": "02da32b95f9d6f3c5ae52c145ca93e1f"
+  }, {
+    "url": "images/favicon.svg",
+    "revision": "a8542ec278ba34392b6acf4d088b2781"
+  }, {
+    "url": "images/filters.svg",
+    "revision": "f895f194cadd6513174930dc53216067"
+  }, {
+    "url": "images/footer-logo.png",
+    "revision": "7e87d03bdc31d193fc19be7ccf122fd1"
+  }, {
+    "url": "images/footer-logo.svg",
+    "revision": "8eabf665b73136437bc0637da8574ff6"
+  }, {
+    "url": "images/heart-fill.svg",
+    "revision": "777512e0fe49d03c1becdaf487dc3a6f"
+  }, {
+    "url": "images/heart.svg",
+    "revision": "52345253cbfddd58e3c25011ab21ef39"
+  }, {
+    "url": "images/home-banner.jpg",
+    "revision": "b472b6951cd6434c33df1f2b48cf8901"
+  }, {
+    "url": "images/icon-back.svg",
+    "revision": "75e642ecd4c42f686ab88fe2b2722d1e"
+  }, {
+    "url": "images/icon-brochure.svg",
+    "revision": "6a3a3b7957e4eb931cf1a2214826498e"
+  }, {
+    "url": "images/icon-facebook.svg",
+    "revision": "da003b6af73dcac458f37e1791e6ee20"
+  }, {
+    "url": "images/icon-instagram.svg",
+    "revision": "a98a97651bf0212ce188c041d1e624f0"
+  }, {
+    "url": "images/icon-li-team.svg",
+    "revision": "0994137014f15d6c404308acafb06a78"
+  }, {
+    "url": "images/icon-linkedin.svg",
+    "revision": "eff995b30ebdebf8dfbc42fff90d6e92"
+  }, {
+    "url": "images/icon-mission.svg",
+    "revision": "8d8ad25318c3b42170e20e20c3b8a59d"
+  }, {
+    "url": "images/icon-select.svg",
+    "revision": "a69b3adfe9d5bd850f53c7a7bae3fce0"
+  }, {
+    "url": "images/icon-tiktok.svg",
+    "revision": "6a4e200a23f568149ba7f37e204ebdb3"
+  }, {
+    "url": "images/icon-twitter.svg",
+    "revision": "c9e615772be079abf601bafa792f89b3"
+  }, {
+    "url": "images/icon-vision.svg",
+    "revision": "2a0cbfa840ce871914a13d5769309221"
+  }, {
+    "url": "images/Icon01.svg",
+    "revision": "b2ade5fa2e65e39c747acfe0874f1411"
+  }, {
+    "url": "images/Icon02.svg",
+    "revision": "505ca83a89276e8b93d5b6295aa08314"
+  }, {
+    "url": "images/insight-1.jpg",
+    "revision": "776ca6cfd7ff8fb87b7b533fc054a2ff"
+  }, {
+    "url": "images/insight-2.jpg",
+    "revision": "8cf1a2b93b9001b4ff044075802eecb6"
+  }, {
+    "url": "images/insight-3.jpg",
+    "revision": "3b11519c272562487e618e7294de9d08"
+  }, {
+    "url": "images/login-bg-min.jpg",
+    "revision": "3f554666fe7b480ef38ff202d1a2a328"
+  }, {
+    "url": "images/login-bg.jpg",
+    "revision": "522886ccff74545621823a5562df5afa"
+  }, {
+    "url": "images/logo-h.svg",
+    "revision": "a006db7d6f319ab290876e5480a9fd98"
+  }, {
+    "url": "images/logo.png",
+    "revision": "a3074dcdcb807c1b45ecd47cb33a8bfb"
+  }, {
+    "url": "images/logo.svg",
+    "revision": "a006db7d6f319ab290876e5480a9fd98"
+  }, {
+    "url": "images/management-up.png",
+    "revision": "bfc09c27fb3937dcb06a7372b52e9f9b"
+  }, {
+    "url": "images/map-image.png",
+    "revision": "dd4f1e538b3d4cc05486f0efa7b714ef"
+  }, {
+    "url": "images/media.svg",
+    "revision": "a86d8427c8da58a8eb8847354e5a2780"
+  }, {
+    "url": "images/mission-image.png",
+    "revision": "4976bb0e19b0fc993462a76e9a4933a3"
+  }, {
+    "url": "images/partner-2.png",
+    "revision": "8bae87470897fdc8d2ef91b3574442c0"
+  }, {
+    "url": "images/partnert-4.png",
+    "revision": "0937d4c9e66fbff34237362d3a34f3bd"
+  }, {
+    "url": "images/phone.svg",
+    "revision": "32fffebe9018d30d476a06cdc48b78cd"
+  }, {
+    "url": "images/polygon.png",
+    "revision": "2e2c7c2693eea868389a2660cd97096e"
+  }, {
+    "url": "images/prescott-logo 1.png",
+    "revision": "283513bace4becc7e6ce455a8dd45546"
+  }, {
+    "url": "images/purposeTab.svg",
+    "revision": "6d5bdb499f5f8256a8ad0c54e322c0dd"
+  }, {
+    "url": "images/range-arrow.svg",
+    "revision": "e9d9d4d933b48625d13f9fc556d38f3a"
+  }, {
+    "url": "images/residential.svg",
+    "revision": "3b00a987bb4a239b4806e0a87a64db82"
+  }, {
+    "url": "images/search.svg",
+    "revision": "8f2d2dd3f81bb58e08fe4b8e39640110"
+  }, {
+    "url": "images/slide-next.svg",
+    "revision": "752865151ad564f02925253cfa586e74"
+  }, {
+    "url": "images/slide-prev.svg",
+    "revision": "310a9862043a9ac4584af7b4b223fa32"
+  }, {
+    "url": "images/stats.svg",
+    "revision": "67f0ac2c687d9c795e534913d5af2889"
+  }, {
+    "url": "images/team-1.jpg",
+    "revision": "10752f77c35491012baf125d061e4fb8"
+  }, {
+    "url": "images/team-2.jpg",
+    "revision": "5c738e8f61ce9f0f6e746da77bcc20ac"
+  }, {
+    "url": "images/team-3.jpg",
+    "revision": "7659e9e34a96e3a505c40396b95c708c"
+  }, {
+    "url": "images/team-4.jpg",
+    "revision": "6454e904bc8a58f9f0acecf33b209d24"
+  }, {
+    "url": "images/team.jpg",
+    "revision": "d3f76328f4e528c962371cab94314659"
+  }, {
+    "url": "images/vision-image.png",
+    "revision": "6f45412a9243b28fdf1a92ac74975c75"
+  }, {
+    "url": "images/whatsapp.svg",
+    "revision": "a2f493254eb5b52b8c58ed2968d98ef9"
+  }, {
+    "url": "manifest.json",
+    "revision": "9e00d3d643c8e73256f7fe3919d84c13"
+  }], {});
+  workbox.cleanupOutdatedCaches();
+
+}));
+//# sourceMappingURL=sw-dev.js.map
