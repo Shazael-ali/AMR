@@ -46,18 +46,24 @@ function navMenu()
 
 function footer1()
 {
-    $menu = [];
 
-    //projects sub-menu
-    // $refrenceCategories = Setting::reference("cms.categories.global-projects.countries");
-    // $countriesParent = Category::findOne($refrenceCountries->value);
-    $categories = Category::find()->where(['type' => 'apartments', 'status' => CategoryStatus::ACTIVE->value])->andWhere(['not', ['parent_id' => null]])->with(['local'])->all();
-    $array = [];
-    foreach ($categories as $category) {
-        $array[] = ['label' => $category->local->title, 'url' => Url::to(["/frontend/default/projects", "category" => $category->local->title, "id" => $category->id], true), 'sub' => []];
-    }
-    $menu = $array;
-
+    $menu = [
+        [
+            'label' => 'Buy',
+            'url' => Url::to(['/listings/Buy'], true),
+            'sub' => []
+        ],
+        [
+            'label' => 'Rent',
+            'url' => Url::to(['/listings/Rent'], true),
+            'sub' => []
+        ],
+        [
+            'label' => 'Offplan',
+            'url' => Url::to(['/default/off-plan'], true),
+            'sub' => []
+        ]
+    ];
 
     return $menu;
 }
@@ -67,17 +73,17 @@ function footer2()
     $menu = [
         [
             'label' => 'Mortgage Service',
-            'url' => '#',
+            'url' => Url::to(['/default/mortage-calculator'], true),
             'sub' => []
         ],
         [
             'label' => 'Property Management',
-            'url' => '#',
+            'url' => Url::to(['/default/property-management'], true),
             'sub' => []
         ],
         [
             'label' => 'List Your Property',
-            'url' => '#',
+            'url' => Url::to(['/default/property-management'], true),
             'sub' => []
         ],
         [
@@ -108,12 +114,12 @@ function footer3()
     $menu = [
         [
             'label' => 'Who We Are',
-            'url' => '#',
+            'url' => Url::to(['/default/about'], true),
             'sub' => []
         ],
         [
             'label' => 'Meet The Team',
-            'url' => '#',
+            'url' => Url::to(['/default/our-team'], true),
             'sub' => []
         ],
         [
@@ -123,7 +129,7 @@ function footer3()
         ],
         [
             'label' => 'Join Us',
-            'url' => '#',
+            'url' => Url::to(['/default/careers'], true),
             'sub' => []
         ],
     ];
