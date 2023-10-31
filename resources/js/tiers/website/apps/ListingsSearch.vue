@@ -45,18 +45,22 @@ const clear = () => {
 const setPropertyTypes = (type) => {
   model.value?.propertyType.update(type.value)
   activePT.value = model.value?.propertyType.value
+  if (keywords.value != '')
+    refresh()
 }
 
 const refresh = () => {
-  api().post(`/listings/1`, { data: model.value?.data, keywords: keywords.value }).then(({ data }: any) => {
-    listings.value = data.listings;
-  });
+  if (keywords.value != '') {
+    api().post(`/listings/1`, { data: model.value?.data, keywords: keywords.value }).then(({ data }: any) => {
+      listings.value = data.listings;
+    });
+  }
 }
 
 onMounted(() => {
   document.addEventListener('click', function (event) {
     let target = event.target as HTMLElement
-    if (!(target?.classList.contains('more-filters') || target?.classList.contains('toggle-select') || target?.classList.contains('btn-filters') || target?.classList.contains('toggle-content') ) ) {
+    if (!(target?.classList.contains('more-filters') || target?.classList.contains('toggle-select') || target?.classList.contains('btn-filters') || target?.classList.contains('toggle-content'))) {
       toggleElt.value.closed()
     }
   });
@@ -77,7 +81,8 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
       <Search v-model="keywords" @clear="clear" @search="search" @update:modelValue="update"
         placeholder="Search a Property">
         <template #before-search>
-          <SelectInput class="parent-filter" no-label :options="props.listingTypes" :field="model?.listingType">
+          <SelectInput class="parent-filter" no-label :options="props.listingTypes" :field="model?.listingType"
+            @update="refresh">
           </SelectInput>
         </template>
 
@@ -86,13 +91,16 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
         <ToggleButton class="btn-filters" ref="toggleElt">Filter
           <template #content>
             <SelectInput class="toggle-select" no-label :options="props.propertyTypes" :field="model?.propertyType"
-              prompt="Property Type">
+              prompt="Property Type" @update="refresh">
             </SelectInput>
-            <SelectInput class="toggle-select" no-label :options="beds" :field="model?.beds" prompt="Beds">
+            <SelectInput class="toggle-select" no-label :options="beds" :field="model?.beds" prompt="Beds"
+              @update="refresh">
             </SelectInput>
-            <SelectInput class="toggle-select" no-label :options="baths" :field="model?.baths" prompt="Baths">
+            <SelectInput class="toggle-select" no-label :options="baths" :field="model?.baths" prompt="Baths"
+              @update="refresh">
             </SelectInput>
-            <SelectInput class="toggle-select" no-label :options="prices" :field="model?.price" prompt="Price Max">
+            <SelectInput class="toggle-select" no-label :options="prices" :field="model?.price" prompt="Price Max"
+              @update="refresh">
             </SelectInput>
           </template>
         </ToggleButton>
@@ -102,7 +110,15 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
   <div v-if="listings.length > 0" class="search-results">
     <template v-for="(listing, i) in listings" :key="listing.id">
       <div class="serch-result">
-        <p>{{ listing.local.title }}</p>
+        <div class="img">
+          <template v-if="listing.attrs.photos.split(',').length > 0 && listing.attrs.photos.split(',')[0] != ''">
+            <img class="img" :src="listing.attrs.photos.split(',')[0]" alt="">
+          </template>
+          <template v-else>
+            <img class="img" :src="listing.attrs.images[0].image.url" alt="">
+          </template>
+        </div>
+        <a :href="listing.url">{{ listing.local.title }}</a>
       </div>
     </template>
   </div>
