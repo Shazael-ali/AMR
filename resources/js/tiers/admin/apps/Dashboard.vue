@@ -8,15 +8,14 @@ type NumberItem = {
   count: number;
 };
 
-const numbers = ref<null | Array<NumberItem>>(null);
+const numbers = ref<any[]>([]);
 
 const fetchNumbers = () => {
   api()
     .get("/statistic")
     .then(({ data }: any) => {
-      numbers.value = JSON.parse(data.numbers) as Array<NumberItem>;
-      console.log(numbers.value);
-        
+      numbers.value = JSON.parse(data.numbers);
+      console.log(numbers.value);        
     });
 };
 

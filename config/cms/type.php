@@ -5,10 +5,10 @@ return [
         'name' => 'listings',
         'label' => 'Listings',
     ],
-    [
-        'name' => 'apartments',
-        'label' => 'Apartments',
-    ],
+    // [
+    //     'name' => 'apartments',
+    //     'label' => 'Apartments',
+    // ],
     [
         'name' => 'agents',
         'label' => 'Agents',
