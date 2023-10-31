@@ -15,6 +15,8 @@ const fetchNumbers = () => {
     .get("/statistic")
     .then(({ data }: any) => {
       numbers.value = JSON.parse(data.numbers) as Array<NumberItem>;
+      console.log(numbers.value);
+        
     });
 };
 
