@@ -89,7 +89,7 @@ const initSwipers = () => {
     });
 }
 onMounted(() => {
-    initSwipers()    
+    initSwipers()
 })
 
 newModel({ listingType: props.activeCategory.category_id })
@@ -200,7 +200,9 @@ newModel({ listingType: props.activeCategory.category_id })
                             <div class="content-area">
                                 <div class="head-data">
                                     <div class="title">
-                                        <h2>{{ listing.local.title }}</h2>
+                                        <a :href="listing.url">
+                                            <h2>{{ listing.local.title }}</h2>
+                                        </a>
                                         <p>{{ listing.attrs.community }}</p>
                                     </div>
                                     <div class="favorite" @click="addToWishlist(listing.id, $event)">

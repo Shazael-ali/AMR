@@ -1,0 +1,57 @@
+<section class="head-section">
+    <div class="container">
+        <div class="breadcrumb-container">
+            {% if model.listingType == 'SELL' %}
+            <a href="{{ '/listings/Buy' | url }}">
+                Back
+            </a>
+            <div class="breadcrumb">
+                <a href="{{ '' | url }}">Home </a>><a href="{{ '/listings/Buy' | url }}"> Buy </a>><a> Apartment
+                    Details</a>
+            </div>
+            {% endif %}
+            {% if model.listingType == 'RENT' %}
+            <a href="{{ '/listings/Rent' | url }}">
+                Back
+            </a>
+            <div class="breadcrumb">
+                <a href="{{ '' | url }}">Home </a>><a href="{{ '/listings/Rent' | url }}"> Rent </a>><a> Apartment
+                    Details</a>
+            </div>
+            {% endif %}
+        </div>
+        {{ 'website/InnerActions' | vue({})}}
+    </div>
+</section>
+<section class="informations-section">
+    <div class="container">
+        <div class="row">
+            <div class="col col-12 col-md-6">
+                <div class="listing">
+                    {% if model.listingType == 'SELL' %}
+                    <h2>AED {{ listing.attrs.price | number_format }} / Year</h4>
+                    {% endif %}
+                    {% if model.listingType == 'RENT' %}
+                    <h2>AED {{ listing.attrs.price | number_format }} / {{ listing.attrs.priceType }}</h4>
+                    {% endif %}
+                    <h1>{{model.local.title | nl2br}}</h1>
+                    <div class="property-details">
+                        <h3>Property Details</h3>
+                        <div class="row">
+                            <div class="col-6">
+                                <span>Type</span>
+                                <p>{{model.attrs.propertyType}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-12 col-md-6">
+                <div class="agent">
+                  
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

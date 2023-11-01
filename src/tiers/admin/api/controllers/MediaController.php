@@ -16,6 +16,7 @@ class MediaController extends SController
         }
     }
 
+
     public function actionUploadFile()
     {
         try{
