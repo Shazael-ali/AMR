@@ -89,7 +89,7 @@ const initSwipers = () => {
     });
 }
 onMounted(() => {
-    initSwipers()
+    initSwipers()    
 })
 
 newModel({ listingType: props.activeCategory.category_id })
@@ -99,7 +99,7 @@ newModel({ listingType: props.activeCategory.category_id })
     <div class="container">
         <div class="head">
             <h1>Properties for {{ props.activeCategory.title.toLowerCase() }}</h1>
-            <p>> {{ numberWithCommas(listingsCount) }} Properties found in</p>
+            <p> {{ numberWithCommas(listingsCount) }} Properties found in</p>
         </div>
         <div v-if="model" class="filters">
             <SelectInput class="parent-filter" no-label :options="props.listingTypes" :field="model?.listingType"
@@ -253,7 +253,6 @@ newModel({ listingType: props.activeCategory.category_id })
                             </div>
                         </div>
                     </div>
-                   
                 </template>
             </div>
         </template>

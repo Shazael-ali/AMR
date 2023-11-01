@@ -126,7 +126,8 @@ class DefaultController extends Controller
                     ->where(['category_id' => $offplan])
             ]);
         }
-
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
         $listingsCount = $query->count();
         $isThereMore = ($listingsCount - 8) > 0  ? true : false;
         $listings = $query->limit(8)->cache(true, $dependency)->all();
