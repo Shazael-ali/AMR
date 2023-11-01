@@ -6,7 +6,6 @@ interface Props {
 }
 const props = defineProps<Props>();
 
-
 </script>
 <template>
     <EditorView :content='props.content'></EditorView>

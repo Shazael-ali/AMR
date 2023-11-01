@@ -1,2 +1,400 @@
 .single-listing {
+    .body-wrapper {
+        .head-section {
+            padding: 3.5rem 0;
+
+            .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .breadcrumb-container {
+                    display: flex;
+                    align-items: center;
+                    gap: 3rem;
+
+                    .back {
+                        font-size: 1.6rem;
+                        font-weight: 500;
+                        color: $black;
+                        display: flex;
+                        align-items: center;
+
+                        &::before {
+                            content: '';
+                            display: block;
+                            width: 20px;
+                            height: 20px;
+                            background: url("#{$imagesPath}/back.svg") no-repeat center;
+                            background-position: center;
+                            background-size: contain;
+                            margin-right: .3rem;
+                        }
+                    }
+
+                    .breadcrumb {
+                        display: flex;
+                        align-items: center;
+                        font-size: 1.6rem;
+                        color: $gray-font;
+                        gap: .6rem;
+
+                        a {
+                            display: block;
+                            width: fit-content;
+                            font-size: 1.6rem;
+                            color: $gray-font;
+                            text-transform: capitalize;
+                        }
+                    }
+                }
+
+                #InnerActions {
+                    display: flex;
+
+                    .favorite {
+                        position: relative;
+                        width: 4rem;
+                        height: 4rem;
+                        border-radius: 2rem;
+                        display: flex;
+                        background-color: rgba(0, 0, 0, 0.8);
+                        cursor: pointer;
+
+                        svg {
+                            width: 2rem;
+                            object-fit: contain;
+                            stroke: $white;
+                            margin: auto;
+                            overflow: visible;
+                            pointer-events: none;
+
+                            path {
+                                fill: transparent;
+                                transition: .5s;
+                            }
+
+                            &.active {
+                                path {
+                                    fill: $white;
+                                }
+                            }
+                        }
+                    }
+
+                    .compare {
+                        position: relative;
+                        margin-left: 1.3rem;
+                        width: 4rem;
+                        height: 4rem;
+                        border-radius: 2rem;
+                        display: flex;
+                        background-color: rgba(0, 0, 0, 0.8);
+                        cursor: pointer;
+
+                        svg {
+                            width: 2rem;
+                            object-fit: contain;
+                            stroke: $white;
+                            margin: auto;
+                            overflow: visible;
+                        }
+                    }
+                }
+            }
+        }
+
+        .gallery {
+            .container {
+                .row {
+                    .column {
+                        height: 45rem;
+
+                        .lg {
+                            width: 97%;
+                            height: 100%;
+                            border-radius: 20px;
+                            overflow: hidden;
+                        }
+
+                        .row {
+                            height: 100%;
+
+                            .col-6 {
+                                height: 48%;
+                                display: flex;
+
+                                img {
+                                    width: 97%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                    border-radius: 20px;
+                                }
+
+                                &:nth-child(2n) {
+                                    img {
+                                        margin-left: auto;
+                                    }
+                                }
+
+                                &:not(:nth-child(-n+2)) {
+                                    margin-top: auto;
+                                }
+                            }
+                        }
+
+                        @include sm() {
+                            height: 35rem;
+
+                            .lg {
+                                width: 100%;
+                            }
+
+                            &:not(:first-child) {
+                                margin-top: 2rem;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .informations-section {
+            padding: 3.5rem 0;
+
+            .container {
+                .row {
+                    .col {
+                        .listing {
+                            width: 90%;
+
+                            h2 {
+                                font-size: 3.5rem;
+                                font-weight: 700;
+                                color: $light-black;
+                                line-height: 1;
+                            }
+
+                            h1 {
+                                font-size: 3.5rem;
+                                color: $light-black;
+                                margin-top: 1rem;
+                            }
+
+                            .property-details {
+                                margin-top: 4rem;
+
+                                h3 {
+                                    font-size: 2.2rem;
+                                    font-weight: 500;
+                                    color: $black;
+                                }
+
+                                .row {
+                                    margin-top: 1.2rem;
+
+                                    .col-6 {
+                                        display: flex;
+                                        align-items: center;
+                                        padding: .8rem;
+                                        border-bottom: 1px solid #D9D9D9;
+
+                                        span {
+                                            width: 40%;
+                                            font-size: 1.6rem;
+                                            font-weight: 300;
+                                            color: $black;
+                                        }
+
+                                        p {
+                                            width: 60%;
+                                            font-size: 1.6rem;
+                                            font-weight: 600;
+                                            color: $black;
+                                        }
+                                    }
+                                }
+                            }
+
+                            .description {
+                                margin-top: 4rem;
+
+                                h5 {
+                                    font-size: 2.2rem;
+                                    font-weight: 500;
+                                    color: $black;
+                                }
+
+                                p {
+                                    margin-top: 2rem;
+                                    font-size: 1.6rem;
+                                    font-weight: 300;
+                                    color: $black;
+                                }
+                            }
+                        }
+                    }
+
+                    .agent {
+                        display: flex;
+                        flex-direction: column;
+
+                        .profile {
+                            display: flex;
+                            align-items: center;
+
+                            img {
+                                width: 8rem;
+                                height: 8rem;
+                                border-radius: 4rem;
+                                margin-right: 2rem;
+                            }
+
+                            h5 {
+                                font-size: 2rem;
+                                font-weight: 500;
+                                color: $black ;
+                                display: flex;
+                                flex-direction: column;
+
+                                &::before {
+                                    content: 'Agent';
+                                    font-size: 1.6rem;
+                                    color: $black;
+                                    font-weight: 400;
+                                    margin-bottom: .8rem;
+                                }
+                            }
+                        }
+
+                        .contact-agent {
+                            display: flex;
+                            justify-content: space-between;
+                            margin-top: 1.5rem;
+
+                            a {
+                                padding: 1rem 3rem;
+                                display: flex;
+                                align-items: center;
+                                color: $white;
+                                font-size: 2rem;
+                                font-weight: 500;
+                                text-transform: capitalize;
+                                border-radius: 10px;
+                                width: 48%;
+
+                                &::before {
+                                    content: '';
+                                    width: 2.8rem;
+                                    height: 2.8rem;
+                                    margin-right: 1rem;
+                                    display: block;
+                                }
+
+                                &:first-child {
+                                    background-color: #60D669;
+
+                                    &::before {
+                                        background: url("#{$imagesPath}/whatsapp.svg") no-repeat center;
+                                        background-position: center;
+                                        background-size: contain;
+                                    }
+
+                                }
+
+                                &:last-child {
+                                    background-color: $gray-font;
+
+                                    &::before {
+                                        background: url("#{$imagesPath}/phone.svg") no-repeat center;
+                                        background-position: center;
+                                        background-size: contain;
+                                    }
+                                }
+                            }
+                        }
+
+                        .share-property {
+                            margin-top: 2rem;
+
+                            h5 {
+                                color: $black;
+                                font-size: 2.2rem;
+                                font-weight: 700;
+                                margin-bottom: 1rem;
+                            }
+
+                            .copy-link {
+                                border: 1px solid $gray;
+                                border-radius: 8px;
+                                display: flex;
+                                align-items: center;
+                                cursor: pointer;
+
+                                p {
+                                    width: 70%;
+                                    padding: 1rem 1.4rem;
+                                    white-space: nowrap;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
+                                    color: $black;
+                                    font-size: 1.6rem;
+                                    text-align: center;
+
+                                }
+
+                                span {
+                                    color: $black;
+                                    font-size: 1.6rem;
+                                    font-weight: 700;
+                                    text-align: center;
+                                    border-left: 1px solid $gray;
+                                    padding: 1rem 1.4rem;
+                                    width: 30%;
+                                }
+                            }
+                        }
+
+                        .mortage {
+                            margin-top: 2rem;
+                            background-color: #7AD289;
+                            border-radius: 10px;
+                            overflow: hidden;
+                            padding: 3rem 2.4rem;
+                            display: flex;
+                            align-items: center;
+                            .cont {
+                                display: flex;
+                                flex-direction: column;
+                                gap: .5rem;
+
+                                p {
+                                    font-size: 2rem;
+                                    color: $white;
+                                }
+
+                                h6 {
+                                    font-size: 2rem;
+                                    color: $black;
+                                    font-weight: 700;
+                                    text-transform: capitalize;
+                                }
+                            }
+                            &::before {
+                                content: '';
+                                width: 5.5rem;
+                                height: 5.5rem;
+                                margin-right: 1.5rem;
+                                align-self: center;
+                                background: url("#{$imagesPath}/mortage.svg") no-repeat center;
+                                background-position: center;
+                                background-size: contain;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    }
 }

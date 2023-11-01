@@ -11,6 +11,7 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 import "@scss/tiers/website/website.scss";
 import "@/native";
+import { successToast } from '@/modules/bootstrap/lib/toast';
 
 (() => {
 
@@ -46,6 +47,25 @@ import "@/native";
                 // Scroll to the 'career-form-section'
                 careerFormSection.scrollIntoView({ behavior: "smooth" });
             });
+        }
+
+        const copyButton = document.getElementById("copyLink")
+
+        if (copyButton) {
+            copyButton.addEventListener("click", () => {
+                const currentURL = window.location.href
+
+                // Use the Clipboard API to copy the URL to the clipboard
+                navigator.clipboard
+                    .writeText(currentURL)
+                    .then(() => {
+                        successToast("Success", "Link Copied!")
+                    })
+                    .catch((err) => {
+                        console.error("Failed to copy URL: ", err)
+                        // Handle any errors that occurred during copying
+                    })
+            })
         }
 
 

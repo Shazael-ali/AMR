@@ -117,6 +117,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/assessment.png",
     "revision": "2d9164849738448b82f14d6b013f3b09"
   }, {
+    "url": "images/back.svg",
+    "revision": "75e642ecd4c42f686ab88fe2b2722d1e"
+  }, {
     "url": "images/bathroom.svg",
     "revision": "f578dbb2c20786a57d4e8820cc0b546f"
   }, {
@@ -131,6 +134,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/careers.jpg",
     "revision": "f751016504c124b288a47438ccaeaf49"
+  }, {
+    "url": "images/compare.svg",
+    "revision": "ab47effe396d2c47c2616947ffd5b624"
   }, {
     "url": "images/contact.jpg",
     "revision": "c842139918cb670437bacc7ef7d8ebda"
@@ -222,6 +228,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/login-bg.jpg",
     "revision": "522886ccff74545621823a5562df5afa"
   }, {
+    "url": "images/logo-footer.svg",
+    "revision": "8eabf665b73136437bc0637da8574ff6"
+  }, {
     "url": "images/logo-h.svg",
     "revision": "a006db7d6f319ab290876e5480a9fd98"
   }, {
@@ -242,6 +251,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/mission-image.png",
     "revision": "4976bb0e19b0fc993462a76e9a4933a3"
+  }, {
+    "url": "images/mortage.svg",
+    "revision": "37bc4c9bc2dbf01fca307f7dee03c8e0"
   }, {
     "url": "images/partner-2.png",
     "revision": "8bae87470897fdc8d2ef91b3574442c0"
