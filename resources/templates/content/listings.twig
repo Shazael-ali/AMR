@@ -15,12 +15,11 @@
 					</a>><a href="{{ '/listings/Buy' | url }}">
 						Buy
 					</a>><a>
-						Apartment
-																														                    Details</a>
+						Apartment Details</a>
 				</div>
 			{% endif %}
 			{% if model.listingType == 'RENT' %}
-				<a href="{{ '/listings/Rent' | url }}">
+				<a class="back" href="{{ '/listings/Rent' | url }}">
 					Back
 				</a>
 				<div class="breadcrumb">
@@ -28,8 +27,7 @@
 					</a>><a href="{{ '/listings/Rent' | url }}">
 						Rent
 					</a>><a>
-						Apartment
-																														                    Details</a>
+						Apartment Details</a>
 				</div>
 			{% endif %}
 		</div>
@@ -181,8 +179,8 @@
 	</div>
 </section>
 <section class="similar-properties">
-    <div class="container">
-        <h2>Similar Properties</h2>
+	<div class="container">
+		<h2>Similar Properties</h2>
 		{{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
-    </div>
+	</div>
 </section>
