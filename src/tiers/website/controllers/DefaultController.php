@@ -104,7 +104,16 @@ class DefaultController extends Controller
             'params' => [':listingsType' => $listingsType->category_id],
         ]);
 
-        $query = Content::find()->joinWith(['contentCategories contentCategories'])->where(['type' => 'listings', 'contentCategories.category_id' => $listingsType->category_id, 'status' => ContentStatus::ACTIVE->value])->orderBy(['position' => SORT_ASC, 'updated_at' => SORT_DESC]);
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->where([
+                'content.type' => 'listings',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+
+        $query->innerJoin('content_category listingTypeCat', 'content.id = listingTypeCat.content_id');
+        $query->andWhere(['listingTypeCat.category_id' => $listingsType->category_id]);
         // Exclude Offplans
         $offplanRef = Setting::reference("cms.categories.listings.off-plans");
         $offplan = Category::findOne($offplanRef->value)->id ?? 0;
@@ -120,6 +129,8 @@ class DefaultController extends Controller
 
         $listingsCount = $query->count();
         $isThereMore = ($listingsCount - 8) > 0  ? true : false;
+        $listings = $query->limit(8)->cache(true, $dependency)->all();
+
 
         $countriesRef = Setting::reference("cms.categories.listings.countries");
         $propertyTypesRef = Setting::reference("cms.categories.listings.property-types");
@@ -143,7 +154,8 @@ class DefaultController extends Controller
             ];
         }, Category::findOne($listingTypesRef->value)->children);
 
-        $listings = $query->limit(8)->cache(true, $dependency)->all();
+
+
         return $this->render("listings.twig", [
             'listings' => $listings,
             'listingsCount' => $listingsCount,
