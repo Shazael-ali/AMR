@@ -148,9 +148,9 @@ const save = async (item, event) => {
     request.then(() => {
         successToast('Status Changed Successfully');
         crud.value?.refresh();
+        destroyModel()
     });
 };
-
 
 
 </script>

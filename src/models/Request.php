@@ -5,7 +5,7 @@ namespace app\models;
 use Yii;
 
 /**
- * This is the model class for table "{{%admin}}".
+ * This is the model class for table "{{%request}}".
  *
  * @property int $id
  * @property string $first_name
@@ -37,8 +37,7 @@ class Request extends \app\components\inherits\db\ActiveRecord
     {
         return [
             [['first_name', 'last_name', 'phone', 'email', 'type'], 'string', 'max' => 255],
-            [['id'], 'unique'],
-            [['id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['id' => 'id']],
+            [['status'], 'string', 'max' => 255]
         ];
     }
 

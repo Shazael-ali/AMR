@@ -106,7 +106,7 @@ newModel({ listingType: props.activeCategory.category_id })
                 @update="refresh" prompt="All">
             </SelectInput>
             <SelectInput class="parent-filter" no-label :options="props.countries" :field="model?.listingCountry"
-                @update="refresh"></SelectInput>
+                @update="refresh" prompt="Country"></SelectInput>
             <SelectInput class="parent-filter" no-label :options="props.propertyTypes" :field="model?.propertyType"
                 prompt="Property Type" @update="refresh">
             </SelectInput>
