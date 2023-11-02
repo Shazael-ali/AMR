@@ -14,6 +14,7 @@ use Yii;
  * @property string $from
  * @property string $to
  * @property string|null $status
+ * @property string|null $type
  * @property int $created_at
  * @property int $updated_at
  */
@@ -52,10 +53,28 @@ class Booking extends \app\components\inherits\db\ActiveRecord
             'from' => 'From',
             'to' => 'To',
             'status' => 'Status',
+            'type'=>'Type',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
         ];
     }
+
+ /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProperty()
+    {
+        return $this->hasOne(Content::class, ['id' => 'property_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClient()
+    {
+        return $this->hasOne(Client::class, ['id' => 'client_id']);
+    }
+
 
     /**
      * {@inheritdoc}

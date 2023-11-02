@@ -20,8 +20,8 @@ class BookingController extends ActiveController
                 $fields = (new $this->modelClass())->attributes;
                 return (new DynamicModel($fields))
                     ->addRule(['id'], 'safe')
-                    ->addRule(['email', 'first_name', 'last_name'], 'trim')
-                    ->addRule(['email', 'first_name', 'last_name', 'type', 'status'], 'string');
+                    ->addRule(['day', 'from', 'to'], 'trim')
+                    ->addRule(['day', 'from', 'to', 'type', 'status'], 'string');
             },
         ];
         return $actions;
