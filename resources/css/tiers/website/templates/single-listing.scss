@@ -233,6 +233,12 @@
                                 }
                             }
                         }
+
+                        @include sm() {
+                            &:not(:first-child) {
+                                margin-top: 4rem;
+                            }
+                        }
                     }
 
                     .agent {
@@ -363,6 +369,7 @@
                             padding: 3rem 2.4rem;
                             display: flex;
                             align-items: center;
+
                             .cont {
                                 display: flex;
                                 flex-direction: column;
@@ -380,6 +387,7 @@
                                     text-transform: capitalize;
                                 }
                             }
+
                             &::before {
                                 content: '';
                                 width: 5.5rem;
@@ -391,10 +399,50 @@
                                 background-size: contain;
                             }
                         }
+
+                        .need-sell {
+                            margin-top: 3.5rem;
+
+                            h6 {
+                                font-size: 2.2rem;
+                                color: $black;
+                                font-weight: 500;
+                            }
+
+                            a {
+                                display: block;
+                                margin-top: 1rem;
+                                width: 100%;
+                                background-color: $black;
+                                padding: 1rem;
+                                text-align: center;
+                                color: $white;
+                                font-size: 2.2rem;
+                                color: $white;
+                                font-weight: 500;
+                                border-radius: 10px;
+                            }
+                        }
                     }
                 }
             }
         }
 
+        .schedule-section {
+            padding: 6rem 0;
+            scroll-margin-top: 7rem;
+
+            .container {
+                h1 {
+                    font-size: 3rem;
+                    color: $light-black;
+                    font-weight: 500;
+                }
+            }
+        }
+
+        .contact-form-section {
+            padding: 0;
+        }
     }
 }

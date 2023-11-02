@@ -153,7 +153,7 @@
 						<h5>{{ model.attrs.agentName }}</h5>
 					</div>
 					<div class="contact-agent">
-						<a href="https://wa.me/{{listing.attrs.agentPhone}}" class="whatsapp">
+						<a href="https://wa.me/{{model.attrs.agentPhone}}" class="whatsapp">
 							<span>Whatsapp</span>
 						</a>
 						<a href="tel:{{model.attrs.agentPhone}}" class="call">
@@ -173,14 +173,21 @@
 							<h6>Start calculating</h6>
 						</div>
 					</a>
+					<div class="need-sell">
+						<h6>Need to sell your property?</h6>
+						<a href="{{model.url}}#schedule-section">Schedule A Property Assessment</a>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
-<section class="similar-properties">
+<section id="schedule-section" class="schedule-section">
 	<div class="container">
-		<h2>Similar Properties</h2>
-		{{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
+		<h1>Schedule a viewing for this property</h1>
 	</div>
+</section>
+{{"website/ContactForm" | vue }}
+<section class="similar-properties">
+	{{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
 </section>

@@ -101,7 +101,7 @@ class CmsController extends Controller
         if (!empty($keywords)) {
             $query->andWhere(['like', 'content_local.title', $keywords]);
         }
-        
+
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
         $listingsCount = $query->count();
@@ -176,36 +176,44 @@ class CmsController extends Controller
         ];
     }
 
-public function actionSimilarProperties($page = 1, $pageSize = 8){
-    $categories = post('categories');
-    $limit = $pageSize;
-    $offset = ($page - 1) * $pageSize;
-    $offplanRef = Setting::reference("cms.categories.listings.off-plans");
-    $offplan = Category::findOne($offplanRef->value)->id ?? 0;
+    public function actionSimilarProperties($page = 1, $pageSize = 8)
+    {
+        $categories = post('categories');
+        $limit = $pageSize;
+        $offset = ($page - 1) * $pageSize;
+        $offplanRef = Setting::reference("cms.categories.listings.off-plans");
+        $offplan = Category::findOne($offplanRef->value)->id ?? 0;
 
-    $query = Content::find()
-        ->innerJoin('content_local', 'content.id = content_local.content_id')
-        ->where([
-            'content.type' => 'listings',
-            'content_local.language' => language(),
-            'content.status' => ContentStatus::ACTIVE->value
-        ]);
-     
-    if ($offplan) {
-        $query->andWhere([
-            'not in', 'content.id',
-            ContentCategory::find()
-                ->select('content_id')
-                ->where(['category_id' => $offplan])
-        ]);
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->where([
+                'content.type' => 'listings',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+
+        if ($offplan) {
+            $query->andWhere([
+                'not in', 'content.id',
+                ContentCategory::find()
+                    ->select('content_id')
+                    ->where(['category_id' => $offplan])
+            ]);
+        }
+
+        foreach ($categories as $category) {
+            $alias = 'cat_' . $category['id'];
+            $query->innerJoin('content_category ' . $alias, 'content.id = ' . $alias . '.content_id');
+            $query->andWhere([$alias . '.category_id' => $category['id']]);
+        }
+
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+
+        $query->offset($offset)->limit($limit);
+        return  $query->all();
     }
-    $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
-    $query->groupBy('content.id');
 
-    $query->offset($offset)->limit($limit);
-    return  $query->all();
-}
-    
     public function actionServices($id)
     {
 

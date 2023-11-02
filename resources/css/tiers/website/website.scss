@@ -2,6 +2,7 @@
 
 @layer layout {
     @import "layouts/main-layout";
+    @import "sections/listings-swiper";
     @import "sections/login";
     @import "sections/profile";
     @import "sections/footer";

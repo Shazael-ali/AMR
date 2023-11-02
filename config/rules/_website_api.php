@@ -19,7 +19,7 @@ return [
     //custom
     'GET latest-apartments' => '/cms/latest-apartments',
     'POST listings/<page:\d+>' => '/cms/listings',
-    'GET similar-properties' => '/cms/similar-properties',
+    'POST similar-properties' => '/cms/similar-properties',
 
     //form 
     'POST send-form/' => '/form/form',
