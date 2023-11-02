@@ -1,7 +1,9 @@
 {% if isAuth() %}
 	{% set wishlistItems = getWishlistItems(identity().id) %}
+	{% set client = identity().id %}
 {% else %}
 	{% set wishlistItems = [] %}
+	{% set client = 0 %}
 {% endif %}
 <section class="head-section">
 	<div class="container">
@@ -185,6 +187,7 @@
 <section id="schedule-section" class="schedule-section">
 	<div class="container">
 		<h1>Schedule a viewing for this property</h1>
+		{{ 'website/Booking' | vue({property:model.id,client:client})}}
 	</div>
 </section>
 {{"website/ContactForm" | vue }}

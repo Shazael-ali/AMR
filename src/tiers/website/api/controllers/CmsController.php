@@ -4,6 +4,7 @@ namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
 use app\enums\ContentStatus;
+use app\models\Booking;
 use app\models\Category;
 use app\models\Content;
 use app\models\ContentCategory;
@@ -228,6 +229,32 @@ class CmsController extends Controller
             ])->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC])->all();
     }
 
+
+    public function actionAvailableTimes()
+    {
+        $day = get('day');
+        return Booking::find()->where(['day'=>$day,'status'=>'available'])->all();
+    }
+
+    public function actionScheduleView(){
+        $client = post('client');
+        $target = post('booking');
+        $property = post('property');
+
+        $booking= Booking::findOne($target);
+        if($booking->status != 'available'){
+            return false;
+        }else{
+            $booking->client_id=$client;
+            $booking->property_id=$property;
+            $booking->status='reserved';
+            
+            if(!$booking->save()){
+                error('Error while Booking');
+            }
+            return true;
+        }
+    }
 
     public function actionBlogs($category = null, $offset = 0, $pageSize = 6)
     {

@@ -20,7 +20,8 @@ return [
     'GET latest-apartments' => '/cms/latest-apartments',
     'POST listings/<page:\d+>' => '/cms/listings',
     'POST similar-properties' => '/cms/similar-properties',
-
+    'GET available-times' => '/cms/available-times',
+    'POST schedule-view'=> '/cms/schedule-view',
     //form 
     'POST send-form/' => '/form/form',
     'POST list-property/' => '/form/list-property',
