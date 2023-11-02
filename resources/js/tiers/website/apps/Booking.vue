@@ -24,7 +24,7 @@ const activeDay = ref<any>(-1)
 
 const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
-const daysList = ref<Day[]>(getNextNDays(0, 30))
+const daysList = ref<Day[]>(getNextNDays(0, 60))
 const availableTimes = ref<any[]>([])
 const timeInput = ref<any>(null)
 const btnElt = ref<any>(null)
