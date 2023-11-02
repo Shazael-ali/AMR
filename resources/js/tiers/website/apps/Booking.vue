@@ -116,6 +116,10 @@ onMounted(() => {
             992: {
                 slidesPerView: 9,
                 slidesPerGroup: 3,
+            },
+            1800: {
+                slidesPerView: 10,
+                slidesPerGroup: 3,
             }
         }
     });
