@@ -19,7 +19,7 @@
 
             .cont {
                 margin: auto;
-
+                width: 50%;
                 h1 {
                     text-align: center;
                     font-size: 4.5rem;
@@ -42,15 +42,14 @@
                         a {
                             background-color: rgba(255, 255, 255, 0.753);
                             color: $light-black;
-                            font-size: 2.5rem;
+                            font-size: 2.2rem;
                             font-weight: 500;
                             text-transform: capitalize;
                             text-align: center;
-                            padding: 2rem 3.2rem;
+                            padding: 2rem 3rem;
                             transition: .5s;
                             cursor: pointer;
                             border-radius: 15px;
-
                             &.active {
                                 background-color: #3c3c3cce;
                                 color: $white;
@@ -132,13 +131,16 @@
                                 color: $white;
                                 outline: none;
                                 box-shadow: 0;
-                                height: 35px;
+                                height: 45px;
 
                                 &::placeholder {
                                     font-style: italic;
                                     color: $white;
                                 }
+                                @include xl(){
+                                    height: 35px;
 
+                                }
                                 @include sm() {
                                     height: 30px;
                                 }
@@ -348,6 +350,18 @@
                         background-color: rgba(0, 0, 0, 0.6);
 
                     }
+                }
+                @include xl(){
+                    width: 60%;
+                }
+                @include md(){
+                    width: 70%;
+                }
+                @include sm(){
+                    width: 85%;
+                }
+                @include xs(){
+                    width: 100%;
                 }
             }
         }

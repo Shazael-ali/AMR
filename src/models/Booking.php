@@ -2,6 +2,8 @@
 
 namespace app\models;
 
+use DateTime;
+use DateTimeZone;
 use Yii;
 
 /**
@@ -17,6 +19,10 @@ use Yii;
  * @property string|null $type
  * @property int $created_at
  * @property int $updated_at
+ * 
+ * @property Content $property
+ * @property Client $client
+
  */
 class Booking extends \app\components\inherits\db\ActiveRecord
 {
@@ -35,7 +41,7 @@ class Booking extends \app\components\inherits\db\ActiveRecord
     public function rules()
     {
         return [
-            [['from', 'to','day'], 'string', 'max' => 255],
+            [['from', 'to', 'day', 'status'], 'string', 'max' => 255],
             [['id'], 'unique'],
         ];
     }
@@ -53,13 +59,43 @@ class Booking extends \app\components\inherits\db\ActiveRecord
             'from' => 'From',
             'to' => 'To',
             'status' => 'Status',
-            'type'=>'Type',
+            'type' => 'Type',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
         ];
     }
 
- /**
+
+    public function beforeSave($insert)
+    {
+        $from = new DateTime($this->from, new DateTimeZone(timeZone()));
+        $to = new DateTime($this->to, new DateTimeZone(timeZone()));
+        $targetTimeZone = new DateTimeZone('UTC');
+        $this->from = $from->setTimezone($targetTimeZone)->format('H:i');
+        $this->to = $to->setTimezone($targetTimeZone)->format('H:i');
+    
+        return parent::beforeSave($insert);
+    }
+    
+
+    public function afterFind()
+    {
+        $targetTimeZone = new DateTimeZone('UTC');
+        $from = new DateTime($this->from, $targetTimeZone);
+        $to = new DateTime($this->to, $targetTimeZone);
+        
+        $originalTimeZone = new DateTimeZone(timeZone());
+        $from->setTimezone($originalTimeZone);
+        $to->setTimezone($originalTimeZone);
+        
+        $this->from = $from->format('H:i');
+        $this->to = $to->format('H:i');
+        
+        parent::afterFind();
+    }
+
+
+    /**
      * @return \yii\db\ActiveQuery
      */
     public function getProperty()

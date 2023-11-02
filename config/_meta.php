@@ -6,7 +6,7 @@ return function () {
         'id' => env('APP_ID', tier()->id) . '_' . tier()->id,
         'name' => env('APP_NAME', tier()->id),
         'version' => env('APP_VERSION'),
-        'timeZone' => env('APP_TIMEZONE', 'Asia/Beirut'),
+        'timeZone' => env('APP_TIMEZONE', 'Asia/Dubai'),
         'language' =>  env('APP_LANGUAGE', 'en'),
         'sourceLanguage' =>  "en",
         'aliases' => subconfig('aliases'),

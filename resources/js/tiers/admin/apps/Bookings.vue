@@ -14,7 +14,7 @@ import Icon from "@/components/Icon.vue";
 import { mdiPencil, mdiPlusThick } from "@mdi/js";
 import ModalForm from "@/modules/form/components/helper/ModalForm.vue";
 import { ref } from "vue";
-import StringInput from "@/modules/form/components/StringInput.vue";
+import TimeInput from "@/modules/form/components/TimeInput.vue";
 import RadioInput from "@/modules/form/components/RadioInput.vue";
 import { FieldType } from "@/modules/crud/lib/crud";
 import { successToast } from '@/modules/bootstrap/lib/toast';
@@ -29,7 +29,30 @@ const fields = createFields(
         sortable: true,
         searchable: true,
     },
-
+    {
+        type: FieldType.String,
+        name: "day",
+        label: "Day",
+        fitable: true,
+        sortable: true,
+        searchable: true,
+    },
+    {
+        type: FieldType.String,
+        name: "from",
+        label: "From",
+        fitable: true,
+        sortable: true,
+        searchable: true,
+    },
+    {
+        type: FieldType.String,
+        name: "to",
+        label: "To",
+        fitable: true,
+        sortable: true,
+        searchable: true,
+    },
     {
         type: FieldType.String,
         name: "status",
@@ -49,9 +72,9 @@ class Booking extends Model {
     //     return this.field("client_id", translate("Client ID"), this.initData?.client_id ?? "");
     //   }
 
-    get property_id(): Field {
-        return this.field("property_id", translate("Property ID"), this.initData?.property_id ?? "");
-    }
+    // get property_id(): Field {
+    //     return this.field("property_id", translate("Property ID"), this.initData?.property_id ?? "");
+    // }
 
     get day(): Field {
         return this.field("day", translate("Day"), this.initData?.day ?? "");
@@ -100,9 +123,9 @@ const save = (model: Booking, done: () => void) => {
 };
 </script>
 <template>
-    <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings')">
+    <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings')" :keyName="'day'">
         <template #statusValue="{ item }">
-            <span :class="{ 'text-success': item?.status === 'reserved', 'text-warning': item?.status === 'available', 'text-danger': item?.status === 'deleted' }">{{ item?.status }}</span>
+            <span style="text-transform: uppercase;" :class="{ 'text-success': item?.status === 'reserved', 'text-warning': item?.status === 'available', 'text-danger': item?.status === 'deleted' }">{{ item?.status }}</span>
         </template>
         <template #actions="{ item }">
             <Button color="info" size="sm" @click="edit(item)">
@@ -129,10 +152,10 @@ const save = (model: Booking, done: () => void) => {
       </div>
       <div class="row mb-4">
         <div class="col-md-6">
-          <StringInput :field="model.from" />
+          <TimeInput :field="model.from" />
         </div>
         <div class="col-md-6">
-          <StringInput :field="model.to"  />
+          <TimeInput :field="model.to"  />
         </div>
       </div>
       <div>

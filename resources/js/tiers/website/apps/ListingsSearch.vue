@@ -73,7 +73,7 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
   <template v-if="model">
     <div class="buttons">
       <template v-for="(type, x) in props.propertyTypes" :key="x">
-        <a @click.pervent="setPropertyTypes(type)" :class="activePT == type.value ? 'active' : ''">{{ type.label }}</a>
+        <a @click.pervent="setPropertyTypes(type)" :class="activePT == type.value ? 'active' : ''">{{ type.label.toLowerCase() }}</a>
       </template>
       <a :href="baseUrl + '/off-plan'">Off-Plan</a>
     </div>
