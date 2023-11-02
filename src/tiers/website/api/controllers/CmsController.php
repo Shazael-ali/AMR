@@ -240,7 +240,8 @@ class CmsController extends Controller
         $client = post('client');
         $target = post('booking');
         $property = post('property');
-
+        $type =post('type');
+        
         $booking= Booking::findOne($target);
         if($booking->status != 'available'){
             return false;
@@ -248,6 +249,7 @@ class CmsController extends Controller
             $booking->client_id=$client;
             $booking->property_id=$property;
             $booking->status='reserved';
+            $booking->type=$type;
             
             if(!$booking->save()){
                 error('Error while Booking');

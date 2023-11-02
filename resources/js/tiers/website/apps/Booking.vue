@@ -42,6 +42,7 @@ const selectDay = (day: Day, active: number) => {
 
         api().get(`/available-times?day=${selectedDay.value}`).then(({ data }: any) => {
             if (!data || data.length == 0) {
+                availableTimes.value=[]
                 warningToast('No times Available')
             } else {
                 availableTimes.value = data.map(apiItem => {
@@ -61,10 +62,14 @@ const selectDay = (day: Day, active: number) => {
     }
 }
 
+const setType=(newType : string)=>{
+    type.value=newType;
+}
+
 const submit = () => {
     btnElt.value.start()
     let selectedTime = timeInput.value.value
-    api().post(`/schedule-view`, { client: client, property: property, booking: selectedTime }).then(({ data }: any) => {
+    api().post(`/schedule-view`, { client: client, property: property, booking: selectedTime,type:type.value }).then(({ data }: any) => {
         if (data) {
             successToast(`View Scheduled Successfuly`)
         } else {
@@ -76,6 +81,19 @@ const submit = () => {
     });
 
 }
+
+const goToNextSlide = () => {
+    if (swiper.value) {
+        swiper.value.slideNext();
+    }
+};
+
+const goToPrevSlide = () => {
+    if (swiper.value) {
+        swiper.value.slidePrev();
+    }
+};
+
 onMounted(() => {
 
     swiper.value = new Swiper(swiperElt.value, {
@@ -84,11 +102,12 @@ onMounted(() => {
         speed: 1200,
         effect: 'fade',
 
-        spaceBetween: 15,
+        spaceBetween: 30,
         breakpoints: {
             0: {
                 slidesPerView: 4,
-                slidesPerGroup: 1,
+                slidesPerGroup: 3,
+                spaceBetween: 20,
             },
             768: {
                 slidesPerView: 6,
@@ -105,15 +124,16 @@ onMounted(() => {
 <style scoped lang="scss"></style>
 <template>
     <div class="types">
-        <div class="type" :class="{ 'active': type == 'on-site' }">
+        <div class="type" :class="{ 'active': type == 'on-site' }" @click="setType('on-site')">
             <p>On Site</p>
         </div>
-        <div class="type" :class="{ 'active': type == 'video-call' }">
+        <div class="type" :class="{ 'active': type == 'video-call' }" @click="setType('video-call')">
             <p>Video Call</p>
         </div>
     </div>
     <div class="days">
-        <div ref="swiperElt" class="swiper projects-swiper">
+        <div class="arrow" @click="goToPrevSlide()"></div>
+        <div ref="swiperElt" class="swiper days-swiper">
             <div class="swiper-wrapper">
                 <div v-if="daysList.length > 0" v-for="(day, i) in daysList" :key="i" class="swiper-slide"
                     @click="selectDay(day, i)" :class="{ 'active': i == activeDay }">
@@ -124,13 +144,14 @@ onMounted(() => {
                 </div>
             </div>
         </div>
+        <div class="arrow" @click="goToNextSlide()"></div>
     </div>
     <div v-if="activeDay != -1 && availableTimes.length > 0" class="time">
         <div class="row">
-            <div class="col-12 col-md-4">
+            <div class="col col-12 col-md-4">
                 <h3>Choose a time that suits you the best</h3>
             </div>
-            <div class="col-12 col-md-8">
+            <div class="col col-12 col-md-8">
                 <select ref="timeInput">
                     <template v-for="(time, t) in availableTimes">
                         <option :value="time.value">{{ time.label }}</option>

@@ -105,6 +105,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/arrow-inner.svg",
     "revision": "f0251b9327a2b7b00dff6e0acdf1f711"
   }, {
+    "url": "images/arrow-left.svg",
+    "revision": "bd3566f757eb176aa7c1a4cd0911d38a"
+  }, {
     "url": "images/arrow-menu.svg",
     "revision": "919b989313987a94b32ed92cfe1b6cfc"
   }, {
@@ -113,6 +116,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/arrow-plus.svg",
     "revision": "92cd68e209086c72ed9eba779493afef"
+  }, {
+    "url": "images/arrow-right.svg",
+    "revision": "584f667689e7f004ac44d259c3d080c3"
   }, {
     "url": "images/assessment.png",
     "revision": "2d9164849738448b82f14d6b013f3b09"

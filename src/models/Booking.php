@@ -120,4 +120,8 @@ class Booking extends \app\components\inherits\db\ActiveRecord
     {
         return new \app\queries\BookingQuery(get_called_class());
     }
+    public function extraFields()
+    {
+        return ['client', 'property'];
+    }
 }

@@ -438,6 +438,221 @@
                     color: $light-black;
                     font-weight: 500;
                 }
+
+                #Booking {
+                    margin-top: 3rem;
+
+                    .types {
+                        width: 100%;
+                        display: flex;
+                        justify-content: space-between;
+
+                        .type {
+                            width: 48%;
+                            background-color: $white;
+                            border-radius: 10px;
+                            border: 1px solid $black;
+                            padding: 1.2rem;
+                            text-align: center;
+                            text-transform: capitalize;
+                            transition: .5s;
+                            cursor: pointer;
+
+                            p {
+                                color: $black;
+                                font-size: 2rem;
+                                font-weight: 500;
+                                text-align: center;
+                            }
+
+                            &.active {
+                                background-color: $black;
+
+                                p {
+                                    color: $white;
+                                }
+                            }
+                        }
+                    }
+
+                    .days {
+                        padding: 6rem 0;
+                        display: flex;
+                        align-items: center;
+
+                        .arrow {
+                            height: 100%;
+                            width: 40px;
+                            position: relative;
+                            display: flex;
+                            &::before {
+                                content: '';
+                                display: block;
+                                width: 25px;
+                                height: 25px;
+                                margin: auto;
+                                cursor: pointer;
+                            }
+
+                            &:first-child {
+                                &::before {
+                                    background: url("#{$imagesPath}/arrow-left.svg") no-repeat center;
+                                    background-position: center;
+                                    background-size: contain;
+                                }
+                            }
+
+                            &:last-child {
+                                &::before {
+                                    background: url("#{$imagesPath}/arrow-right.svg") no-repeat center;
+                                    background-position: center;
+                                    background-size: contain;
+                                }
+                            }
+                        }
+
+                        .days-swiper {
+                            width: calc(100% - 80px);
+                            overflow: hidden;
+
+                            .swiper-wrapper {
+                                .swiper-slide {
+                                    background-color: $white;
+                                    border-radius: 15px;
+                                    border: 1px solid #D9D9D9;
+                                    padding: 1.3rem;
+                                    display: flex;
+                                    flex-direction: column;
+                                    align-items: center;
+                                    color: $black;
+                                    cursor: pointer;
+                                    transition: .5s;
+
+                                    p {
+                                        width: fit-content;
+                                        line-height: 1;
+                                    }
+
+                                    .dayName {
+                                        font-size: 2rem;
+                                    }
+
+                                    .dayNum {
+                                        font-size: 3.5rem;
+                                        font-weight: 500;
+                                        margin-top: 1rem;
+                                    }
+
+                                    .month {
+                                        font-size: 2rem;
+                                        margin-top: .3rem;
+
+                                    }
+
+                                    .check {
+                                        width: 22px;
+                                        height: 22px;
+                                        border-radius: 11px;
+                                        overflow: hidden;
+                                        background-color: #D9D9D9;
+                                        position: relative;
+                                        margin-top: 1rem;
+
+                                        &::before {
+                                            content: '';
+                                            width: 100%;
+                                            height: 100%;
+                                            position: absolute;
+                                            left: 0;
+                                            top: 0;
+                                            z-index: 1;
+                                            opacity: 0;
+                                            transition: .4s;
+                                            background: url("#{$imagesPath}/check.svg") no-repeat center;
+                                            background-position: center;
+                                            background-size: contain;
+                                        }
+
+
+                                    }
+
+                                    &.active {
+                                        border: 1px solid $black;
+
+                                        .check {
+                                            &::before {
+                                                opacity: 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .time {
+                        .row {
+                            .col {
+                                display: flex;
+
+                                h3 {
+                                    margin: auto;
+                                    font-size: 1.8rem;
+                                    font-weight: 500;
+                                    color: $black;
+                                    width: 95%;
+                                }
+
+                                select {
+                                    width: 100%;
+                                    padding: 1.3rem 2.6rem;
+                                    border: 1px solid #D9D9D9;
+                                    border-radius: 8px;
+                                    font-size: 1.8rem;
+                                    color: $black;
+                                    font-weight: 500;
+
+                                    option {
+                                        color: $light-black;
+                                        background-color: $white;
+                                        font-size: 1.8rem;
+                                        padding: 1rem 0;
+                                        transition: background-color 0.2s;
+                                        /* Add a smooth transition for hover effect */
+
+                                        &:hover {
+                                            background-color: $light-black;
+                                            color: $white;
+                                        }
+
+
+                                    }
+                                }
+
+                                @include sm() {
+                                    &:last-child {
+                                        margin-top: 2.5rem;
+                                    }
+                                }
+                            }
+                        }
+
+                        .btn {
+                            margin: 4rem auto 0;
+                            background-color: $black;
+                            outline: none;
+                            border: none;
+                            color: $white;
+                            font-size: 2rem;
+                            font-weight: 500;
+                            text-align: center;
+                            padding: 1.4rem 6rem;
+                            width: fit-content;
+                            border-radius: 10px;
+                        }
+                    }
+
+                }
             }
         }
 
