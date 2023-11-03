@@ -233,25 +233,26 @@ class CmsController extends Controller
     public function actionAvailableTimes()
     {
         $day = get('day');
-        return Booking::find()->where(['day'=>$day,'status'=>'available'])->all();
+        return Booking::find()->where(['day' => $day, 'status' => 'available'])->all();
     }
 
-    public function actionScheduleView(){
+    public function actionScheduleView()
+    {
         $client = post('client');
         $target = post('booking');
         $property = post('property');
-        $type =post('type');
-        
-        $booking= Booking::findOne($target);
-        if($booking->status != 'available'){
+        $type = post('type');
+
+        $booking = Booking::findOne($target);
+        if ($booking->status != 'available') {
             return false;
-        }else{
-            $booking->client_id=$client;
-            $booking->property_id=$property;
-            $booking->status='reserved';
-            $booking->type=$type;
-            
-            if(!$booking->save()){
+        } else {
+            $booking->client_id = $client;
+            $booking->property_id = $property;
+            $booking->status = 'reserved';
+            $booking->type = $type;
+
+            if (!$booking->save()) {
                 error('Error while Booking');
             }
             return true;

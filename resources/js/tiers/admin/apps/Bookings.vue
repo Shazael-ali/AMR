@@ -13,12 +13,13 @@ import { DataList } from "@/modules/form/types";
 import Icon from "@/components/Icon.vue";
 import { mdiAccount, mdiOfficeBuilding, mdiPencil, mdiPlusThick } from "@mdi/js";
 import ModalForm from "@/modules/form/components/helper/ModalForm.vue";
-import { ref } from "vue";
+import {  ref } from "vue";
 import TimeInput from "@/modules/form/components/TimeInput.vue";
 import RadioInput from "@/modules/form/components/RadioInput.vue";
 import { FieldType } from "@/modules/crud/lib/crud";
 import { successToast } from '@/modules/bootstrap/lib/toast';
 import DateInput from "@/modules/calendar/components/DateInput.vue";
+import Modal from "@/modules/bootstrap/components/Modal.vue";
 
 const fields = createFields(
   {
@@ -91,7 +92,12 @@ class Booking extends Model {
   get status(): Field {
     return this.field("status", translate("Status"), this.initData?.status ?? "available");
   }
-
+  get client(): any {
+    return this.field("client", translate("Client"), this.initData?.client ?? "");
+  }
+  get property(): any {
+    return this.field("property", translate("Property"), this.initData?.property ?? "");
+  }
   get rules(): any[] {
     return [];
   }
@@ -99,6 +105,9 @@ class Booking extends Model {
 
 const crud = ref<any>(null);
 const modal = ref<any>(null);
+const clientModal = ref<any>(null);
+
+const clientObj=ref<any>(null)
 
 const add = () => {
   modal.value?.open?.();
@@ -106,6 +115,17 @@ const add = () => {
 
 const edit = (data: any) => {
   modal.value?.open?.(data);
+};
+
+const client = (data: any) => {
+  clientObj.value = data.client
+  console.log(clientObj.value);
+  
+  clientModal.value?.open?.();
+};
+
+const property = (data: any) => {
+  window.open(data.property.url, '_blank')
 };
 
 const save = (model: Booking, done: () => void) => {
@@ -121,9 +141,11 @@ const save = (model: Booking, done: () => void) => {
     done();
   });
 };
+
+
 </script>
 <template>
-  <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings','client,property')" :keyName="'day'">
+  <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings', 'client,property')" :keyName="'day'">
     <template #statusValue="{ item }">
       <span style="text-transform: uppercase;"
         :class="{ 'text-success': item?.status === 'reserved', 'text-warning': item?.status === 'available', 'text-danger': item?.status === 'deleted' }">{{
@@ -135,12 +157,12 @@ const save = (model: Booking, done: () => void) => {
         <span class="text-light">Edit</span>
       </Button>
       <template v-if="item.client_id">
-        <Button color="danger" size="sm" @click="edit(item)">
+        <Button color="danger" size="sm" @click="client(item)">
           <Icon :path="mdiAccount" color="light" />
         </Button>
       </template>
       <template v-if="item.property_id">
-        <Button color="warning" size="sm" @click="edit(item)">
+        <Button color="warning" size="sm" @click="property(item)">
           <Icon :path="mdiOfficeBuilding" color="light" />
         </Button>
       </template>
@@ -186,4 +208,11 @@ const save = (model: Booking, done: () => void) => {
       </div>
     </template>
   </ModalForm>
+  <Modal ref="clientModal" title="Client">
+    <template v-if="clientObj">
+      <h3>{{ clientObj.name }}</h3>
+      <h3>{{ clientObj.email }}</h3>
+      <h3>{{ clientObj.phone }}</h3>
+    </template>
+  </Modal>
 </template>
