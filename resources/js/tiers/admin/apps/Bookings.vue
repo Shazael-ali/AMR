@@ -13,7 +13,7 @@ import { DataList } from "@/modules/form/types";
 import Icon from "@/components/Icon.vue";
 import { mdiAccount, mdiOfficeBuilding, mdiPencil, mdiPlusThick } from "@mdi/js";
 import ModalForm from "@/modules/form/components/helper/ModalForm.vue";
-import {  ref } from "vue";
+import { ref } from "vue";
 import TimeInput from "@/modules/form/components/TimeInput.vue";
 import RadioInput from "@/modules/form/components/RadioInput.vue";
 import { FieldType } from "@/modules/crud/lib/crud";
@@ -107,7 +107,7 @@ const crud = ref<any>(null);
 const modal = ref<any>(null);
 const clientModal = ref<any>(null);
 
-const clientObj=ref<any>(null)
+const clientObj = ref<any>(null)
 
 const add = () => {
   modal.value?.open?.();
@@ -120,7 +120,7 @@ const edit = (data: any) => {
 const client = (data: any) => {
   clientObj.value = data.client
   console.log(clientObj.value);
-  
+
   clientModal.value?.open?.();
 };
 
@@ -156,15 +156,17 @@ const save = (model: Booking, done: () => void) => {
         <Icon :path="mdiPencil" color="light" />
         <span class="text-light">Edit</span>
       </Button>
-      <template v-if="item.client_id">
-        <Button color="danger" size="sm" @click="client(item)">
-          <Icon :path="mdiAccount" color="light" />
-        </Button>
-      </template>
-      <template v-if="item.property_id">
-        <Button color="warning" size="sm" @click="property(item)">
-          <Icon :path="mdiOfficeBuilding" color="light" />
-        </Button>
+      <template v-if="item.status == 'reserved'">
+        <template v-if="item.client_id">
+          <Button color="danger" size="sm" @click="client(item)">
+            <Icon :path="mdiAccount" color="light" />
+          </Button>
+        </template>
+        <template v-if="item.property_id">
+          <Button color="warning" size="sm" @click="property(item)">
+            <Icon :path="mdiOfficeBuilding" color="light" />
+          </Button>
+        </template>
       </template>
     </template>
     <template #topActions>
