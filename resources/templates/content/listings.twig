@@ -113,38 +113,38 @@
 					{% endif %}
 					<h1>{{model.local.title | nl2br}}</h1>
 					<div class="property-details">
-						<h3>Property Details</h3>
+						<h3 data-aos="fade-right">Property Details</h3>
 						<div class="row">
-							<div class="col-6">
+							<div class="col-6" data-aos="fade-up">
 								<span>Type</span>
 								<p>{{model.attrs.propertyType}}</p>
 							</div>
-							<div class="col-6">
+							<div class="col-6"  data-aos="fade-up">
 								<span>Bedroom(s):</span>
 								<p>{{model.attrs.bedRooms}}</p>
 							</div>
-							<div class="col-6">
+							<div class="col-6" data-aos="fade-up">
 								<span>Purpose</span>
 								<p>{{model.attrs.listingType}}</p>
 							</div>
-							<div class="col-6">
+							<div class="col-6" data-aos="fade-up">
 								<span>Bathroom(s):</span>
 								<p>{{model.attrs.bathrooms}}</p>
 							</div>
-							<div class="col-6">
+							<div class="col-6" data-aos="fade-up">
 								<span>Area</span>
 								<p>{{model.attrs.size}}
 									sqft</p>
 							</div>
-							<div class="col-6">
+							<div class="col-6" data-aos="fade-up">
 								<span>Parking(s):</span>
 								<p>{{model.attrs.parking}}</p>
 							</div>
 						</div>
 					</div>
 					<div class="description">
-						<h5>Description</h5>
-						<p>{{model.local.excerpt | nl2br}}</p>
+						<h5  data-aos="fade-right">Description</h5>
+						<p  data-aos="fade-up">{{model.local.excerpt | nl2br}}</p>
 					</div>
 				</div>
 			</div>
@@ -186,7 +186,7 @@
 </section>
 <section id="schedule-section" class="schedule-section">
 	<div class="container">
-		<h1>Schedule a viewing for this property</h1>
+		<h1  data-aos="fade">Schedule a viewing for this property</h1>
 		{{ 'website/Booking' | vue({property:model.id,client:client})}}
 	</div>
 </section>

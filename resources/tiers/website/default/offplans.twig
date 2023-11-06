@@ -4,7 +4,7 @@
 <section class="offplans-section">
     <div class="container">
         {% for offplan in offplans %}
-        <div class="offplan">
+        <div class="offplan" data-aos="fade-up">
             <div class="image">
                 {% if offplan.attrs.photos|split(',')|length > 0 and offplan.attrs.photos|split(',')[0] != '' %}
                 <img class="img" src="{{ offplan.attrs.photos|split(',')[0] }}" alt="">

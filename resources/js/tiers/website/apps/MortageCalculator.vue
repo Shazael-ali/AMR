@@ -95,7 +95,7 @@ onMounted(() => {
 
 </script>
 <template>
-    <div v-if="model" class="calculator">
+    <div v-if="model" class="calculator"  data-aos="zoom-in">
         <div class="input-line number">
             <p>Property Price</p>
             <StringInput @update="updatePrice" type='text' noLabel :field="model?.propertyPrice"

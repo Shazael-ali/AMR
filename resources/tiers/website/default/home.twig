@@ -32,7 +32,7 @@
 </section>
 
 <section class="assessment-section">
-	<div class="container">
+	<div class="container" data-aos="fade-up">
 		<div class="row">
 			<div class="head">
 				<h1>{{content.model.local.assessment_title}}</h1>
@@ -56,7 +56,7 @@
 <section class="insights-section">
 	<div class="container">
 		<div class="row">
-			<div class="head">
+			<div class="head"  data-aos="fade">
 				<h1>{{content.model.local.insights_title}}</h1>
 				<p>{{ content.model.local.insights_light_text }}</p>
 			</div>
@@ -64,7 +64,7 @@
 				{% contents type="blogs" limit="3" %}
 				{% for content in contents %}
 
-				<div class="col col-12 col-md-4">
+				<div class="col col-12 col-md-4"  data-aos="fade-up">
 					<div class="cont gradiant-black">
 						<div class="img">
 							<img src="{{content.attrs.thumbnail.url}}" alt="amr">
@@ -84,19 +84,19 @@
 <section class="about-section">
 	<div class="container">
 		<div class="row">
-			<div class="head">
+			<div class="head"  data-aos="fade">
 				<h1>{{content.model.local.about_title}}</h1>
 				<p>{{ content.model.local.about_light_text }}</p>
 			</div>
 			<div class="col col-12 col-md-6">
-				<div class="cont">
+				<div class="cont"  data-aos="fade">
 					<p>{{ content.model.local.about_description | nl2br }}</p>
 					<a href="">READ MORE</a>
 				</div>
 			</div>
 			<div class="col col-12 col-md-6">
-				<div class="img gradiant">
-					<img src="{{content.model.attrs.about_image.url}}" alt="">
+				<div class="img gradiant"  data-aos="fade-up">
+					<img src="{{content.model.attrs.about_image.url}}" alt="" >
 				</div>
 			</div>
 		</div>

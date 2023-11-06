@@ -86,7 +86,7 @@ const goToPrevSlide = () => {
 }
 </style>
 <template>
-    <div class="head">
+    <div class="head"  data-aos="fade">
         <div class="title">
             <h1>{{ props.default.attrs.partners_title }}</h1>
         </div>

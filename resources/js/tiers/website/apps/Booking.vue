@@ -128,14 +128,14 @@ onMounted(() => {
 <style scoped lang="scss"></style>
 <template>
     <div class="types">
-        <div class="type" :class="{ 'active': type == 'on-site' }" @click="setType('on-site')">
+        <div class="type" :class="{ 'active': type == 'on-site' }" @click="setType('on-site')"  data-aos="fade-right"> 
             <p>On Site</p>
         </div>
-        <div class="type" :class="{ 'active': type == 'video-call' }" @click="setType('video-call')">
+        <div class="type" :class="{ 'active': type == 'video-call' }" @click="setType('video-call')"  data-aos="fade-left">
             <p>Video Call</p>
         </div>
     </div>
-    <div class="days">
+    <div class="days"  data-aos="fade">
         <div class="arrow" @click="goToPrevSlide()"></div>
         <div ref="swiperElt" class="swiper days-swiper">
             <div class="swiper-wrapper">

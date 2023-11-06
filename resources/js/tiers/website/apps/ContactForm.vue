@@ -42,7 +42,7 @@ newModel()
 </script>
 <template>
     <section class="contact-form-section">
-        <div class="container">
+        <div class="container"  data-aos="fade-up">
             <p><b>Interested in our services?</b> Please contact us today</p>
             <div class="form-body">
                 <form @submit.prevent="send" v-if="model">

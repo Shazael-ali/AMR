@@ -91,7 +91,7 @@ const create = () => {
 }
 </style>
 <template>
-    <div class="head">
+    <div class="head"  data-aos="fade">
         <div class="title">
             <h1>{{ props.default.attrs.listings_title }}</h1>
         </div>
