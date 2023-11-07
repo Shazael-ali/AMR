@@ -264,6 +264,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/mortage.svg",
     "revision": "37bc4c9bc2dbf01fca307f7dee03c8e0"
   }, {
+    "url": "images/offplan-banner.jpg",
+    "revision": "7c344f7aa485886fc459b4818f6e0128"
+  }, {
     "url": "images/partner-2.png",
     "revision": "8bae87470897fdc8d2ef91b3574442c0"
   }, {

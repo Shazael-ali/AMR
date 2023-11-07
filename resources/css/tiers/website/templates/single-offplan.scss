@@ -1,0 +1,173 @@
+.single-offplan {
+    .body-wrapper {
+        .head-section {
+            position: relative;
+            z-index: 1;
+
+            .container {
+                transform: translateY(-35%);
+                @include sm(){
+                    transform: translateY(-15%);
+                }
+                .content {
+                    background-color: $white;
+                    border-radius: 20px;
+                    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 3.5rem 5%;
+
+                    .main-details {
+                        .row {
+                            .col {
+                                display: flex;
+                                flex-direction: column;
+
+                                .description {
+                                    font-size: 2.2rem;
+                                    font-weight: 300;
+                                    color: $black;
+                                    width: 95%;
+                                    @include sm(){
+                                        width: 100%;
+                                    }
+                                }
+
+                                .cont {
+                                    display: flex;
+                                    flex-direction: column;
+                                    width: 80%;
+                                    margin-left: auto;
+
+                                    img {
+                                        max-width: 100%;
+                                        max-height: 80px;
+                                        margin: auto;
+                                    }
+
+                                    .handover {
+                                        margin-top: 2rem;
+                                        padding: .5rem 0;
+                                        border-top: 1px solid #D9D9D9;
+                                        border-bottom: 1px solid #D9D9D9;
+
+                                        h3 {
+                                            font-size: 2.2rem;
+                                            font-weight: 300;
+                                            color: $black;
+                                        }
+
+                                        b {
+                                            font-size: 2.2rem;
+                                            font-weight: 700;
+                                            color: $black;
+                                        }
+                                        @include sm(){
+                                            padding: .7rem 0;
+                                        }
+                                    }
+
+                                    .prices {
+                                        padding: .5rem 0;
+
+                                        h3 {
+                                            font-size: 2.2rem;
+                                            font-weight: 300;
+                                            color: $black;
+                                        }
+
+                                        b {
+                                            font-size: 2.2rem;
+                                            font-weight: 700;
+                                            color: $black;
+                                        }
+                                        @include sm(){
+                                            padding: .7rem 0;
+                                        }
+                                    }
+                                }
+                                @include sm(){
+                                    .cont{
+                                        width: 100%;
+                                    }
+                                    &:not(:first-child){
+                                        margin-top: 4rem;
+                                        
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+
+                    .actions {
+                        margin-top: 6rem;
+
+                        .row-10 {
+                            .col-5.col-md-2 {
+                                display: flex;
+                                margin: auto;
+                                .cont {
+                                    width: 97%;
+                                    background-color: $gray;
+                                    border-radius: 20px;
+                                    padding: 1.6rem 2.5rem;
+                                    cursor: pointer;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 1.8rem;
+
+                                    svg {
+                                        width: 25px;
+                                        object-fit: contain;
+                                        margin-left: auto;
+                                    }
+
+                                    p {
+                                        font-size: 1.6rem;
+                                        color: $black;
+                                        font-weight: 600;
+                                        margin-right: auto;
+                                    }
+                                }
+                                &:not(:first-child){
+                                    .cont{
+                                        margin: auto;
+                                    }
+                                }
+                                &:last-child{
+                                    .cont{
+                                        margin-right: 0;
+                                    }
+                                }
+
+                                @include sm(){
+                                    &:last-child{
+                                        .cont{
+                                            margin-right: unset;
+                                        }
+                                    }
+                                    .cont{
+                                        margin: auto;
+                                    }
+
+
+                                    &:not(:nth-child(-n+2)){
+                                        margin-top: 2rem;
+                                    }
+                                }
+                            }
+
+
+                        }
+                        @include sm(){
+                            margin-top: 4rem;
+                        }
+                    }
+                }
+
+            }
+        }
+
+    }
+}

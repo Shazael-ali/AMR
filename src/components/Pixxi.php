@@ -10,6 +10,7 @@ use app\models\Content;
 use app\models\ContentCategory;
 use app\models\ContentLocal;
 use app\models\Pixxicrm;
+use DateTime;
 use yii\helpers\Console;
 use yii\helpers\Json;
 use yii\base\Component;
@@ -143,7 +144,8 @@ class Pixxi extends Component
                         $attrs['buildYear'] = $options['buildYear'];
                         $attrs['bathrooms'] = $options['bathrooms'];
                     } elseif ($listingType == 'NEW') {
-                        $attrs['handoverTime'] = $options['handoverTime'];
+                        $dateTime = new DateTime($options['handoverTime']);
+                        $attrs['handoverTime']  = $dateTime->format("M, Y");
                         $attrs['totalUnits'] = $options['totalUnits'];
                         $attrs['maxSize'] = $options['maxSize'];
                         $attrs['minSize'] = $options['minSize'];
@@ -262,7 +264,8 @@ class Pixxi extends Component
                         $attrs['occupancy'] = $options['occupancy'];
                         $attrs['buildYear'] = $options['buildYear'];
                     } elseif ($listingType == 'NEW') {
-                        $attrs['handoverTime'] = $options['handoverTime'];
+                        $dateTime = new DateTime($options['handoverTime']);
+                        $attrs['handoverTime']  = $dateTime->format("M, Y");                        
                         $attrs['totalUnits'] = $options['totalUnits'];
                         $attrs['maxSize'] = $options['maxSize'];
                         $attrs['minSize'] = $options['minSize'];

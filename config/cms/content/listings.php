@@ -46,7 +46,7 @@ $content->col2()->field("images")->label("Images")->type("repeater")->defaultVal
 ]);
 $content->col3()->field('photos')->label('Photos')->type('string');
 $content->col3()->field('developer')->label('Developer')->type('string');
-$content->col3()->field('developerLogo')->label('Developer Logo')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
+$content->col3()->field('developerLogo')->label('Developer Logo')->type('image')->prop("accept", ['image/*']);
 
 $floorPlans = $setting->repeater("floorPlans");
 $content->col1()->field("floorPlans")->label("Floor Plans ( OFF-PLAN )")->type("repeater")->defaultValue([])->prop("layout", [
@@ -74,5 +74,6 @@ $content->col1()->field('minSize')->label('Min Size (OFF_PLAN)')->type('string')
 $content->col2()->field('bedroomMin')->label('Bedroom Min (OFF_PLAN)')->type('string');
 $content->col2()->field('bedroomMax')->label('Medroom Max (OFF_PLAN)')->type('string');
 $content->col3()->field('serviceCharge')->label('Service Charge (OFF_PLAN)')->type('string');
+$content->col3()->field('bannerImage')->label('Banner Image (OFF_PLAN + optional)')->type('image')->prop("accept", ['image/jpeg']);
 
 return $content();

@@ -1,6 +1,10 @@
 {{ model.local.title | title }}
-{{ inflector.camel2id(inflector.classify('single-' ~ model.type)) | bodyClass }}
 {{ seo('content:' ~ model.id ~ '-' ~ language(), model.local.title, model.local.excerpt, []) }}
 
-
-{{ this.render("@resources/templates/content/" ~ model.type ~ ".twig", {model}) | raw }}
+{% if model.attrs.listingType == 'NEW' %}
+	{{ inflector.camel2id(inflector.classify('single-offplan')) | bodyClass }}
+	{{ this.render("@resources/templates/content/offplan.twig", {model}) | raw }}
+{% else %}
+	{{ inflector.camel2id(inflector.classify('single-' ~ model.type)) | bodyClass }}
+	{{ this.render("@resources/templates/content/" ~ model.type ~ ".twig", {model}) | raw }}
+{% endif %}
