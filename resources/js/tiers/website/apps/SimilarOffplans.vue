@@ -1,0 +1,143 @@
+<script setup lang="ts">
+import { ref, onMounted, nextTick, Teleport } from 'vue';
+import Swiper, { Autoplay } from 'swiper';
+import { metadata } from '@/lib/metadata';
+import { api } from '@/lib/api';
+import { numberWithCommas } from '@/lib/helper/numbers';
+import { addToWishlist } from '@/lib/helper/property';
+import { nl2br } from '@/lib/helper/strings';
+
+type Props = {
+    developer: string,
+    listing: number
+}
+const props = defineProps<Props>();
+const swiper = ref<any>(null)
+const swiperElt = ref<any>(null);
+const baseUrl = metadata()?.url?.base.absolute;
+const apartments = ref<any[]>([]);
+const popup = ref<boolean>(false)
+const fetchLatestApartments = () => {
+    api().post('/similar-offplans', { developer: props.developer, listing: props.listing }).then(({ data }: any) => {
+        apartments.value = data;
+        nextTick(() => {
+            create()
+        })
+    });
+};
+
+fetchLatestApartments();
+
+const goToNextSlide = () => {
+    if (swiper.value) {
+        swiper.value.slideNext();
+    }
+};
+
+const goToPrevSlide = () => {
+    if (swiper.value) {
+        swiper.value.slidePrev();
+    }
+};
+
+const create = () => {
+    swiper.value = new Swiper(swiperElt.value, {
+        slidesPerGroup: 1,
+        speed: 1500,
+        effect: 'fade',
+        spaceBetween: 15,
+        autoHeight: true,
+        breakpoints: {
+            0: {
+                slidesPerView: 1.4,
+            },
+            768: {
+                slidesPerView: 3,
+            },
+            992: {
+                slidesPerView: 4,
+            }
+        }
+    });
+}
+
+</script>
+<style scoped lang="scss">
+.swiper {
+
+    .swiper-wrapper {
+        align-items: center;
+        cursor: pointer;
+
+        .swiper-slide {
+            display: flex;
+
+            .apapartment {
+                .image {
+                    .purpose {
+                        p {
+                            text-transform: capitalize;
+                        }
+                    }
+                }
+            }
+
+            .cont {
+                display: flex;
+
+
+            }
+        }
+    }
+}
+</style>
+<template>
+    <div class="container">
+        <div class="head" data-aos="fade">
+            <div class="title">
+                <h1>More from similar developer</h1>
+            </div>
+            <div class="navs">
+                <div class="prev" @click="goToPrevSlide()">
+                    <img :src="baseUrl + '/images/slide-prev.svg'" alt="">
+                </div>
+                <div class="next" @click="goToNextSlide()">
+                    <img :src="baseUrl + '/images/slide-next.svg'" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="swiper listings-swiper" ref="swiperElt" data-aos="fade">
+            <div v-if="apartments.length > 0" class="swiper-wrapper">
+                <div v-for="(offplan, i) in apartments" :key="i" class="swiper-slide">
+                    <div class="offplan" data-aos="fade-up">
+                        <div class="image">
+                            <template
+                                v-if="offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] != ''">
+                                <img class="img" :src="offplan.attrs.photos.split(',')[0]" alt="">
+                            </template>
+                            <template v-else>
+                                <img class="img" :src="offplan.attrs.images[0].image.url" alt="">
+                            </template>
+                        </div>
+                        <div class="content">
+                            <div class="white-area">
+                                <img :src="offplan.attrs.developerLogo.url" alt="">
+                            </div>
+                            <div class="cont">
+                                <h3>{{ offplan.local.title }}</h3>
+                                <p>{{ nl2br(offplan.local.excerpt) }}</p>
+                            </div>
+                        </div>
+                        <div class="feet">
+                            <div class="price">
+                                <a :href="offplan.url">Read More
+                                    <div class="arrow"></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

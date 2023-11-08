@@ -36,7 +36,6 @@ onMounted(() => {
     // lottiePlayer.play();
 });
 </script>
-  
 <style scoped lang="scss"></style>
 <template>
     <div class="lottie">

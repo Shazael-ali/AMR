@@ -215,6 +215,38 @@ class CmsController extends Controller
         return  $query->all();
     }
 
+
+    public function actionSimilarOffplans($page = 1, $pageSize = 8)
+    {
+        $developer = post('developer');
+        $listing = post('listing');
+        $limit = $pageSize;
+        $offset = ($page - 1) * $pageSize;
+        $offplanRef = Setting::reference("cms.categories.listings.off-plans");
+        $offplan = Category::findOne($offplanRef->value)->id ?? 0;
+
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->where([
+                'content.type' => 'listings',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value,
+                'JSON_EXTRACT(content.attrs, \'$.developer\')' => $developer
+            ])->andWhere(['<>', 'content.id', $listing]);
+
+        if ($offplan) {
+            $alias = 'cat_' . $offplan;
+            $query->innerJoin('content_category ' . $alias, 'content.id = ' . $alias . '.content_id');
+            $query->andWhere([$alias . '.category_id' => $offplan]);
+        }
+
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+
+        $query->offset($offset)->limit($limit);
+        return  $query->all();
+    }
+
     public function actionServices($id)
     {
 

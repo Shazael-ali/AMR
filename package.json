@@ -39,6 +39,7 @@
     "@lottiefiles/lottie-player": "^1.7.1",
     "@mdi/js": "^7.2.96",
     "@popperjs/core": "^2.11.8",
+    "@vue-macros/volar": "^0.17.2",
     "aos": "^2.3.4",
     "bootstrap": "^5.3.1",
     "countup.js": "^2.6.0",

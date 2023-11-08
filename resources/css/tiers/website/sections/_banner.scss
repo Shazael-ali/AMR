@@ -1,5 +1,10 @@
 .amr-banner {
     position: relative;
+    height: 53rem;
+
+    .lg {
+        height: 100%;
+    }
 
     img {
         width: 100%;
@@ -37,7 +42,7 @@
     }
 
     &::before {
-        content: '';
+        content: "";
         z-index: 1;
         position: absolute;
         left: 0;
@@ -48,9 +53,7 @@
         display: block;
     }
 
-
     @include sm() {
-
         .container {
             .cont {
                 width: 100%;
