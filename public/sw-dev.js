@@ -276,6 +276,15 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/phone.svg",
     "revision": "32fffebe9018d30d476a06cdc48b78cd"
   }, {
+    "url": "images/platform-1.svg",
+    "revision": "9ac64a6ea22ea55202ceb1216c7cf736"
+  }, {
+    "url": "images/platform-2.svg",
+    "revision": "16c4c6457895fbef5bbc388b59882312"
+  }, {
+    "url": "images/platform-3.svg",
+    "revision": "27f263ee7af5ca1f245b6cd85e5c7f22"
+  }, {
     "url": "images/polygon.png",
     "revision": "2e2c7c2693eea868389a2660cd97096e"
   }, {

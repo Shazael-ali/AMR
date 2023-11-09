@@ -52,7 +52,7 @@ $floorPlans = $setting->repeater("floorPlans");
 $content->col1()->field("floorPlans")->label("Floor Plans ( OFF-PLAN )")->type("repeater")->defaultValue([])->prop("layout", [
     [
         $floorPlans->field("name")->label("Name")->type("string")->toArray()
-    ] , 
+    ],
     [
         $floorPlans->field("planImages")->label("Plan Images")->type("string")->toArray()
     ]
@@ -63,7 +63,7 @@ $floorPlans = $setting->repeater("floorPlans");
 $content->col2()->field("paymentPlans")->label("Payment Plans (OFF_PLAN)")->type("repeater")->defaultValue([])->prop("layout", [
     [
         $floorPlans->field("payment")->label("Payment")->type("string")->toArray()
-    ] 
+    ]
 ]);
 $content->col3()->field('handoverTime')->label('Handover Time (OFF_PLAN)')->type('string');
 $content->col3()->field('totalUnits')->label('Total Units (OFF_PLAN)')->type('string');
@@ -75,5 +75,9 @@ $content->col2()->field('bedroomMin')->label('Bedroom Min (OFF_PLAN)')->type('st
 $content->col2()->field('bedroomMax')->label('Medroom Max (OFF_PLAN)')->type('string');
 $content->col3()->field('serviceCharge')->label('Service Charge (OFF_PLAN)')->type('string');
 $content->col3()->field('bannerImage')->label('Banner Image (OFF_PLAN + optional)')->type('image')->prop("accept", ['image/jpeg']);
+
+$content->col2()->field('link1')->label('First link')->type('string');
+$content->col2()->field('link2')->label('Second link')->type('string');
+$content->col2()->field('link3')->label('third link')->type('string');
 
 return $content();

@@ -38,6 +38,11 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
             body?.classList.add('reload');
         });
 
+        // if (body?.classList.contains('route-default-index')) {
+        //     const header = document.querySelector('.header-wrapper');
+
+        // }
+
         // Wait for the DOM to be fully loaded
         // Get a reference to the 'apply-button' and 'career-form-section'
         const applyButton = document.querySelector(".apply-button") as HTMLElement;

@@ -104,6 +104,7 @@
                         width: 30%;
                         display: flex;
                         flex-direction: column;
+                        margin: auto;
 
                         .logo {
                             width: 100%;
@@ -307,15 +308,20 @@
             }
 
             .second-row {
-                padding-bottom: 3.5rem;
                 display: flex;
                 justify-content: space-between;
                 margin-top: 4.5rem;
+                padding: 0 5% 3.5rem;
 
                 p {
                     width: fit-content;
                     font-size: 1.8rem;
                     color: $gray-font-2;
+                }
+
+                @include md() {
+                    padding: unset;
+                    padding-bottom: 3.5rem;
                 }
 
                 @include sm() {

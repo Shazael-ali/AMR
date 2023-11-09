@@ -169,6 +169,9 @@
 		</div>
 	</div>
 </section>
+<section class="map-section">
+	<iframe width="450" height="250" frameborder="0" style="border:0" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}" allowfullscreen></iframe>
+</section>
 <section class="similar-developers">
 	<div class="container">
 		{{ 'SimilarOffplans' | vue({developer:model.attrs.developer,listing:model.id}) }}

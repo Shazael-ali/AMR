@@ -13,16 +13,18 @@
         filter: blur(4px);
     }
 
+
     .container {
         .nav-wrapper {
             // min-height: 60px;
             display: flex;
             flex-direction: row;
+            justify-content: space-between;
 
             .cnd-logo {
 
                 .logo {
-                    width: 170px;
+                    width: 190px;
 
                     img {
                         width: 100%;
@@ -46,7 +48,7 @@
 
             #nav {
                 display: flex;
-                margin-left: auto;
+                // margin-left: auto;
 
                 .header-menu {
                     margin: auto 0;
@@ -186,7 +188,7 @@
 
             .actions {
                 display: flex;
-                margin: auto 0 auto 3rem;
+                margin: auto 0;
                 align-items: center;
 
                 a {
@@ -341,5 +343,11 @@
 .route-default-index {
     .header-wrapper {
         background-color: $light-blue;
+        transition: .5s;
+
+        &.transparent {
+            background-color: hsla(199, 38%, 89%, 0.651);
+            backdrop-filter: blur(3px);
+        }
     }
 }
