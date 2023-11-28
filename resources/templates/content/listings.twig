@@ -212,7 +212,7 @@
   loading="lazy"
   allowfullscreen
   referrerpolicy="no-referrer-when-downgrade"
-  src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center=-33.8569,151.2152&zoom=18&maptype=satellite">
+  src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{ model.attrs.location|split(',')|reverse|join(',')}}&zoom=18&maptype=satellite">
 </iframe>
 
 
