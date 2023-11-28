@@ -204,7 +204,22 @@
 		{{ 'website/Booking' | vue({property:model.id,client:client})}}
 	</div>
 </section>
+
+<iframe
+  width="600"
+  height="450"
+  style="border:0"
+  loading="lazy"
+  allowfullscreen
+  referrerpolicy="no-referrer-when-downgrade"
+  src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center=-33.8569,151.2152&zoom=18&maptype=satellite">
+</iframe>
+
+
 {{"website/ContactForm" | vue }}
 <section class="similar-properties">
 	{{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
 </section>
+
+
+{# AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc #}
