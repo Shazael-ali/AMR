@@ -142,7 +142,6 @@ const save = (model: Booking, done: () => void) => {
   });
 };
 
-
 </script>
 <template>
   <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings', 'client,property')" :keyName="'day'">

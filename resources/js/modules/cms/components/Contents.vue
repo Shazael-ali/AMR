@@ -294,7 +294,7 @@ fetchCategories();
     ('/contents',
       'local,locals,categories',
       { filter: { type: { like: realType }, ...(selectedCategory === 'all' ? {} : { cid: selectedCategory }) } })
-    ">
+  ">
     <template #before-search>
       <select class="select-category" v-model="selectedCategory" @change="refresh()">
         <option value="all">All</option>

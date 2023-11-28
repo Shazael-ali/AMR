@@ -37,11 +37,28 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
             body?.classList.remove('loaded');
             body?.classList.add('reload');
         });
+        const header = document.querySelector('.header-wrapper') as HTMLElement;
 
-        // if (body?.classList.contains('route-default-index')) {
-        //     const header = document.querySelector('.header-wrapper');
+        if (body?.classList.contains('route-default-index')) {
+            window.addEventListener('scroll', handleScroll);
 
-        // }
+        }
+
+        function handleScroll() {
+            const banner = document.querySelector('.home-banner') as HTMLElement;
+
+            const headerHeight = header.offsetHeight;
+            const bannerHeight = banner.offsetHeight;
+            const headerOffsetTop = header.offsetTop;
+            console.log(headerHeight);
+            console.log(headerOffsetTop);
+
+            if (headerOffsetTop >= headerHeight && headerOffsetTop < headerHeight + bannerHeight) {
+                header.classList.add('transparent');
+            } else {
+                header.classList.remove('transparent');
+            }
+        }
 
         // Wait for the DOM to be fully loaded
         // Get a reference to the 'apply-button' and 'career-form-section'

@@ -42,7 +42,7 @@ const selectDay = (day: Day, active: number) => {
 
         api().get(`/available-times?day=${selectedDay.value}`).then(({ data }: any) => {
             if (!data || data.length == 0) {
-                availableTimes.value=[]
+                availableTimes.value = []
                 warningToast('No times Available')
             } else {
                 availableTimes.value = data.map(apiItem => {
@@ -62,14 +62,14 @@ const selectDay = (day: Day, active: number) => {
     }
 }
 
-const setType=(newType : string)=>{
-    type.value=newType;
+const setType = (newType: string) => {
+    type.value = newType;
 }
 
 const submit = () => {
     btnElt.value.start()
     let selectedTime = timeInput.value.value
-    api().post(`/schedule-view`, { client: client, property: property, booking: selectedTime,type:type.value }).then(({ data }: any) => {
+    api().post(`/schedule-view`, { client: client, property: property, booking: selectedTime, type: type.value }).then(({ data }: any) => {
         if (data) {
             successToast(`View Scheduled Successfuly`)
         } else {
@@ -127,15 +127,15 @@ onMounted(() => {
 </script>
 <style scoped lang="scss"></style>
 <template>
-    <div class="types">
-        <div class="type" :class="{ 'active': type == 'on-site' }" @click="setType('on-site')"  data-aos="fade-right"> 
+    <div class="types" data-aos="fade">
+        <div :class="{ 'type': true, 'active': type == 'on-site' }" @click="setType('on-site')">
             <p>On Site</p>
         </div>
-        <div class="type" :class="{ 'active': type == 'video-call' }" @click="setType('video-call')"  data-aos="fade-left">
+        <div :class="{ 'type': true, 'active': type == 'video-call' }" @click="setType('video-call')">
             <p>Video Call</p>
         </div>
     </div>
-    <div class="days"  data-aos="fade">
+    <div class="days" data-aos="fade">
         <div class="arrow" @click="goToPrevSlide()"></div>
         <div ref="swiperElt" class="swiper days-swiper">
             <div class="swiper-wrapper">
@@ -165,5 +165,4 @@ onMounted(() => {
         </div>
         <Button class="submit" ref="btnElt" @click="submit">Submit</Button>
     </div>
-    
 </template>
