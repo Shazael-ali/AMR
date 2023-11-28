@@ -231,6 +231,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/insight-3.jpg",
     "revision": "3b11519c272562487e618e7294de9d08"
   }, {
+    "url": "images/loader-logo.svg",
+    "revision": "feb283f6bc39ac6299295d44ac37e518"
+  }, {
     "url": "images/login-bg-min.jpg",
     "revision": "3f554666fe7b480ef38ff202d1a2a328"
   }, {

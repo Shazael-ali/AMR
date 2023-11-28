@@ -163,6 +163,14 @@ html {
 
         .toast {
             font-size: 2rem;
+
+            .toast-header {
+                border-bottom: 0;
+            }
+
+            .progress {
+                display: none;
+            }
         }
 
     }

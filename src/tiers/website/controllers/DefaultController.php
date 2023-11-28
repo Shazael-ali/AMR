@@ -272,7 +272,12 @@ class DefaultController extends Controller
 
     public function actionMortageCalculator()
     {
-        return $this->render("mortage-calculator.twig");
+        if (isset($_GET['price'])) {
+            $price = get('price');
+        } else {
+            $price = 5000000;
+        }
+        return $this->render("mortage-calculator.twig", ['price' => $price]);
     }
 
 

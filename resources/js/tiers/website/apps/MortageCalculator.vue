@@ -6,6 +6,16 @@ import { CalculatorForm } from '@/forms/calculator';
 import { Model } from '@/modules/form/lib/model';
 import RangeInput from '@/modules/form/components/RangeInput.vue';
 
+
+type Props = {
+    price: number;
+}
+
+const {
+    price = 5000000
+} = defineProps<Props>();
+
+
 const [model, newModel, destroyModel] = createModel(CalculatorForm)
 
 const monthlyRepaymentStr = ref<string>('20,240')
@@ -13,7 +23,7 @@ const monthlyRepaymentStr = ref<string>('20,240')
 // const payementsInMonth = ref<number>(0)
 // const payementPerMonth = ref<number>(0)
 // const sumOfPayment = ref<number>(0)
-// const interestCost = ref<number>(0)
+const interestRateValue = ref<number>(0.036)
 const downPaymentStr = ref<string>('AED 1,000,000 (20% min)')
 const loanDurationStr = ref<string>('25 Years (max)')
 
@@ -45,27 +55,33 @@ const updateLoanDuration = () => {
     } else {
         loanDurationStr.value = loanDuration + " Years (max)"
     }
-    console.log('years', model.value?.loanDuration.value);
     updateMonthlyRepayment()
 }
 
 const incrementInterest = () => {
     model.value?.interestRate.update(roundAndTrim(Number(model.value?.interestRate.value + 1), 3))
-    updateMonthlyRepayment()
+    updateInterestRate()
 }
 
 const decrementInterest = () => {
     if (Number(model.value?.interestRate.value) > 0.9) {
         model.value?.interestRate.update(roundAndTrim(Number(model.value?.interestRate.value - 1), 3))
-        updateMonthlyRepayment()
+        updateInterestRate()
     }
+}
+
+const updateInterestRate = () => {
+    const data = model.value;
+    interestRateValue.value = data?.interestRate.value / 100
+    updateMonthlyRepayment()
 }
 
 const updateMonthlyRepayment = () => {
     const data = model.value;
+    console.log(interestRateValue.value);
 
     let Pv = parseFloat(data?.propertyPrice.value.replace(/,/g, '')) - (data?.downPayment.value * parseFloat(data?.propertyPrice.value.replace(/,/g, '')) / 100) //Present Value (starting value of the loan)
-    let R = data?.interestRate.value / 12  //Periodic Interest Rate = APR/number of interest periods per year
+    let R = interestRateValue.value / 12  //Periodic Interest Rate = APR/number of interest periods per year
     let n = 12 * data?.loanDuration.value //Total number of interest periods (interest periods per year * number of years)
     let monthlyRepayment: number;
     monthlyRepayment = Math.round((Pv * R) / (1 - Math.pow((1 + R), (- n))))
@@ -85,9 +101,10 @@ function numberWithCommas(number: number) {
     return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
-newModel()
+newModel({ propertyPrice: numberWithCommas(price) })
 
 onMounted(() => {
+    updatePrice()
     const input = document.getElementById('interest-input') as HTMLInputElement
     input.focus()
     input.blur()
@@ -95,7 +112,7 @@ onMounted(() => {
 
 </script>
 <template>
-    <div v-if="model" class="calculator"  data-aos="zoom-in">
+    <div v-if="model" class="calculator" data-aos="zoom-in">
         <div class="input-line number">
             <p>Property Price</p>
             <StringInput @update="updatePrice" type='text' noLabel :field="model?.propertyPrice"
@@ -115,7 +132,7 @@ onMounted(() => {
         <div class="input-line number">
             <p>Interest Rate</p>
             <div class="interest">
-                <StringInput id="interest-input" @update="updateMonthlyRepayment" type='number' noLabel
+                <StringInput id="interest-input" @update="updateInterestRate" type='number' noLabel
                     :field="model?.interestRate" :placeholder="model.interestRate.label" class="interest-rate">
                 </StringInput>
                 <div class="arrows">

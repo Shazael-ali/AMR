@@ -183,7 +183,7 @@
 							</a>
 						</div>
 					</div>
-					<a href="{{ '/mortage-calculator' | url}}" class="mortage">
+					<a href="{{ '/mortage-calculator' | url({price:model.attrs.price})}}" class="mortage">
 						<div class="cont">
 							<p>You can mortgage this property</p>
 							<h6>Start calculating</h6>

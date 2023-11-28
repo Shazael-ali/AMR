@@ -18,7 +18,7 @@ export class CalculatorForm extends Model {
     }
 
     get interestRate(): Field {
-        return this.field("interestRate", "Interest Rate", this.initData?.interestRate ?? 0.036)
+        return this.field("interestRate", "Interest Rate", this.initData?.interestRate ?? 3.6)
     }
 
     get rules(): any[] {
