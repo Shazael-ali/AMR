@@ -48,6 +48,7 @@ return [
 
     // Statistics
     'GET statistic' => '/statistic/numbers',
+    'GET statistic/bookings' => '/statistic/bookings',
 
     // friendly url
     'GET friendlyUrl' => '/friendly-url/index',

@@ -122,9 +122,12 @@ class Pixxi extends Component
                         'agentAvatar' => [
                             'url' => $agent['avatar']
                         ],
-                        'photos' => implode(',', $photos),
                         'developer' => $developer
                     ];
+
+                    if ($photos) {
+                        $attrs['photos'] = implode(',', $photos);
+                    }
 
                     if ($listingType == 'SELL') {
                         $attrs['completionStatus'] = $options['completionStatus'];
@@ -243,7 +246,9 @@ class Pixxi extends Component
                     $attrs['agentAvatar'] = [
                         'url' => $agent['avatar']
                     ];
-                    $attrs['photos'] = implode(',', $photos);
+                    if ($photos) {
+                        $attrs['photos'] = implode(',', $photos);
+                    }
                     $attrs['developer'] = $developer;
 
                     // Add specific options foreach of sell and rent listings
@@ -265,7 +270,7 @@ class Pixxi extends Component
                         $attrs['buildYear'] = $options['buildYear'];
                     } elseif ($listingType == 'NEW') {
                         $dateTime = new DateTime($options['handoverTime']);
-                        $attrs['handoverTime']  = $dateTime->format("M, Y");                        
+                        $attrs['handoverTime']  = $dateTime->format("M, Y");
                         $attrs['totalUnits'] = $options['totalUnits'];
                         $attrs['maxSize'] = $options['maxSize'];
                         $attrs['minSize'] = $options['minSize'];

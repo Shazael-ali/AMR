@@ -8,7 +8,10 @@ type NumberItem = {
   count: number;
 };
 
-const numbers = ref<null |any>(null);
+const numbers = ref<null | any>(null);
+const bookings = ref<null | any>(null);
+
+
 
 const fetchNumbers = () => {
   api()
@@ -18,6 +21,16 @@ const fetchNumbers = () => {
     });
 };
 
+const fetchBookings = () => {
+  api()
+    .get("/statistic/bookings")
+    .then(({ data }: any) => {
+      bookings.value = data;
+
+    });
+};
+
+fetchBookings()
 fetchNumbers();
 </script>
 <template>
@@ -27,6 +40,15 @@ fetchNumbers();
         <div class="item" :data-name="item.name">
           <div class="name">{{ JSON.parse(item).name }}</div>
           <div class="count">{{ JSON.parse(item).count }}</div>
+        </div>
+      </template>
+    </div>
+    <h1 style="margin: 10px 0;">Bookings:</h1>
+    <div class="bookings">
+      <template v-for="(count, status) in bookings" :key="status">
+        <div class="item" :data-name="status">
+          <div class="name">{{ status }}</div>
+          <div class="count">{{ count }}</div>
         </div>
       </template>
     </div>
@@ -40,7 +62,8 @@ fetchNumbers();
 .dashboard {
   position: relative;
 
-  .numbers {
+  .numbers,
+  .bookings {
     $gap: 20px;
     $columns: 5;
     position: relative;
@@ -99,7 +122,9 @@ fetchNumbers();
   }
 
   &.dark {
-    .numbers {
+
+    .numbers,
+    .bookings {
       .item {
         background: rgba($white, 0.16);
         border: 1px solid rgba($white, 0.35);

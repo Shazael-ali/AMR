@@ -6,6 +6,7 @@ use app\components\inherits\rest\SController;
 use app\enums\ContentStatus;
 use app\enums\UserStatus;
 use app\enums\UserType;
+use app\models\Booking;
 use app\models\Content;
 use app\models\User;
 use yii\helpers\Inflector;
@@ -41,6 +42,22 @@ class StatisticController extends SController
             {$from}
         SQL;
         return db()->createCommand($sql)->queryOne();
+    }
+
+    public function actionBookings()
+    {
+        $bookingCounts = Booking::find()
+            ->select(['status', 'COUNT(*) as count'])
+            ->groupBy('status')
+            ->asArray()
+            ->all();
+
+        $result = [];
+        foreach ($bookingCounts as $count) {
+            $result[$count['status']] = $count['count'];
+        }
+
+        return $this->asJson($result);
     }
 
     private function admins()
