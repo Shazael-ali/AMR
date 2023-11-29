@@ -50,8 +50,6 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
             const headerHeight = header.offsetHeight;
             const bannerHeight = banner.offsetHeight;
             const headerOffsetTop = header.offsetTop;
-            console.log(headerHeight);
-            console.log(headerOffsetTop);
 
             if (headerOffsetTop >= headerHeight && headerOffsetTop < headerHeight + bannerHeight) {
                 header.classList.add('transparent');

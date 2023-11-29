@@ -10,6 +10,10 @@ class BookingController extends Controller
 {
     public function actionGenerateSchedule()
     {
+        //Delete not used old bookings
+
+
+        //create new schedule
         $currentYear = date('Y');
         $currentMonth = date('m');
         $numberOfDays = cal_days_in_month(CAL_GREGORIAN, $currentMonth, $currentYear);

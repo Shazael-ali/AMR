@@ -85,7 +85,9 @@ const loadMore = () => {
 
 const initSwipers = () => {
     listings.value.forEach(listing => {
-        create('#swiper-' + listing.id)
+        if (listing.attrs.photos != null || listing.attrs.images) {
+            create('#swiper-' + listing.id)
+        }
     });
 }
 onMounted(() => {
@@ -158,7 +160,7 @@ newModel({ listingType: props.activeCategory.category_id })
                         <div class="cont">
                             <div class="swiper-area">
                                 <div :id="'swiper-' + listing.id" class="swiper listings-swiper">
-                                    <div v-if="listing.attrs.photos && listing.attrs.photos.split(',').length > 0 || listing.attrs.images.length > 0"
+                                    <div v-if="listing.attrs.photos != null && listing.attrs.photos.split(',').length > 0 || listing.attrs.images && listing.attrs.images.length > 0"
                                         class="swiper-wrapper">
                                         <template v-for="(photo, i) in listing.attrs.photos.split(',')" :key="i">
                                             <div v-if="photo != ''" class="swiper-slide">
@@ -183,7 +185,7 @@ newModel({ listingType: props.activeCategory.category_id })
                                     <img :src="baseUrl + '/images/media.svg'" alt="">
                                     <span>
                                         <template
-                                            v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0 && listing.attrs.photos.split(',').length > 0 && listing.attrs.photos.split(',')[0] != ''">
+                                            v-if="listing.attrs.images && listing.attrs.photos != null && listing.attrs.images[0].image.url && listing.attrs.images.length > 0 && listing.attrs.photos.split(',').length > 0 && listing.attrs.photos.split(',')[0] != ''">
                                             {{ listing.attrs.images.length + listing.attrs.photos.split(',').length }}
                                         </template>
                                         <template
@@ -191,7 +193,7 @@ newModel({ listingType: props.activeCategory.category_id })
                                             {{ listing.attrs.images.length }}
                                         </template>
                                         <template
-                                            v-if="(!listing.attrs.images || !listing.attrs.images[0].image.url || listing.attrs.images.length == 0) && listing.attrs.photos.split(',').length > 0">
+                                            v-if="listing.attrs.photos != null && (!listing.attrs.images || !listing.attrs.images[0].image.url || listing.attrs.images.length == 0) && listing.attrs.photos.split(',').length > 0">
                                             {{ listing.attrs.photos.split(',').length }}
                                         </template>
                                     </span>

@@ -127,6 +127,8 @@ class Pixxi extends Component
 
                     if ($photos) {
                         $attrs['photos'] = implode(',', $photos);
+                    } else {
+                        $attrs['photos'] = null;
                     }
 
                     if ($listingType == 'SELL') {
@@ -248,6 +250,8 @@ class Pixxi extends Component
                     ];
                     if ($photos) {
                         $attrs['photos'] = implode(',', $photos);
+                    } else {
+                        $attrs['photos'] = null;
                     }
                     $attrs['developer'] = $developer;
 

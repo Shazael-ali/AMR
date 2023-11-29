@@ -91,7 +91,7 @@ const create = () => {
 }
 </style>
 <template>
-    <div class="head"  data-aos="fade">
+    <div class="head" data-aos="fade">
         <div class="title">
             <h1>{{ props.default.attrs.listings_title }}</h1>
         </div>
@@ -111,11 +111,13 @@ const create = () => {
                 <div class="apartment">
                     <div class="image">
                         <template
-                            v-if="apartment.attrs.photos.split(',').length > 0 && apartment.attrs.photos.split(',')[0] != ''">
+                            v-if="apartment.attrs.photos != null && apartment.attrs.photos.split(',').length > 0 && apartment.attrs.photos.split(',')[0] != ''">
                             <img class="img" :src="apartment.attrs.photos.split(',')[0]" alt="">
                         </template>
                         <template v-else>
-                            <img class="img" :src="apartment.attrs.images[0].image.url" alt="">
+                            <template v-if="apartment.attrs.images">
+                                <img class="img" :src="apartment.attrs.images[0].image.url" alt="">
+                            </template>
                         </template>
                         <div class="purpose">
                             <p>{{ apartment.listingType.toLowerCase() }}</p>
