@@ -315,6 +315,12 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/stats.svg",
     "revision": "67f0ac2c687d9c795e534913d5af2889"
   }, {
+    "url": "images/swiper-next.svg",
+    "revision": "32a0c388d9a7651668b50eef03797034"
+  }, {
+    "url": "images/swiper-prev.svg",
+    "revision": "fbd37c38ac9e11cda9af0efa4607eaa0"
+  }, {
     "url": "images/team-1.jpg",
     "revision": "10752f77c35491012baf125d061e4fb8"
   }, {

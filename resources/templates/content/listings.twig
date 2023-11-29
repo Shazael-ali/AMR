@@ -101,15 +101,20 @@
 			<div class="col col-12 col-md-8">
 				<div class="listing">
 					{% if model.listingType == 'SELL' %}
-						<h2>AED
+						{% if model.attrs.priceType and model.attrs.priceType != ''  %}
+							<h2>AED
+								{{ model.attrs.price | number_format }}
+								/
+								{{ model.attrs.priceType }}</h2>
+						{% else %}
 							{{ model.attrs.price | number_format }}
-							/ Year</h4>
+						{% endif %}
 					{% endif %}
 					{% if model.listingType == 'RENT' %}
 						<h2>AED
 							{{ model.attrs.price | number_format }}
 							/
-							{{ model.attrs.priceType }}</h4>
+							{{ model.attrs.priceType }}</h2>
 					{% endif %}
 					<h1>{{model.local.title | nl2br}}</h1>
 					<div class="property-details">
@@ -205,15 +210,7 @@
 	</div>
 </section>
 
-<iframe
-  width="600"
-  height="450"
-  style="border:0"
-  loading="lazy"
-  allowfullscreen
-  referrerpolicy="no-referrer-when-downgrade"
-  src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}&zoom=18&maptype=map">
-</iframe>
+<iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}&zoom=18&maptype=map"></iframe>
 
 
 {{"website/ContactForm" | vue }}

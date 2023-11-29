@@ -2,7 +2,7 @@
 import { createModel } from '@/modules/form/hooks/model';
 import { ListingsFilter } from '@/forms/listings-filter';
 import { ref, onMounted, nextTick, Teleport } from 'vue';
-import Swiper, { Pagination } from 'swiper';
+import Swiper, { Navigation, Pagination } from 'swiper';
 import { api } from '@/lib/api';
 import { numberWithCommas } from '@/lib/helper/numbers';
 import SelectInput from '@/modules/form/components/SelectInput.vue';
@@ -48,7 +48,7 @@ const displayAsGrid = () => {
 
 const create = (target: string) => {
     new Swiper(target, {
-        modules: [Pagination],
+        modules: [Pagination, Navigation],
         slidesPerGroup: 1,
         speed: 500,
         spaceBetween: 0,
@@ -57,6 +57,10 @@ const create = (target: string) => {
             el: target + '-pagination',
             type: 'bullets',
             clickable: true,
+        },
+        navigation: {
+            nextEl: target + ' .swiper-button-next',
+            prevEl: target + ' .swiper-button-prev',
         },
     });
 }
@@ -176,6 +180,8 @@ newModel({ listingType: props.activeCategory.category_id })
                                         </template>
                                     </div>
                                     <div :id="'swiper-' + listing.id + '-pagination'" class="swiper-pagination"></div>
+                                    <div class="swiper-button-next"></div>
+                                    <div class="swiper-button-prev"></div>
                                 </div>
                                 <div class="purpose">
                                     <p>{{ listing.listingType.toLowerCase() }}</p>
@@ -227,7 +233,13 @@ newModel({ listingType: props.activeCategory.category_id })
                                     <p>{{ listing.attrs.bedRooms }} bedrooms apartment {{
                                         numberWithCommas(listing.attrs.size) }} sqft</p>
                                     <template v-if="listing.listingType == 'SELL'">
-                                        <h4>AED {{ numberWithCommas(listing.attrs.price) }} / Year</h4>
+                                        <template v-if="listing.attrs.priceType && listing.attrs.priceType != ''">
+                                            <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{ listing.attrs.priceType
+                                            }}</h4>
+                                        </template>
+                                        <template v-else>
+                                            <h4>AED {{ numberWithCommas(listing.attrs.price) }}</h4>
+                                        </template>
                                     </template>
                                     <template v-else>
                                         <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{ listing.attrs.priceType

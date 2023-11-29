@@ -303,6 +303,45 @@
                                             }
 
                                         }
+
+                                        .swiper-button-next,
+                                        .swiper-button-prev {
+                                            position: absolute;
+                                            top: 50%;
+                                            width: 20px;
+                                            height: 25px;
+                                            z-index: 1;
+                                            transform: translateY(-50%);
+                                            cursor: pointer;
+
+                                            &::before {
+                                                content: '';
+                                                width: 100%;
+                                                height: 100%;
+                                                display: block;
+                                            }
+
+                                        }
+
+                                        .swiper-button-next {
+                                            right: 5%;
+
+                                            &::before {
+                                                background: url("#{$imagesPath}/swiper-next.svg") no-repeat center;
+                                                background-position: center;
+                                                background-size: contain;
+                                            }
+                                        }
+
+                                        .swiper-button-prev {
+                                            left: 5%;
+
+                                            &::before {
+                                                background: url("#{$imagesPath}/swiper-prev.svg") no-repeat center;
+                                                background-position: center;
+                                                background-size: contain;
+                                            }
+                                        }
                                     }
 
                                     .purpose {

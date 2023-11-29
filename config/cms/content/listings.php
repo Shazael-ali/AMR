@@ -26,7 +26,7 @@ $content->col3()->field('acCharge')->label('Ac Charge (SELL)')->type('string');
 
 // $content->col1()->field('hasMortgage')->label('Has Mortgage (SELL)')->type('hidden');
 $content->col1()->field('cheques')->label('Cheques (RENT)')->type('string');
-$content->col2()->field('priceType')->label('Price Type (RENT)')->type('string');
+$content->col2()->field('priceType')->label('Price Type (RENT) and optional for SEll')->type('string');
 $content->col3()->field('deposit')->label('Deposit (RENT)')->type('string');
 
 $content->col1()->field('occupancy')->label('Occupancy (Availability Status)')->type('string');

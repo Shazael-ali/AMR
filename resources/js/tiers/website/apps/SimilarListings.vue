@@ -134,7 +134,6 @@ const create = () => {
                                 </svg>
                             </div>
                         </div>
-
                         <div class="content">
                             <div class="white-area">
                                 <p class="type">{{ apartment.propertyType.toLowerCase() }}</p>
@@ -152,7 +151,13 @@ const create = () => {
                             </div>
                             <div class="price">
                                 <template v-if="apartment.listingType == 'SELL'">
-                                    <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / Year</h4>
+                                    <template v-if="apartment.attrs.priceType && apartment.attrs.priceType != ''">
+                                        <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / {{ apartment.attrs.priceType
+                                        }}</h4>
+                                    </template>
+                                    <template v-else>
+                                        <h4>AED {{ numberWithCommas(apartment.attrs.price) }}</h4>
+                                    </template>
                                 </template>
                                 <template v-else>
                                     <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / {{ apartment.attrs.priceType }}

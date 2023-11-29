@@ -150,10 +150,17 @@ const create = () => {
                         </div>
                         <div class="price">
                             <template v-if="apartment.listingType == 'SELL'">
-                                <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / Year</h4>
+                                <template v-if="apartment.attrs.priceType && apartment.attrs.priceType != ''">
+                                    <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / {{ apartment.attrs.priceType
+                                    }}</h4>
+                                </template>
+                                <template v-else>
+                                    <h4>AED {{ numberWithCommas(apartment.attrs.price) }}</h4>
+                                </template>
                             </template>
                             <template v-else>
-                                <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / {{ apartment.attrs.priceType }}</h4>
+                                <h4>AED {{ numberWithCommas(apartment.attrs.price) }} / {{ apartment.attrs.priceType
+                                }}</h4>
                             </template>
                             <a :href="apartment.url"></a>
                         </div>

@@ -4,6 +4,7 @@ namespace app\commands;
 
 use app\models\Booking;
 use yii\console\Controller;
+use yii\db\Expression;
 use yii\helpers\Console;
 
 class BookingController extends Controller
@@ -11,7 +12,17 @@ class BookingController extends Controller
     public function actionGenerateSchedule()
     {
         //Delete not used old bookings
+        $currentDateGMT = new \DateTime('now', new \DateTimeZone('GMT'));
+        $currentDateGMTString = $currentDateGMT->format('Y-m-d');
 
+        $oldBookings = Booking::find()
+            ->where(['<', 'day', $currentDateGMTString])
+            ->andWhere(['!=', 'day', new Expression('CURDATE()')])
+            ->andWhere(['not in', 'status', ['done', 'reserved']])
+            ->all();
+        foreach ($oldBookings as $value) {
+            $value->delete();
+        }
 
         //create new schedule
         $currentYear = date('Y');
