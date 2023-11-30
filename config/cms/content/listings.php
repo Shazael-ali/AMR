@@ -80,4 +80,6 @@ $content->col2()->field('link1')->label('First link')->type('string');
 $content->col2()->field('link2')->label('Second link')->type('string');
 $content->col2()->field('link3')->label('third link')->type('string');
 
+$content->col3()->field('brochure')->label('Brochure (OFF_PLAN)')->type('file')->prop("accept",  ['application/pdf']);
+
 return $content();

@@ -36,6 +36,7 @@
 		{{ 'website/InnerActions' | vue({wishlistItems:wishlistItems,listing:model})}}
 	</div>
 </section>
+
 <div class="gallery">
 	<div class="container">
 		<div class="row">
@@ -92,6 +93,8 @@
 					{% endif %}
 				</div>
 			</div>
+
+			{{"website/ClickyModal" | vue({listing:model})}}
 		</div>
 	</div>
 </div>
@@ -107,7 +110,7 @@
 								/
 								{{ model.attrs.priceType }}</h2>
 						{% else %}
-							{{ model.attrs.price | number_format }}
+							<h2>AED {{ model.attrs.price | number_format }}</h2>
 						{% endif %}
 					{% endif %}
 					{% if model.listingType == 'RENT' %}

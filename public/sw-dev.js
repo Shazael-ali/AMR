@@ -135,6 +135,12 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/brochure-image.png",
     "revision": "a4790eafcc8cc105d37be62ca628a029"
   }, {
+    "url": "images/btn-next.svg",
+    "revision": "694e96ae322cc7042dbb8e15cfb5b373"
+  }, {
+    "url": "images/btn-prev.svg",
+    "revision": "c2321a17e634ebd2ee0932b443110b34"
+  }, {
     "url": "images/calc.svg",
     "revision": "0058a6beed9ceb729c80ac9ac65c214c"
   }, {

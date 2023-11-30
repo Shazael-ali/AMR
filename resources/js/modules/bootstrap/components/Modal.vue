@@ -38,6 +38,7 @@ export type Props = {
   noHeader?: boolean;
   noFooter?: boolean;
   noClose?: boolean;
+  addClose?: boolean;
   controller?: any;
   closeText?: string;
   tag?: string;
@@ -55,6 +56,7 @@ const {
   noHeader = false,
   noFooter = false,
   noClose = false,
+  addClose = false,
   controller = null,
   closeText = "Close",
   tag = "div",
@@ -160,6 +162,9 @@ onUnmounted(() => {
           : {}),
       }">
         <div class="modal-content">
+          <div v-if="addClose">
+            <CloseButton data-bs-dismiss="modal" aria-label="Close" @click="dismiss" class="close-div" />
+          </div>
           <div v-if="!noHeader" class="modal-header">
             <slot name="title">
               <h5 class="modal-title" v-html="title"></h5>

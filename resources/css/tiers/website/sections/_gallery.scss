@@ -1,20 +1,41 @@
 .gallery {
     .container {
         .row {
+            position: relative;
+
+            #ClickyModal {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                z-index: 1;
+
+                .fit-row {
+                    width: 100%;
+                    height: 100%;
+                    cursor: pointer;
+                }
+
+            }
+
             .column {
                 height: 45rem;
+                position: relative;
+                z-index: 0;
 
                 .lg {
                     width: 97%;
                     height: 100%;
                     border-radius: 20px;
                     overflow: hidden;
-                    img{
+
+                    img {
                         width: 100%;
                         object-fit: cover;
                         height: 100%;
                     }
-                    
+
                 }
 
                 .row {
