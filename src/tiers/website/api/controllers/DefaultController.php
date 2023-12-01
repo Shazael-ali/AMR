@@ -14,7 +14,6 @@ class DefaultController extends Controller
         return preLogin('client');
     }
 
-
     public function actionSignup()
     {
         $data = post('data');
@@ -46,5 +45,20 @@ class DefaultController extends Controller
         }
 
         return 0;
+    }
+
+    public function actionChangePassword()
+    {
+        $data = post('data');
+        $user = User::findOne($data['client']);
+        $oldPass = $user->password_hash;
+        $user->setPassword($data['oldPassword']);
+
+        if ($oldPass == $user->password_hash) {
+            $user->setPassword($data['password']);
+            $user->save();
+        } else {
+            error('Incorrect old password');
+        }
     }
 }

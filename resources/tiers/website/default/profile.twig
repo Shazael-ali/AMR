@@ -1,30 +1,8 @@
 {{"Profile" | title}}
 
-<section class="user-profile">
-	<div class="container">
-		<h1>Hello
-			{{user.client.name}},</h1>
-		<nav>
-			<a class="nav-item active">
-				Profile
-			</a>
-			<a class="logout" href={{ '/default/logout' | url }}>
-				<p>Logout</p>
-			</a>
-		</nav>
-		<div class="content">
-			<div class="line">
-				<span>Name:</span>
-				<p>{{user.client.name}}</p>
-			</div>
-			<div class="line">
-				<span>Email:</span>
-				<p>{{user.username}}</p>
-			</div>
-			<div class="line">
-				<span>Phone Number:</span>
-				<p>{{user.client.phone}}</p>
-			</div>
-		</div>
-	</div>
-</section>
+{% if isAuth() %}
+	{% set wishlistItems = getWishlistItems(identity().id) %}
+{% else %}
+	{% set wishlistItems = [] %}
+{% endif %}
+{{ 'website/Profile' | vue({client:client,username:username,wishlistItems:wishlistItems,wishlistItemsModels:wishlistItemsModels}) }}

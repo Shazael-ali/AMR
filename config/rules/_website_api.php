@@ -3,6 +3,7 @@
 return [
     'login' => '/default/login',
     'signup' => '/default/signup',
+    'change-password' => '/default/change-password',
 
     // cms
     'GET contents/search' => '/cms/search',

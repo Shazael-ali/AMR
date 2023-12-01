@@ -40,7 +40,7 @@ onMounted(() => {
 <style scoped lang="scss"></style>
 <template>
     <div class="fit-row" @click="open"></div>
-    <Modal ref="modalElt" noHeader noFooter fullscreen addClose>
+    <Modal ref="modalElt" noHeader noFooter fullscreen addClose class="clickyOne">
         <div :id="'modal-swiper'" class="swiper listings-swiper">
             <div v-if="listing.attrs.photos != null && listing.attrs.photos.split(',').length > 0 || listing.attrs.images && listing.attrs.images.length > 0"
                 class="swiper-wrapper">

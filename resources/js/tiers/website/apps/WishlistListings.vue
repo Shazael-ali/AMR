@@ -54,6 +54,7 @@ const create = () => {
     });
 }
 onMounted(() => {
+
     create()
 })
 
@@ -86,7 +87,6 @@ const addToWishlist = (id: number, event) => {
         }
     });
 }
-
 </script>
 <style scoped lang="scss">
 .swiper {
@@ -110,8 +110,6 @@ const addToWishlist = (id: number, event) => {
 
             .cont {
                 display: flex;
-
-
             }
         }
     }

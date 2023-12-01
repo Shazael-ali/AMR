@@ -44,7 +44,6 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
 
         }
 
-
         if (body?.classList.contains('single-offplan')) {
             const galleryBtn = document.getElementById('offplan-modal-button') as HTMLElement
             const ClickyModal = document.querySelector('.fit-row') as HTMLElement
@@ -52,7 +51,6 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
             galleryBtn.addEventListener('click', () => {
                 ClickyModal.click()
             });
-
         }
 
         function handleScroll() {

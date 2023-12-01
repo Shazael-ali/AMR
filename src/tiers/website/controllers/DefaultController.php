@@ -67,14 +67,37 @@ class DefaultController extends Controller
         return $this->render('login.twig');
     }
 
-
     public function actionProfile()
     {
         if (!isAuth()) {
             return $this->redirect(['/default/index']);
         }
+
+        $wishlist = getWishlist(identity()->id);
+        $items = $wishlist->items;
+        $contents = [];
+        foreach ($items as $item) {
+            $contents[] = $item->content;
+        }
+
         $user = identity();
-        return $this->render('profile.twig', ['user' => $user]);
+        return $this->render('profile.twig', ['client' => $user->client, 'username' => $user->username, 'wishlistItemsModels' => $contents]);
+    }
+
+    public function actionWishlist()
+    {
+        if (!isAuth()) {
+            return $this->redirect(['/default/index']);
+        }
+
+        $wishlist = getWishlist(identity()->id);
+        $items = $wishlist->items;
+        $contents = [];
+        foreach ($items as $item) {
+            $contents[] = $item->content;
+        }
+
+        return $this->render("wishlist.twig", ['wishlistItemsModels' => $contents]);
     }
 
     public function actionLogout()
@@ -235,22 +258,6 @@ class DefaultController extends Controller
         $currentUrl = Url::to('', true);
 
         return $this->render("careers.twig", ['default' => $default, 'currentUrl' => $currentUrl]);
-    }
-
-    public function actionWishlist()
-    {
-        if (!isAuth()) {
-            return $this->redirect(['/default/index']);
-        }
-
-        $wishlist = getWishlist(identity()->id);
-        $items = $wishlist->items;
-        $contents = [];
-        foreach ($items as $item) {
-            $contents[] = $item->content;
-        }
-
-        return $this->render("wishlist.twig", ['wishlistItemsModels' => $contents]);
     }
 
     public function actionPropertyManagement()
