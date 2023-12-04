@@ -25,13 +25,15 @@ class WishlistController extends SController
                 $wishlistItem->wishlist_id = $wishlist->id;
                 $wishlistItem->content_id = $id;
                 $wishlistItem->status = 'active';
-            } elseif ($wishlistItem->status == 'active') {
-                $wishlistItem->status = 'disabled';
             } else {
-                $wishlistItem->status = 'active';
+                if ($wishlistItem->status == 'active') {
+                    $wishlistItem->status = 'disabled';
+                } else {
+                    $wishlistItem->status = 'active';
+                }
             }
             if (!$wishlistItem->save()) {
-                error('Error while adding item to wishlist');
+                return print_r($wishlistItem->errors);
             } else {
                 return $wishlistItem->status == 'active' ? 1 : 0;
             }
