@@ -173,5 +173,92 @@ html {
             }
         }
 
+        .confirm-modal {
+            .modal-dialog {
+                .modal-content {
+                    background-color: $white;
+                    padding: 4rem 5rem;
+                    border-radius: 20px;
+
+                    .modal-header {
+                        display: flex;
+                        border-bottom: 0;
+
+                        h5 {
+                            margin: auto;
+                            font-size: 3.5rem;
+                            font-weight: 700;
+                            color: $black;
+                            text-align: center;
+                        }
+
+                        button {
+                            display: none;
+                        }
+                    }
+
+                    .modal-body {
+                        display: flex;
+                        flex-direction: column;
+
+                        p {
+                            padding: 4rem 0;
+                            text-align: center;
+                            font-size: 2.8rem;
+                            color: $black;
+
+                        }
+                    }
+
+                    .modal-footer {
+                        border-top: none;
+                        display: flex;
+
+                        .d-flex {
+                            margin: auto;
+                            gap: 3rem !important;
+
+                            button {
+                                font-size: 2.5rem;
+                                font-weight: 500;
+                                color: $black;
+                                background-color: $white;
+                                text-align: center;
+                                padding: 1.5rem 0;
+                                border-radius: 15px;
+                                width: 22rem;
+
+                                svg {
+                                    display: none;
+                                }
+
+
+                                &:last-child {
+                                    color: $white;
+                                    background-color: $black;
+                                }
+
+                                @include xs() {
+                                    width: 18rem;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .modal-backdrop {
+            --bs-backdrop-opacity: unset;
+
+
+            &.show {
+                background-color: #d8e7ee63;
+                -webkit-backdrop-filter: blur(3px);
+                backdrop-filter: blur(3px);
+            }
+        }
+
+
     }
 }

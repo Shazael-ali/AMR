@@ -17,6 +17,9 @@ const createConfirm = (
       {
         title,
         closeText: noText,
+        class: 'confirm-modal',
+        center: true,
+        size: 'lg',
         onOpened: () => {
           document.querySelector(`#${id}`)?.addEventListener("click", () => {
             modal.close();
@@ -31,7 +34,7 @@ const createConfirm = (
         ...(message ? { default: () => h("p", {}, message) } : {}),
         buttons: () => [
           h(Button, { class: ["btn", "btn-primary"], id }, [
-            h(Icon, {path: mdiCheckBold, color: 'success'}, ''),
+            h(Icon, { path: mdiCheckBold, color: 'success' }, ''),
             yesText
           ]),
         ],

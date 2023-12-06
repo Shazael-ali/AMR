@@ -80,16 +80,6 @@
         }
     }
 
-    .modal-backdrop {
-        --bs-backdrop-opacity: unset;
-
-
-        &.show {
-            background-color: #d8e7ee63;
-            -webkit-backdrop-filter: blur(3px);
-            backdrop-filter: blur(3px);
-        }
-    }
 
 
     #Profile {
