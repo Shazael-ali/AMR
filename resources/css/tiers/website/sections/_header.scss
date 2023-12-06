@@ -1,6 +1,6 @@
 .header-wrapper {
     z-index: 3;
-    padding: 1.8rem 0;
+    // padding: 1.8rem 0;
     position: sticky;
     background-color: $white;
     top: 0;
@@ -13,7 +13,6 @@
         filter: blur(4px);
     }
 
-
     .container {
         .nav-wrapper {
             // min-height: 60px;
@@ -22,9 +21,11 @@
             justify-content: space-between;
 
             .cnd-logo {
+                display: flex;
 
                 .logo {
                     width: 190px;
+                    margin: auto;
 
                     img {
                         width: 100%;
@@ -60,7 +61,7 @@
 
                             .menu-item {
                                 &:not(.sub-menu-item) {
-                                    padding: 1.5rem 0;
+                                    padding: 3.3rem 0;
 
                                     &:has(.sub-menu) {
                                         a {
@@ -68,18 +69,18 @@
                                         }
                                     }
 
-                                    &::after {
-                                        content: '';
-                                        position: absolute;
-                                        top: 100%;
-                                        left: 0;
-                                        display: block;
-                                        width: 0%;
-                                        height: 2px;
-                                        background-color: $black;
-                                        transform: translateY(-100%);
-                                        transition: .5s;
-                                    }
+                                    // &::after {
+                                    //     content: '';
+                                    //     position: absolute;
+                                    //     top: 100%;
+                                    //     left: 0;
+                                    //     display: block;
+                                    //     width: 0%;
+                                    //     height: 2px;
+                                    //     background-color: $black;
+                                    //     transform: translateY(-100%);
+                                    //     transition: .5s;
+                                    // }
 
                                     &:not(:first-child) {
                                         margin-left: 5rem;
@@ -94,7 +95,7 @@
                             }
 
                             .menu-item {
-                                position: relative;
+                                // position: relative;
                                 margin: auto;
                                 transition: all 0.2s ease;
                                 border: none;
@@ -112,42 +113,38 @@
                                 }
 
                                 .sub-menu {
-                                    background-color: $light-blue;
-                                    padding: 1.6rem 2rem;
+                                    background-color: $white;
+                                    padding: 3rem 4rem !important;
                                     position: absolute;
                                     left: 0;
                                     top: 100%;
+                                    width: 100%;
                                     opacity: 0;
                                     transition: .5s;
                                     display: none;
+                                    border-top: 1px solid $gray;
 
                                     .sub-menu-item {
-                                        margin-right: 2.5rem;
-
                                         a {
                                             color: $black;
                                             display: flex;
                                             align-items: center;
-                                            font-weight: 700;
+                                            font-weight: 400;
                                             pointer-events: unset;
-                                            text-transform: uppercase;
+                                            text-transform: capitalize;
                                             white-space: nowrap;
 
-                                            &::after {
-                                                content: '';
-                                                position: relative;
-                                                display: block;
-                                                width: 1.8rem;
-                                                height: 1.8rem;
-                                                margin-left: 1.2rem;
-                                                background: url("#{$imagesPath}/arrow-menu.svg") no-repeat center;
-                                                background-position: center;
-                                                background-size: contain;
-                                            }
-                                        }
-
-                                        &:not(:first-child) {
-                                            margin-top: 1.8rem;
+                                            // &::after {
+                                            //     content: '';
+                                            //     position: relative;
+                                            //     display: block;
+                                            //     width: 1.8rem;
+                                            //     height: 1.8rem;
+                                            //     margin-left: 1.2rem;
+                                            //     background: url("#{$imagesPath}/arrow-menu.svg") no-repeat center;
+                                            //     background-position: center;
+                                            //     background-size: contain;
+                                            // }
                                         }
                                     }
                                 }
@@ -162,7 +159,7 @@
 
                                     .sub-menu {
                                         opacity: 1;
-                                        display: unset;
+                                        display: flex;
 
                                         @include inline-animation(.4s, alternate) {
                                             from {
@@ -345,9 +342,46 @@
         background-color: $light-blue;
         transition: .5s;
 
+        .container {
+            .nav-wrapper {
+                #nav {
+                    .header-menu {
+                        .container-menu {
+                            .parent-menu {
+                                .menu-item {
+                                    .sub-menu {
+                                        background-color: $light-blue;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         &.transparent {
             background-color: hsla(199, 38%, 89%, 0.651);
             backdrop-filter: blur(3px);
+
+            .container {
+                .nav-wrapper {
+                    #nav {
+                        .header-menu {
+                            .container-menu {
+                                .parent-menu {
+                                    .menu-item {
+                                        .sub-menu {
+                                            background-color: hsla(199, 38%, 89%, 0.651);
+                                            backdrop-filter: blur(3px);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

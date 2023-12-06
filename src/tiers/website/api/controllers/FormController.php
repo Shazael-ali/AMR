@@ -10,16 +10,16 @@ class FormController extends Controller
 
     public function beforeAction($action)
     {
-        if ($action->id === 'form') {
+        if ($action->id === 'contact') {
             error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_DEPRECATED);
         }
 
         return parent::beforeAction($action);
     }
-    public function actionForm()
+    public function actionContact()
     {
         $data = post('data');
-        $subject = 'Lavajet Website message';
+        $subject = post('subject');
         sendEmail(['yahya.a@codendot.com' => 'Yahya Al Omar'], $subject, 'contact-form', ['data' => $data]);
         return 'Done';
     }

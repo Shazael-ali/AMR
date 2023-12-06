@@ -10,6 +10,10 @@ return [
     //     'label' => 'Apartments',
     // ],
     [
+        'name' => 'services',
+        'label' => 'Services',
+    ],
+    [
         'name' => 'agents',
         'label' => 'Agents',
     ],

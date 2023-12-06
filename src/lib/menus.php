@@ -41,12 +41,19 @@ function navMenu()
             'sub' => []
         ],
     ];
+    // services sub menu
+    $array = [];
+    $services = Content::find()->where(['type' => 'services', 'status' => ContentStatus::ACTIVE->value])->all();
+    foreach ($services as $service) {
+        $array[] = ['label' => $service->local->title, 'url' => $service->url, 'sub' => []];
+    }
+    $menu[4]['sub'] = $array;
+
     return $menu;
 }
 
 function footer1()
 {
-
     $menu = [
         [
             'label' => 'Buy',
@@ -77,38 +84,20 @@ function footer2()
             'sub' => []
         ],
         [
-            'label' => 'Property Management',
-            'url' => Url::to(['/default/property-management'], true),
-            'sub' => []
-        ],
-        [
             'label' => 'List Your Property',
             'url' => Url::to(['/default/property-management'], true),
             'sub' => []
-        ],
-        [
-            'label' => 'Value Your Property',
-            'url' => '#',
-            'sub' => []
-        ],
-        [
-            'label' => 'Legal Services',
-            'url' => '#',
-            'sub' => []
-        ],
-        [
-            'label' => 'PR Services',
-            'url' => '#',
-            'sub' => []
-        ],
-        [
-            'label' => 'Interior Design',
-            'url' => '#',
-            'sub' => []
-        ],
+        ]
     ];
+    // services sub menu
+    $services = Content::find()->where(['type' => 'services', 'status' => ContentStatus::ACTIVE->value])->all();
+    foreach ($services as $service) {
+        $menu[] = ['label' => $service->local->title, 'url' => $service->url, 'sub' => []];
+    }
+
     return $menu;
 }
+
 function footer3()
 {
     $menu = [

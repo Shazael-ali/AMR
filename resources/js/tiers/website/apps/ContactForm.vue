@@ -10,6 +10,13 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
 import TextInput from '@/modules/form/components/TextInput.vue';
 import PhoneInput from '@/modules/phone/components/PhoneInput.vue';
 
+type Props = {
+    subject: string
+}
+const {
+    subject = 'AMR Website message'
+} = defineProps<Props>();
+
 const [model, newModel, destroyModel] = createModel(ContactForm)
 
 const buttonElt = ref<any>(null)
@@ -27,10 +34,9 @@ const languages: Item[] = [
 
 
 const send = () => {
-
     const data: any = model.value?.data
     buttonElt.value.start()
-    api().track().post("/contact-form", { 'data': data }).then((response: any) => {
+    api().track().post("/contact-form", { 'data': data, 'subject': subject }).then((response: any) => {
         successToast(
             `Your form has submitted successfuly`
         );
@@ -42,7 +48,7 @@ newModel()
 </script>
 <template>
     <section class="contact-form-section">
-        <div class="container"  data-aos="fade-up">
+        <div class="container" data-aos="fade-up">
             <p><b>Interested in our services?</b> Please contact us today</p>
             <div class="form-body">
                 <form @submit.prevent="send" v-if="model">

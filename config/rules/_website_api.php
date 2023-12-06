@@ -25,7 +25,7 @@ return [
     'GET available-times' => '/cms/available-times',
     'POST schedule-view' => '/cms/schedule-view',
     //form 
-    'POST send-form/' => '/form/form',
+    'POST contact-form/' => '/form/contact',
     'POST list-property/' => '/form/list-property',
 
     // media
