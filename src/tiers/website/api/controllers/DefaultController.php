@@ -51,14 +51,7 @@ class DefaultController extends Controller
     {
         $data = post('data');
         $user = User::findOne($data['client']);
-        $oldPass = $user->password_hash;
-        $user->setPassword($data['oldPassword']);
-
-        if ($oldPass == $user->password_hash) {
-            $user->setPassword($data['password']);
-            $user->save();
-        } else {
-            error('Incorrect old password');
-        }
+        $user->setPassword($data['password']);
+        $user->save();
     }
 }

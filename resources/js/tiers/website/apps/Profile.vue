@@ -12,18 +12,21 @@ import { mdiCheck } from "@mdi/js";
 import Button from '@/modules/bootstrap/components/Button.vue';
 import StringInput from '@/modules/form/components/StringInput.vue';
 import { ChangePassword } from '@/forms/change-password';
+import { mdiOfficeBuilding } from "@mdi/js";
 
 type Props = {
     client: any,
     username: string,
     wishlistItems: any[],
-    wishlistItemsModels: any[]
+    wishlistItemsModels: any[],
+    bookings: any[]
 }
 const {
     client,
     username,
     wishlistItems,
-    wishlistItemsModels
+    wishlistItemsModels,
+    bookings
 } = defineProps<Props>();
 
 const [model, newModel, destroyModel] = createModel(ChangePassword)
@@ -82,7 +85,6 @@ const create = () => {
     });
 }
 
-
 const addToWishlist = (id: number, event) => {
     api().post("/add-to-wishlist", { 'id': id }).then((response: any) => {
         switch (response.data) {
@@ -118,6 +120,14 @@ const openPasswordModal = () => {
     passwordModal.value.open()
 }
 
+const dismiss = () => {
+    passwordModal.value.close()
+}
+
+const property = (data: any) => {
+    window.open(data.propertyUrl, '_blank')
+};
+
 const changePassword = () => {
     model.value?.validate()?.then((valid: boolean) => {
         if (valid) {
@@ -129,6 +139,7 @@ const changePassword = () => {
                 );
                 buttonElt.value.stop()
                 passwordModal.value.close()
+                destroyModel()
             }).catch(() => {
                 buttonElt.value.stop()
             });
@@ -137,7 +148,76 @@ const changePassword = () => {
         }
     });
 }
+
+const getStatusClass = (status) => {
+    switch (status) {
+        case 'reserved':
+            return 'reserved-status';
+        case 'done':
+            return 'done-status';
+        case 'deleted':
+            return 'deleted-status';
+        default:
+            return '';
+    }
+}
 </script>
+<style scoped>
+.reserved-status {
+    color: #FFA500;
+    /* Orange */
+}
+
+.done-status {
+    color: #008000;
+    /* Green */
+}
+
+.deleted-status {
+    color: #FF0000;
+    /* Red */
+}
+
+/* Add any other custom styles for your table here */
+.booking-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.booking-history-table th,
+.booking-history-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    font-size: 2rem;
+}
+
+.booking-history-table th {
+    background-color: #f2f2f2;
+}
+
+.booking-history-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+@media (max-width: 600px) {
+    .booking-history-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .booking-history-table th,
+    .booking-history-table td {
+        white-space: nowrap;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
+</style>
 <template>
     <section class="user-profile">
         <div class="container">
@@ -258,20 +338,56 @@ const changePassword = () => {
 
                 </template>
                 <template v-if="activeTab == 'Booking History'">
-
+                    <template v-if="bookings.length > 0">
+                        <div class="table-container">
+                            <table class="booking-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Day</th>
+                                        <th>Status</th>
+                                        <th>Type</th>
+                                        <th>Property</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="booking in bookings" :key="booking.id">
+                                        <td>{{ booking.from }}</td>
+                                        <td>{{ booking.to }}</td>
+                                        <td>{{ booking.day }}</td>
+                                        <td :class="getStatusClass(booking.status)">{{ booking.status }}</td>
+                                        <td>{{ booking.type }}</td>
+                                        <td>
+                                            <Button color="warning" size="sm" @click="property(booking)">
+                                                <Icon :path="mdiOfficeBuilding" color="light" />
+                                            </Button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template v-else>
+                        <p>No bookings available.</p>
+                    </template>
                 </template>
             </div>
         </div>
     </section>
-    <Modal ref="passwordModal" center size="lg" title="Change Password">
+    <Modal class="change-password" ref="passwordModal" center size="lg" noHeader noClose>
+        <h3>Change Password</h3>
         <form v-if="model">
-            <StringInput type="password" :field="model?.oldPassword"></StringInput>
-            <StringInput type="password" :field="model?.password"></StringInput>
-            <StringInput type="password" :field="model?.confirmPassword"></StringInput>
+            <!-- <StringInput type="password" :field="model?.oldPassword"></StringInput>-->
+            <StringInput type="password" :field="model?.password" noLabel></StringInput>
+            <StringInput type="password" :field="model?.confirmPassword" noLabel></StringInput>
         </form>
         <template #buttons>
+            <Button color="dark" data-bs-dismiss="modal" @click="dismiss">
+                Close
+            </Button>
             <Button ref="buttonElt" @click="changePassword">
-                <Icon :path="mdiCheck" />Submit
+                Submit
             </Button>
         </template>
     </Modal>

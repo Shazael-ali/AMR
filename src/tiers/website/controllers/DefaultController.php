@@ -5,6 +5,7 @@ namespace app\tiers\website\controllers;
 use app\components\inherits\web\Controller;
 use app\enums\CategoryStatus;
 use app\enums\ContentStatus;
+use app\models\Booking;
 use app\models\Category;
 use app\models\CategoryLocal;
 use app\models\Content;
@@ -72,8 +73,25 @@ class DefaultController extends Controller
         if (!isAuth()) {
             return $this->redirect(['/default/index']);
         }
+        $clientID = identity()->id;
+        $bookings = Booking::find()->joinWith('property property')->where(['client_id' => $clientID])->orderBy(['day' => SORT_DESC, 'from' => SORT_DESC])->all();
+        $bookingsArr = [];
+        foreach ($bookings as $booking) {
+            $bookingsArr[] = [
+                'id' => $booking->id,
+                'client_id' => $booking->client_id,
+                'property_id' => $booking->property_id,
+                'day' => $booking->day,
+                'from' => $booking->from,
+                'to' => $booking->to,
+                'status' => $booking->status,
+                'type' => $booking->type,
+                'propertyUrl' => $booking->property->url
+            ];
+        }
 
-        $wishlist = getWishlist(identity()->id);
+
+        $wishlist = getWishlist($clientID);
         $items = $wishlist->items;
         $contents = [];
         foreach ($items as $item) {
@@ -81,7 +99,7 @@ class DefaultController extends Controller
         }
 
         $user = identity();
-        return $this->render('profile.twig', ['client' => $user->client, 'username' => $user->username, 'wishlistItemsModels' => $contents]);
+        return $this->render('profile.twig', ['client' => $user->client, 'username' => $user->username, 'wishlistItemsModels' => $contents, 'bookings' => $bookingsArr]);
     }
 
     public function actionWishlist()

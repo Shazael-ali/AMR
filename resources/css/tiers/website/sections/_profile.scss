@@ -1,4 +1,97 @@
 .route-default-profile {
+
+    .change-password {
+        .modal-dialog {
+            .modal-content {
+                background-color: $white;
+                padding: 4rem 5rem;
+                border-radius: 20px;
+
+                .modal-body {
+                    display: flex;
+                    flex-direction: column;
+
+                    h3 {
+                        font-size: 3.5rem;
+                        font-weight: 700;
+                        color: $black;
+                        text-align: center;
+                    }
+
+                    form {
+                        display: flex;
+                        gap: 3rem;
+                        padding: 4rem 0;
+
+                        .field-wrapper {
+                            width: 100%;
+
+                            .form-control {
+                                font-size: 2rem;
+                                color: $gray-font;
+                                border-radius: 20px;
+                                background-color: $white;
+                                width: 95%;
+                                padding: 2rem 3rem;
+                                border: 1px solid $gray-font;
+                            }
+
+                            .invalid-feedback {
+                                font-size: 1.6rem;
+                            }
+                        }
+
+                        @include sm() {
+                            flex-direction: column;
+                        }
+                    }
+                }
+
+                .modal-footer {
+                    border-top: none;
+                    display: flex;
+
+                    .d-flex {
+                        margin: auto;
+                        gap: 3rem !important;
+
+                        button {
+                            font-size: 2.5rem;
+                            font-weight: 500;
+                            color: $black;
+                            background-color: $white;
+                            text-align: center;
+                            padding: 1.5rem 0;
+                            border-radius: 15px;
+                            width: 22rem;
+
+                            &:last-child {
+                                color: $white;
+                                background-color: $black;
+                            }
+
+                            @include xs() {
+                                width: 18rem;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .modal-backdrop {
+        --bs-backdrop-opacity: unset;
+
+
+        &.show {
+            background-color: #d8e7ee63;
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+        }
+    }
+
+
     #Profile {
         .user-profile {
             padding: 8rem 0;
@@ -58,20 +151,40 @@
                     .line {
                         display: flex;
                         align-items: center;
+                        background-color: #E6E6E6;
+                        padding: 1rem;
+                        border-radius: 23px;
+                        width: 40%;
 
                         span {
                             width: 20rem;
                             font-size: 1.8rem;
                             font-weight: 500;
                             color: $black;
+                            background-color: $white;
+                            padding: 1.7rem;
+                            border-radius: 15px;
+
                         }
 
                         p {
                             font-size: 1.8rem;
                             color: $black;
+                            margin-left: 5rem;
+                        }
+
+                        @include lg {
+                            width: 50%;
+                        }
+
+                        @include md {
+                            width: 60%;
+                        }
+
+                        @include sm {
+                            width: 100%;
                         }
                     }
-
 
                     .actions {
                         button {

@@ -11,9 +11,9 @@ export class ChangePassword extends Model {
         return this.field("client", translate("client"), "")
     }
 
-    get oldPassword(): Field {
-        return this.field("oldPassword", translate("Old Password"), "")
-    }
+    // get oldPassword(): Field {
+    //     return this.field("oldPassword", translate("Old Password"), "")
+    // }
 
     get password(): Field {
         return this.field("password", translate("Password"), "")
@@ -26,12 +26,12 @@ export class ChangePassword extends Model {
     get rules(): any[] {
         return [
             [
-                [this.oldPassword, this.password, this.confirmPassword],
+                [this.password, this.confirmPassword],
                 StringRule,
             ],
             [[this.password], PasswordRule],
             [
-                [this.oldPassword, this.password, this.confirmPassword],
+                [this.password, this.confirmPassword],
                 RequiredRule,
             ],
             [

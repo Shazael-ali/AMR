@@ -73,24 +73,24 @@ class Booking extends \app\components\inherits\db\ActiveRecord
         $targetTimeZone = new DateTimeZone('UTC');
         $this->from = $from->setTimezone($targetTimeZone)->format('H:i');
         $this->to = $to->setTimezone($targetTimeZone)->format('H:i');
-    
+
         return parent::beforeSave($insert);
     }
-    
+
 
     public function afterFind()
     {
         $targetTimeZone = new DateTimeZone('UTC');
         $from = new DateTime($this->from, $targetTimeZone);
         $to = new DateTime($this->to, $targetTimeZone);
-        
+
         $originalTimeZone = new DateTimeZone(timeZone());
         $from->setTimezone($originalTimeZone);
         $to->setTimezone($originalTimeZone);
-        
+
         $this->from = $from->format('H:i');
         $this->to = $to->format('H:i');
-        
+
         parent::afterFind();
     }
 
@@ -120,6 +120,8 @@ class Booking extends \app\components\inherits\db\ActiveRecord
     {
         return new \app\queries\BookingQuery(get_called_class());
     }
+
+
     public function extraFields()
     {
         return ['client', 'property'];

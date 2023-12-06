@@ -5,4 +5,4 @@
 {% else %}
 	{% set wishlistItems = [] %}
 {% endif %}
-{{ 'website/Profile' | vue({client:client,username:username,wishlistItems:wishlistItems,wishlistItemsModels:wishlistItemsModels}) }}
+{{ 'website/Profile' | vue({client:client,username:username,wishlistItems:wishlistItems,wishlistItemsModels:wishlistItemsModels, bookings:bookings}) }}
