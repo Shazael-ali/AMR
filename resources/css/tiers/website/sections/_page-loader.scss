@@ -14,31 +14,36 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 100px;
-    height: 100px;
+    width: 120px;
     z-index: 1001;
 
-    img {
+    video {
       width: 100%;
       object-fit: contain;
       object-position: center;
     }
 
-    @include inline-animation(2s, infinite) {
-      0% {
-        transform: scale(1) translate(-50%, -50%);
-      }
+    // img {
+    //   width: 100%;
+    //   object-fit: contain;
+    //   object-position: center;
+    // }
 
-      50% {
-        transform: scale(.9) translate(-50%, -50%);
+    // @include inline-animation(2s, infinite) {
+    //   0% {
+    //     transform: scale(1) translate(-50%, -50%);
+    //   }
 
-      }
+    //   50% {
+    //     transform: scale(.9) translate(-50%, -50%);
 
-      100% {
-        transform: scale(1) translate(-50%, -50%);
+    //   }
 
-      }
-    }
+    //   100% {
+    //     transform: scale(1) translate(-50%, -50%);
+
+    //   }
+    // }
   }
 
 
