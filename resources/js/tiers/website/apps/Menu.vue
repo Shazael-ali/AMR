@@ -127,7 +127,7 @@ ul {
                 <template v-for="(item, i) in  data" :key="i">
                     <li class="menu-item" :class="{ 'menu-item-active': item.active }">
                         <template v-if="click">
-                            <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }">{{
+                            <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }" :href="item.url">{{
                                 item.label }}
                             </a>
                         </template>
