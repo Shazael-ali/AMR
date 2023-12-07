@@ -11,10 +11,14 @@ import TextInput from '@/modules/form/components/TextInput.vue';
 import PhoneInput from '@/modules/phone/components/PhoneInput.vue';
 
 type Props = {
-    subject: string
+    subject: string,
+    boldText: string,
+    hugeTitle: string | null
 }
 const {
-    subject = 'AMR Website message'
+    subject = 'AMR Website message',
+    boldText = 'Interested in our services?',
+    hugeTitle = null
 } = defineProps<Props>();
 
 const [model, newModel, destroyModel] = createModel(ContactForm)
@@ -49,7 +53,10 @@ newModel()
 <template>
     <section class="contact-form-section">
         <div class="container" data-aos="fade-up">
-            <p><b>Interested in our services?</b> Please contact us today</p>
+            <template v-if="hugeTitle">
+                <h2>{{ hugeTitle }}</h2>
+            </template>
+            <p><b>{{ boldText }}</b> Please contact us today</p>
             <div class="form-body">
                 <form @submit.prevent="send" v-if="model">
                     <div class="row">

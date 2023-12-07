@@ -7,6 +7,13 @@
         padding: 6rem 5rem;
         border-radius: 20px;
 
+        h2 {
+            font-size: 4.5rem;
+            color: $black;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
         p {
             font-size: 3rem;
             color: $light-black;
@@ -174,5 +181,30 @@
 
     @include sm() {
         padding: 8rem 0;
+    }
+}
+
+.route-default-contact {
+    .contact-form-section {
+        .container {
+            background-color: unset;
+
+            .form-body {
+                margin-top: 6rem;
+
+                form {
+                    .row {
+                        .field {
+                            .field-wrapper {
+                                .form-control {
+                                    background-color: $gray;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
     }
 }

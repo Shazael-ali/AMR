@@ -13,3 +13,20 @@
 {% contents type="offices" sort="-position,local.title"  %}
 {{ "website/ContactPagination" | vue({offices:contents}) }}
 {% endcontents %}
+{{"website/ContactForm" | vue({subject: 'AMR New Consultation',boldText:'Need consultation?',hugeTitle:'Get In Touch'})}}
+
+	<section class="lets-connect"> <div class="container-start">
+		<div class="row">
+			<div class="col col-12 col-md-8">
+				<img src="{{default.attrs.connectImage.url}}" alt="">
+			</div>
+			<div class="col col-12 col-md-4">
+				<div class="cont">
+					<h3>Lets Connect</h3>
+					<p>Follow us on LinkedIn for the latest insights and updates.</p>
+					<a href="{{default.attrs.linkedinLink}}" target="_blank">CONNECT</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
