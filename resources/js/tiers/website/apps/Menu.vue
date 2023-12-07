@@ -39,25 +39,17 @@ const data = ref<Item[]>(list.map((item: Item) => {
 }))
 
 const toggle = (index: number, item: Item) => {
-    console.log('1');
-
     if (data.value[index].sub?.length > 0) {
-        console.log('2');
-
         if (!data.value[index].active) {
-            console.log('3');
             data.value.map(item => {
                 item.active = false;
             });
         }
-        console.log('4');
         data.value[index].active = !data.value[index].active
 
     } else {
-        console.log('5');
         if (click) {
-            console.log('6');
-            // document.location.href = item.url
+            document.location.href = item.url
         }
     }
 
@@ -115,7 +107,7 @@ ul {
     <ul v-if="sub" class="sub-menu" v-bind="$attrs">
         <li v-for="(item, i) in  data" :key="i" class="menu-item sub-menu-item">
             <template v-if="click">
-                <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }" :href="item.url">{{ item.label }}
+                <a :class="{ 'active': item.active }" :href="item.url" @click.prevent="toggle(i, item)">{{ item.label }}
                 </a>
             </template>
             <template v-else>
@@ -135,7 +127,7 @@ ul {
                 <template v-for="(item, i) in  data" :key="i">
                     <li class="menu-item" :class="{ 'menu-item-active': item.active }">
                         <template v-if="click">
-                            <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }" :href="item.url">{{
+                            <a :class="{ 'active': item.active }" :href="item.url" @click.prevent="toggle(i, item)">{{
                                 item.label }}
                             </a>
                         </template>

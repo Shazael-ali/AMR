@@ -32,7 +32,7 @@ function navMenu()
         ],
         [
             'label' => 'Services',
-            'url' => Url::to(['/default/services'], true),
+            'url' => null,
             'sub' => []
         ],
         [
