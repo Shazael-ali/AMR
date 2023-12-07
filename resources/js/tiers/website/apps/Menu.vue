@@ -107,7 +107,7 @@ ul {
     <ul v-if="sub" class="sub-menu" v-bind="$attrs">
         <li v-for="(item, i) in  data" :key="i" class="menu-item sub-menu-item">
             <template v-if="click">
-                <a :class="{ 'active': item.active }" :href="item.url" @click.prevent="toggle(i, item)">{{ item.label }}
+                <a :class="{ 'active': item.active }" @click.prevent="toggle(i, item)">{{ item.label }}
                 </a>
             </template>
             <template v-else>
@@ -127,7 +127,7 @@ ul {
                 <template v-for="(item, i) in  data" :key="i">
                     <li class="menu-item" :class="{ 'menu-item-active': item.active }">
                         <template v-if="click">
-                            <a :class="{ 'active': item.active }" :href="item.url" @click.prevent="toggle(i, item)">{{
+                            <a :class="{ 'active': item.active }" @click.prevent="toggle(i, item)">{{
                                 item.label }}
                             </a>
                         </template>
