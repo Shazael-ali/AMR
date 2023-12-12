@@ -13,6 +13,7 @@ import Button from '@/modules/bootstrap/components/Button.vue';
 import AOS from 'aos';
 import ToggleButton from '@/modules/bootstrap/components/ToggleButton.vue';
 
+
 type Props = {
     listings: any[],
     wishlistItems: any[],

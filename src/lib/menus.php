@@ -38,7 +38,28 @@ function navMenu()
         [
             'label' => 'Explore More',
             'url' => Url::to(['/default/about'], true),
-            'sub' => []
+            'sub' => [
+                [
+                    'label' => 'Who We Are',
+                    'url' => Url::to(['/default/about'], true),
+                    'sub' => []
+                ],
+                [
+                    'label' => 'Meet The Team',
+                    'url' => Url::to(['/default/our-team'], true),
+                    'sub' => []
+                ],
+                [
+                    'label' => 'Latest Insights',
+                    'url' => '#',
+                    'sub' => []
+                ],
+                [
+                    'label' => 'Join Us',
+                    'url' => Url::to(['/default/careers'], true),
+                    'sub' => []
+                ]
+            ]
         ],
     ];
     // services sub menu

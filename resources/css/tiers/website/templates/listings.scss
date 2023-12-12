@@ -121,7 +121,13 @@
                                     box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
                                     cursor: pointer;
 
-                                    option {}
+                                    option {
+                                        width: 200%;
+                                    }
+
+                                    &::-webkit-scrollbar {
+                                        display: none;
+                                    }
                                 }
                             }
                         }

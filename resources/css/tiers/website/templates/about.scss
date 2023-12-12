@@ -40,7 +40,9 @@
 
                     .cont {
                         margin: auto 20% auto auto;
-                        width: 55%;
+                        width: 65%;
+                        display: flex;
+                        align-items: center;
 
                         h2 {
                             font-size: 3.5rem;
@@ -49,6 +51,7 @@
                             display: flex;
                             flex-direction: column;
                             color: $light-black;
+                            white-space: nowrap;
 
                             &::before {
                                 content: '';
@@ -71,8 +74,8 @@
                         }
 
                         p {
-                            font-size: 2.2rem;
-                            margin-top: 3rem;
+                            font-size: 2rem;
+                            margin-left: 4rem;
                             color: $light-black;
 
                         }
@@ -83,12 +86,19 @@
 
                         @include sm() {
                             padding: 4rem 0;
+                            flex-direction: column;
+                            align-items: unset;
+
+                            p {
+                                margin-left: unset;
+                                margin-top: 3rem;
+                            }
                         }
                     }
 
 
                     .img {
-                        width: 90%;
+                        width: 75%;
                         margin: auto 0 0 auto;
                         position: relative;
 
@@ -98,7 +108,7 @@
                         }
 
                         @include sm() {
-                            width: 80%;
+                            width: 60%;
                             margin: auto;
 
                         }
@@ -121,7 +131,7 @@
     }
 
     .vision-section {
-        margin-top: 12rem;
+        margin: 12rem 0;
 
         .container-end {
             .row {
@@ -131,6 +141,8 @@
                     .cont {
                         margin: auto auto auto 20%;
                         width: 70%;
+                        display: flex;
+                        align-items: center;
 
                         h2 {
                             font-size: 3.5rem;
@@ -139,6 +151,7 @@
                             display: flex;
                             flex-direction: column;
                             color: $light-black;
+                            white-space: nowrap;
 
                             &::before {
                                 content: '';
@@ -162,7 +175,7 @@
 
                         p {
                             font-size: 2.2rem;
-                            margin-top: 3rem;
+                            margin-left: 4rem;
                             color: $light-black;
 
                         }
@@ -173,12 +186,19 @@
 
                         @include sm() {
                             padding: 4rem 0;
+                            flex-direction: column;
+                            align-items: unset;
+
+                            p {
+                                margin-left: unset;
+                                margin-top: 3rem;
+                            }
                         }
                     }
 
 
                     .img {
-                        width: 90%;
+                        width: 75%;
                         margin: auto auto 0 0;
                         position: relative;
 
@@ -188,7 +208,7 @@
                         }
 
                         @include sm() {
-                            width: 80%;
+                            width: 60%;
                             margin: auto;
 
                         }
@@ -217,135 +237,105 @@
         }
 
         @include sm() {
-            margin-top: 8rem;
+            margin: 8rem 0;
         }
     }
 
     .values-section {
-        padding: 12rem 0 18rem;
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+        }
 
         .container {
-            display: flex;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
 
-            .poly {
-                width: 50%;
-                position: relative;
-                margin: auto;
-                display: flex;
-                flex-direction: column-reverse;
+            h1 {
+                font-size: 3.5rem;
+                color: $black;
+                font-weight: 600;
+                text-transform: capitalize;
+                margin-bottom: 6rem;
 
-                img {
-                    width: 100%;
-                    object-fit: contain;
+                @include sm() {
+                    margin-bottom: 4rem;
                 }
+            }
 
-                .items {
-                    position: absolute;
-                    left: 0;
-                    top: 0;
-                    width: 100%;
-                    height: 100%;
+            .row-10 {
+
+                .col {
+                    display: flex;
+                    margin: 0 auto;
+                    padding: 0 5px;
 
                     .item {
-                        width: 50%;
-                        position: absolute;
-                        display: flex;
-                        flex-direction: column;
+                        background-color: $white;
+                        border-radius: 15px;
+                        padding: 2.5rem 2rem;
+                        height: 100%;
+                        margin: auto;
+
+                        img {
+                            width: 4rem;
+                            height: 4rem;
+                            object-fit: contain;
+                            object-position: center;
+                            margin-bottom: 1.5rem;
+                        }
 
                         h3 {
-                            font-size: 2.2rem;
+                            font-size: 1.7rem;
                             font-weight: 600;
-                            color: $light-black;
-                            line-height: 1;
-
+                            color: $black;
+                            margin-bottom: 3rem;
                         }
 
                         p {
-                            color: $light-black;
+                            font-size: 1.6rem;
+                            color: $black;
                             font-weight: 300;
-                            font-size: 2.2rem;
-                            line-height: 1.3;
-                            margin-top: 1.3rem;
 
                         }
+                    }
 
-                        &:nth-child(1) {
-                            top: 0;
-                            right: 100%;
-                            text-align: right;
-                        }
-
-                        &:nth-child(2) {
-                            top: 0;
-                            left: 100%;
-                            text-align: left;
-                        }
-
-                        &:nth-child(3) {
-                            bottom: 0;
-                            right: 100%;
-                            text-align: right;
-                        }
-
-                        &:nth-child(4) {
-                            bottom: 0;
-                            left: 100%;
-                            text-align: left;
-                        }
-
-                        &:nth-child(5) {
-                            width: 80%;
-                            top: 105%;
-                            left: 50%;
-                            transform: translateX(-50%);
-                            text-align: center;
+                    @include md() {
+                        &:not(:nth-child(-n+3)) {
+                            margin-top: 4rem;
                         }
                     }
 
                     @include sm() {
-                        position: relative;
-                        margin-bottom: 6rem;
-                        width: unset;
-                        height: unset;
-                        left: unset;
-                        top: unset;
-                        display: flex;
-                        flex-direction: column;
-
-                        .item {
-                            position: relative;
-
-                            width: 100%;
-
-                            &:nth-child(n) {
-                                left: 0;
-                                top: 0;
-                                right: 0;
-                                bottom: 0;
-                                text-align: left;
-                                transform: unset;
-                            }
-
-                            &:not(:first-child) {
-                                margin-top: 5rem;
-                            }
+                        &:not(:nth-child(-n+3)) {
+                            margin-top: unset;
                         }
-                    }
-                }
 
-                @include sm() {
-                    width: 100%;
-
-                    img {
-                        width: 80%;
-                        margin: auto;
+                        &:not(:nth-child(-n+2)) {
+                            margin-top: 3rem;
+                        }
                     }
                 }
             }
         }
 
+        @include lg() {
+            height: 450px;
+        }
+
+        @include md() {
+            height: 600px;
+        }
+
         @include sm() {
-            padding: 8rem 0;
+            height: 700px;
         }
     }
 

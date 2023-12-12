@@ -159,6 +159,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/contact.jpg",
     "revision": "c842139918cb670437bacc7ef7d8ebda"
   }, {
+    "url": "images/core-values.jpg",
+    "revision": "7fc7098b073b0bf2e5b8983261878f0a"
+  }, {
     "url": "images/download (4) 1.png",
     "revision": "d31311fe8e97036a4f2af246587128e4"
   }, {
@@ -344,6 +347,21 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/team.jpg",
     "revision": "d3f76328f4e528c962371cab94314659"
+  }, {
+    "url": "images/value-1.svg",
+    "revision": "0eee793f237f53369e242de06001e3e3"
+  }, {
+    "url": "images/value-2.svg",
+    "revision": "c1be4f75df4dd8975f58932a9d028ed9"
+  }, {
+    "url": "images/value-3.svg",
+    "revision": "91b71b4e608fa2e7b8bcc66ab8948eac"
+  }, {
+    "url": "images/value-4.svg",
+    "revision": "99b77fbb5e30039ec7416617addcc61e"
+  }, {
+    "url": "images/value-5.svg",
+    "revision": "7f9fcb2f0e47efc26888b72e4f91c21d"
   }, {
     "url": "images/vision-image.png",
     "revision": "6f45412a9243b28fdf1a92ac74975c75"
