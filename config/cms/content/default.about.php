@@ -23,6 +23,7 @@ $setting->col2()->field('mission_image')->label('Mission Image')->type('image')-
 $setting->col2()->field('vision_image')->label('Vision Image')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
 $setting->col2()->field('map_image')->label('Map Image')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
 $setting->col3()->field('values_image')->label('Value Image')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
+$setting->col3()->field('values_image_mobile')->label('Value Image Mobile')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
 $setting->col3()->field('brochure_image')->label('Brochure Image')->type('image')->prop("accept", ['image/jpeg', 'image/png']);
 
 return $setting();

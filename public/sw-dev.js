@@ -144,6 +144,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/calc.svg",
     "revision": "0058a6beed9ceb729c80ac9ac65c214c"
   }, {
+    "url": "images/careers-banner.jpg",
+    "revision": "fbecbc0147589aafe8e466eb05b26fff"
+  }, {
     "url": "images/careers.jpg",
     "revision": "f751016504c124b288a47438ccaeaf49"
   }, {
@@ -305,6 +308,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/prescott-logo 1.png",
     "revision": "283513bace4becc7e6ce455a8dd45546"
+  }, {
+    "url": "images/propretry-managemenet-section.jpg",
+    "revision": "40315dda18eba7ecc3993bb4a328437b"
   }, {
     "url": "images/purposeTab.svg",
     "revision": "6d5bdb499f5f8256a8ad0c54e322c0dd"

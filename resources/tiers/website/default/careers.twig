@@ -1,31 +1,25 @@
 {{ "Careers" | title }}
 {{ seo('careers-' ~ language(), this.title, "", [], true) }}
 
-<section class="amr-banner">
+<section class="careers-banner">
 	<img src="{{default.attrs.banner_image.url}}" alt="amr">
 	<div class="container">
 		<div class="cont" data-aos="fade">
 			<h1>{{default.local.banner_title}}</h1>
-			<p>{{default.local.banner_subtitle | nl2br}}</p>
+			<h2>{{default.local.banner_subtitle | nl2br}}</h2>
+			<p>{{default.local.head_subtitle | nl2br}}</p>
 		</div>
-	</div>
-</section>
-<section class="head-section">
-	<div class="container"  data-aos="fade">
-		<h1>{{default.local.head_title}}</h1>
-		<p>{{default.local.head_subtitle | nl2br}}</p>
-	</div>
-</section>
-<section class="careers-section">
-	<div class="container">
-		{% contents type="careers" sort="-position" %}
-		{% for content in contents %}
-	<div class="container"  data-aos="fade-up">
-			<a href="{{content.url}}" class="career row" data-aos="fade-up">
-				<h3>{{content.local.title}}</h3>
-				<h4>{{content.local.attrs.features}}</h4>
-			</a>
-		{% endfor %}
-		{% endcontents %}
-	</div>
-</section>
+		<div class="positions">
+			<h1>{{default.local.head_title}}</h1>
+			{% contents type="careers" sort="-position" %}
+			{% for content in contents %}
+				<div class="item">
+					<a href="{{content.url}}" class="career row">
+						<h3>{{content.local.title}}</h3>
+						<h4>Learn More</h4>
+					</a>
+				{% endfor %}
+				{% endcontents %}
+			</div>
+		</div>
+	</section>

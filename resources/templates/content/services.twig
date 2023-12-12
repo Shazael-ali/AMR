@@ -1,34 +1,31 @@
 <section class="amr-banner">
-    <img src="{{model.attrs.banner_image.url}}" alt="amr">
-    <div class="container">
-        <div class="cont"  data-aos="fade">
-            <h1>{{model.local.banner_title}}</h1>
-            <p>{{model.local.banner_subtitle | nl2br}}</p>
-        </div>
-    </div>
+	<img src="{{model.attrs.banner_image.url}}" alt="amr">
+	<div class="container">
+		<div class="cont" data-aos="fade">
+			<h1>{{model.local.banner_title}}</h1>
+			<p>{{model.local.banner_subtitle | nl2br}}</p>
+		</div>
+	</div>
 </section>
 <section class="head-section">
-    <div class="container"  data-aos="fade">
-        <h1>{{model.local.head_title}}</h1>
-        <p>{{model.local.head_subtitle | nl2br}}</p>
-    </div>
+	<div class="container" data-aos="fade">
+		<h1>{{model.local.head_title}}</h1>
+		<p>{{model.local.head_subtitle | nl2br}}</p>
+	</div>
 </section>
 
 <section class="first-section">
-    <div class="container-start">
-        <div class="row">
-            <div class="col col-12 col-md-8"  data-aos="fade-right">
-                <div class="cont">
-                    <p>{{model.local.section1_text | nl2br}}</p>
-                </div>
-            </div>
-            <div class="col col-12 col-md-4">
-                <div class="img gradiant">
-                    <img src="{{model.attrs.section1_image.url}}" alt="amr"  data-aos="fade-up">
-                </div>
-            </div>
-        </div>
-    </div>
+	<img src="{{model.attrs.section1_image.url}}" alt="amr">
+	<div class="container-start">
+		<div class="row">
+			<div class="col col-12 col-md-8 col-lg-7" data-aos="fade-right">
+				<div class="cont">
+					<p>{{model.local.section1_text | nl2br}}</p>
+				</div>
+			</div>
+
+		</div>
+	</div>
 </section>
 
 {{"website/ContactForm" | vue({subject: model.local.title})}}

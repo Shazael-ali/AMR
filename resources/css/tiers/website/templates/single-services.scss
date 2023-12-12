@@ -32,7 +32,21 @@
     }
 
     .first-section {
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .container-start {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+
             .row {
                 .col {
                     display: flex;
@@ -45,12 +59,12 @@
 
                         p {
                             font-size: 2.2rem;
-                            margin-top: 3rem;
+                            margin: 3rem 0;
                             color: $light-black;
 
                         }
 
-                        @include md() {
+                        @include lg() {
                             width: 72%;
                         }
 
@@ -90,6 +104,10 @@
                     }
                 }
             }
+        }
+
+        @include sm() {
+            height: 400px;
         }
     }
 }
