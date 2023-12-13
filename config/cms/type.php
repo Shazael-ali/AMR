@@ -34,6 +34,10 @@ return [
         'label' => 'Team',
     ],
     [
+        'name' => 'says',
+        'label' => 'Team Says',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

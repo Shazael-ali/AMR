@@ -11,15 +11,26 @@
 		</div>
 		<div class="positions">
 			<h1>{{default.local.head_title}}</h1>
-			{% contents type="careers" sort="-position" %}
-			{% for content in contents %}
-				<div class="item">
-					<a href="{{content.url}}" class="career row">
-						<h3>{{content.local.title}}</h3>
-						<h4>Learn More</h4>
-					</a>
+			<div class="items">
+				{% contents type="careers" sort="-position" %}
+				{% for content in contents %}
+					<div class="item">
+						<a href="{{content.url}}" class="career row">
+							<h3>{{content.local.title}}</h3>
+							<h4>Learn More</h4>
+						</a>
+					</div>
 				{% endfor %}
 				{% endcontents %}
 			</div>
+		</div>
+	</section>
+
+	<section class="team-says">
+		<div class="container">
+			<h2>What Our Team Says</h2>
+			{% contents type="says" sort="-position" %}
+			{{ "website/says" | vue({says : contents}) }}
+			{% endcontents %}
 		</div>
 	</section>

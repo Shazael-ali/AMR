@@ -315,6 +315,12 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/purposeTab.svg",
     "revision": "6d5bdb499f5f8256a8ad0c54e322c0dd"
   }, {
+    "url": "images/quotation-a.svg",
+    "revision": "7f3992949f5173adfb23d7d303e1ed6f"
+  }, {
+    "url": "images/quotation-b.svg",
+    "revision": "09f91d7d3ce6d7cb23b3096104ad0e6d"
+  }, {
     "url": "images/range-arrow.svg",
     "revision": "e9d9d4d933b48625d13f9fc556d38f3a"
   }, {
