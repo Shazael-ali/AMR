@@ -237,6 +237,12 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/Icon02.svg",
     "revision": "505ca83a89276e8b93d5b6295aa08314"
   }, {
+    "url": "images/inner-blog-2.jpg",
+    "revision": "dc153fc9f8b77ed07f6a4a8777bef843"
+  }, {
+    "url": "images/inner-blog.jpg",
+    "revision": "81323b8faef05795aac457588d368c66"
+  }, {
     "url": "images/insight-1.jpg",
     "revision": "776ca6cfd7ff8fb87b7b533fc054a2ff"
   }, {
@@ -245,6 +251,12 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/insight-3.jpg",
     "revision": "3b11519c272562487e618e7294de9d08"
+  }, {
+    "url": "images/list-form-min.jpg",
+    "revision": "842f5046dbb0a4c148a88c098de29ec8"
+  }, {
+    "url": "images/list-form.jpg",
+    "revision": "4ee2789ae508568622c0e9e6fb7cb44d"
   }, {
     "url": "images/loader-logo.svg",
     "revision": "feb283f6bc39ac6299295d44ac37e518"
