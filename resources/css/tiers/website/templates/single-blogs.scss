@@ -1,0 +1,71 @@
+.single-blog {
+    .blog-inner {
+        padding: 8rem 0;
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 500;
+            color: $light-black;
+            margin-bottom: 10rem;
+        }
+
+        .row {
+            margin-bottom: 10rem;
+
+            .col {
+                display: flex;
+
+                .img {
+                    height: 450px;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    width: 100%;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                .cont {
+                    margin: auto 0;
+
+                    p {
+                        font-size: 2.2rem;
+                        font-weight: 300;
+                        color: $light-black;
+                    }
+                }
+            }
+
+            &.odd {
+                .col {
+                    .img {
+                        width: 90%;
+
+                        @include sm() {
+                            width: 100%;
+                        }
+                    }
+
+                    @include sm() {
+                        &:not(:first-child) {
+                            margin-top: 4rem;
+                        }
+                    }
+                }
+            }
+
+            &.even {
+                .col {
+                    &:not(:first-child) {
+                        margin-top: 4rem;
+                    }
+                }
+            }
+        }
+
+
+    }
+}

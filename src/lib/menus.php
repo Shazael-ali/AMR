@@ -51,7 +51,7 @@ function navMenu()
                 ],
                 [
                     'label' => 'Latest Insights',
-                    'url' => '#',
+                    'url' =>  Url::to(['/default/blogs'], true),
                     'sub' => []
                 ],
                 [
@@ -134,7 +134,7 @@ function footer3()
         ],
         [
             'label' => 'Latest Insights',
-            'url' => '#',
+            'url' =>  Url::to(['/default/blogs'], true),
             'sub' => []
         ],
         [

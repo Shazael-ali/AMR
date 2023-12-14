@@ -8,7 +8,7 @@ import { api } from '@/lib/api';
 import { ref } from 'vue';
 import { successToast } from '@/modules/bootstrap/lib/toast';
 import TextInput from '@/modules/form/components/TextInput.vue';
-import PhoneInput from '@/modules/phone/components/PhoneInput.vue';
+import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 import FileInput from '@/modules/upload/components/form/FileInput.vue';
 
 const [model, newModel, destroyModel] = createModel(CareerForm)
@@ -61,7 +61,8 @@ newModel()
                             <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'">
+                            <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'"
+                                defaultCountry="AE" defaultCallingCode="971">
                             </PhoneInput>
                         </div>
                         <div class="field col-12">

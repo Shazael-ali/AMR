@@ -31,7 +31,7 @@ export class AssessmentForm extends Model {
 
     get rules(): any[] {
         return [
-            [[this.first_name,this.last_name,this.email,this.phone,this.type,this.property_address], RequiredRule],
+            [[this.first_name, this.last_name, this.email, this.type, this.property_address], RequiredRule],
         ]
     }
 }

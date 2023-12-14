@@ -1,5 +1,6 @@
 .route-default-login,
-.route-default-signup {
+.route-default-signup,
+.route-default-list-with-us {
     .amr-registration {
         position: relative;
         height: 900px;
@@ -24,7 +25,8 @@
         }
 
         #Signup,
-        #Login {
+        #Login,
+        #ListForm {
             position: absolute;
             z-index: 2;
             top: 50%;
@@ -36,7 +38,8 @@
             border-radius: 15px;
 
             .client-signup-box,
-            .client-login-box {
+            .client-login-box,
+            .list-property-box {
 
                 h1 {
                     font-size: 3.2rem;
@@ -59,34 +62,32 @@
                             .field {
                                 display: flex;
 
-                                .dark {
-                                    width: 100%;
+                                .input-group {
+                                    display: flex;
 
-                                    .iti {
-                                        width: 100%;
+                                    .dropdown-toggle {
+                                        width: fit-content;
+                                        height: auto;
+                                        background-color: $white;
+                                        color: $gray-font;
+                                        margin-top: unset;
+                                        padding: 0;
+                                        border-top-left-radius: 20px;
+                                        border-bottom-left-radius: 20px;
+                                        border-top-right-radius: 0;
+                                        border-bottom-right-radius: 0;
+                                        padding: 0 1.2rem;
+                                        border: 0;
+                                        border-right: 1px solid $gray;
+                                        font-size: 1.6rem;
 
-                                        .iti__flag-container {
-                                            .iti__country-list {
-                                                background-color: $white !important;
-
-                                                .iti__country-name {
-                                                    font-size: 1.4rem !important;
-                                                }
-
-                                                .iti__dial-code {
-                                                    font-size: 1.4rem !important;
-
-                                                }
-                                            }
-                                        }
-
-                                        .form-control {
-                                            padding-right: unset;
-                                            width: 100%;
-                                        }
                                     }
 
-
+                                    .dropdown-menu {
+                                        .dropdown-item {
+                                            font-size: 1.6rem;
+                                        }
+                                    }
                                 }
 
                                 .field-wrapper {
@@ -124,6 +125,13 @@
                                         background-color: $white;
                                         padding: 2rem 3rem;
                                         border: none;
+
+                                        &.phone-input-elt {
+                                            border-top-right-radius: 20px;
+                                            border-bottom-right-radius: 20px;
+                                            border-top-left-radius: 0;
+                                            border-bottom-left-radius: 0;
+                                        }
                                     }
 
                                     .invalid-feedback {

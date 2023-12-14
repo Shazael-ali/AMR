@@ -23,7 +23,7 @@
 				</a>
 				{{"website/menu#nav" | vue({list: navMenu(),location:'header'})}}
 				<div class="actions">
-					<a class="list-with" href="">
+					<a class="list-with" href="{{ "default/list-with-us" | url }}">
 						<p>List with us</p>
 					</a>
 					{% if isAuth() %}

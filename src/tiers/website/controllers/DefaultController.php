@@ -129,6 +129,16 @@ class DefaultController extends Controller
         return $this->render("signup.twig");
     }
 
+    public function actionListWithUs()
+    {
+        return $this->render("list-with-us.twig");
+    }
+
+    public function actionBlogs()
+    {
+        return $this->render("blogs.twig");
+    }
+
     public function actionListings(string $type)
     {
         if ($type == 'Buy') {

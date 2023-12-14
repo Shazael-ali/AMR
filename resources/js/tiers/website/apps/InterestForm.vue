@@ -8,8 +8,7 @@ import { Model } from "@/modules/form/lib/model";
 import { api } from '@/lib/api';
 import { ref } from 'vue';
 import { successToast } from '@/modules/bootstrap/lib/toast';
-import PhoneInput from '@/modules/phone/components/PhoneInput.vue';
-
+import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 class InterestForm extends Model {
 
     get fullName(): Field {
@@ -63,7 +62,8 @@ newModel()
                 <StringInput noLabel :field="model?.fullName" :placeholder="model.fullName.label + '*'">
                 </StringInput>
                 <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
-                <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'">
+                <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'"
+                    defaultCountry="AE" defaultCallingCode="971">
                 </PhoneInput>
                 <div class="feet">
                     <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">SUBMIT</Button>

@@ -5,10 +5,11 @@ $imagesPath: "#{$rootPath}/images";
 // bootstrap
 
 $font-family-base: 'Rubik',
-sans-serif;
+    sans-serif;
 $offcanvas-transition-duration: 0.5s;
 
-$container-max-widths: (sm: 540px,
+$container-max-widths: (
+    sm: 540px,
     //more than 576px
     md: 720px,
     //more than 768px
@@ -21,7 +22,8 @@ $container-max-widths: (sm: 540px,
     xxxxl: 1600px //more than 1800px,,,,,,
 );
 
-$grid-breakpoints: (xs: 0,
+$grid-breakpoints: (
+    xs: 0,
     fold: 330px,
     sm: 576px,
     md: 768px,
@@ -35,3 +37,7 @@ $grid-breakpoints: (xs: 0,
 
 $color-mode-type: 'data';
 $enable-dark-mode: true;
+
+$flag-icons-path: "#{$imagesPath}/flags";
+$flag-icons-rect-path: "/4x3";
+$flag-icons-square-path: "/1x1";

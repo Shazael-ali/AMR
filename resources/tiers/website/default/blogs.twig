@@ -1,0 +1,53 @@
+{{ "Latest Insights" | title }}
+{{ seo('latest-insights-' ~ language(), this.title, "", [], true) }}
+
+
+<section class="blogs-section">
+	<div class="container">
+		<h1>Blogs</h1>
+		<div class="row parent">
+			{% contents type="blogs" sort="-position" %}
+			{% for content in contents %}
+				{% if content.attrs.featured %}
+					<div class="col-12 featured-blog">
+						<div class="row">
+							<div class="col col-12 col-md-6">
+								<div class="img">
+									<img src="{{content.attrs.thumbnail.url}}" alt="AMR">
+								</div>
+							</div>
+							<div class="col col-12 col-md-6">
+								<div class="cont">
+									<h2>{{content.local.title}}</h2>
+									<p>{{content.local.description | nl2br}}</p>
+									<a href="{{ content.url }}">Read More</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				{% endif  %}
+			{% endfor  %}
+			{% endcontents %}
+
+		</div>
+		<div class="row parent">
+			{% contents type="blogs" sort="-position" %}
+			{% for content in contents %}
+				{% if not content.attrs.featured %}
+					<div class="col-12 col-md-4 blog">
+						<div class="img">
+							<img src="{{content.attrs.thumbnail.url}}" alt="AMR">
+						</div>
+						<div class="cont">
+							<h2>{{content.local.title}}</h2>
+							<p>{{content.local.description | nl2br}}</p>
+							<a href="{{ content.url }}">Read More</a>
+						</div>
+					</div>
+				{% endif  %}
+			{% endfor  %}
+			{% endcontents %}
+		</div>
+	</div>
+</section>

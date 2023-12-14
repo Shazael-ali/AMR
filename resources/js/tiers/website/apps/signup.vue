@@ -9,7 +9,7 @@ import { api } from '@/lib/api';
 import { ref } from 'vue';
 import { dangerToast, successToast } from '@/modules/bootstrap/lib/toast';
 import checkInput, { Item } from '@/modules/form/components/checkInput.vue';
-import PhoneInput from '@/modules/phone/components/PhoneInput.vue';
+import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 import { metadata } from '@/lib/metadata';
 
 const [model, newModel, destroyModel] = createModel(Client)
@@ -53,7 +53,8 @@ newModel()
             <StringInput noLabel :field="model?.username" :placeholder="model.username.label"></StringInput>
           </div>
           <div class="field col-12">
-            <PhoneInput noLabel :field="model?.phone" :placeholder="model.phone.label + '*'">
+            <PhoneInput noLabel :field="model?.phone" :placeholder="model.phone.label + '*'" defaultCountry="AE"
+              defaultCallingCode="971">
             </PhoneInput>
           </div>
           <div class="field col-12">

@@ -7,6 +7,7 @@ import { AssessmentForm } from '@/forms/assessment-form';
 import { api } from '@/lib/api';
 import { ref } from 'vue';
 import { successToast } from '@/modules/bootstrap/lib/toast';
+import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 
 const [model, newModel, destroyModel] = createModel(AssessmentForm)
 
@@ -52,8 +53,9 @@ newModel()
                     <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
                 </div>
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.phone" :placeholder="model.phone.label + '*'">
-                    </StringInput>
+                    <PhoneInput noLabel :field="model?.phone" :placeholder="model.phone.label + '*'" defaultCountry="AE"
+                        defaultCallingCode="971">
+                    </PhoneInput>
                 </div>
                 <div class="field col-12">
                     <SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">

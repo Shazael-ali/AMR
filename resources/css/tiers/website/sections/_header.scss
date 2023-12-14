@@ -330,6 +330,9 @@
         }
     }
 
+    @include md() {
+        padding: 1.8rem 0;
+    }
 
     @include xs() {
         padding: 1.2rem 0;

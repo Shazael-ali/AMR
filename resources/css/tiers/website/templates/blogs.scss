@@ -1,0 +1,174 @@
+.route-default-blogs {
+    .blogs-section {
+        padding: 8rem 0;
+
+        .container {
+            h1 {
+                font-size: 3.5rem;
+                font-weight: 500;
+                color: $light-black;
+            }
+
+            .parent {
+                margin-top: 4rem;
+
+                .featured-blog {
+                    margin-bottom: 8rem;
+
+                    .row {
+                        .col {
+                            display: flex;
+
+                            .img {
+                                width: 90%;
+                                height: 450px;
+                                border-radius: 20px;
+                                overflow: hidden;
+
+                                img {
+                                    width: 100%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                }
+                            }
+
+                            .cont {
+                                margin: auto 0;
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4rem;
+                                width: 90%;
+
+                                h2 {
+                                    font-size: 3.5rem;
+                                    font-weight: 600;
+                                    color: $light-black;
+                                    line-height: 1.3;
+                                }
+
+                                p {
+                                    font-size: 2.2rem;
+                                    font-weight: 300;
+                                    color: $light-black;
+                                }
+
+                                a {
+                                    width: fit-content;
+                                    background-color: $black;
+                                    color: $white;
+                                    font-size: 2rem;
+                                    font-weight: 500;
+                                    display: block;
+                                    padding: 1.7rem 4rem;
+                                    border-radius: 10px;
+                                }
+                            }
+
+                            @include sm() {
+                                .img {
+                                    width: 100%;
+                                }
+
+                                .cont {
+                                    width: 100%;
+                                }
+
+                                &:not(:first-child) {
+                                    margin-top: 4rem;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .blog {
+                    display: flex;
+                    flex-direction: column;
+
+                    .img {
+                        width: 100%;
+                        height: 450px;
+                        border-radius: 20px;
+                        overflow: hidden;
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        }
+                    }
+
+                    .cont {
+                        margin-top: 2rem;
+                        height: auto;
+                        display: flex;
+                        flex-direction: column;
+
+                        h2 {
+                            font-size: 3.5rem;
+                            font-weight: 600;
+                            color: $light-black;
+                            line-height: 1.3;
+                        }
+
+                        a {
+                            display: block;
+                            margin-top: auto;
+                            padding-top: 2rem;
+                            width: fit-content;
+                            text-decoration: underline !important;
+                            color: $light-black;
+                            font-size: 2.2rem;
+                            font-weight: 300;
+                        }
+                    }
+
+                    &:not(:nth-child(-n+3)) {
+                        margin-top: 4rem;
+                    }
+
+                    &:nth-child(3n+2) {
+                        padding-left: 1.25%;
+                        padding-right: 1.25%;
+                    }
+
+                    &:nth-child(3n+1) {
+                        padding-right: 2.5%;
+                    }
+
+                    &:nth-child(3n) {
+                        padding-left: 2.5%;
+                    }
+
+                    @include sm() {
+
+
+                        &:not(:nth-child(-n+3)) {
+                            margin-top: unset;
+                        }
+
+                        &:nth-child(3n+2) {
+                            padding-left: unset;
+                            padding-right: unset;
+                        }
+
+                        &:nth-child(3n+1) {
+                            padding-right: unset;
+                        }
+
+                        &:nth-child(3n) {
+                            padding-left: unset;
+                        }
+
+
+                        &:not(:first-child) {
+                            margin-top: 4rem;
+                        }
+                    }
+                }
+            }
+        }
+
+
+    }
+}

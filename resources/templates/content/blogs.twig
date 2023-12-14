@@ -1,0 +1,35 @@
+<section class="blog-inner">
+	<div class="container">
+		<h1>Home is Where the Heart Is</h1>
+		{% for content in model.attrs.schedule %}
+			{% if loop.index is odd %}
+				<div class="row odd">
+					<div class="col col-12 col-md-6">
+						<div class="img">
+							<img src="{{content.image.url}}" alt="AMR">
+						</div>
+					</div>
+					<div class="col col-12 col-md-6">
+						<div class="cont">
+							<p>{{content.text}}</p>
+						</div>
+					</div>
+				</div>
+			{% endif %}
+			{% if loop.index is even %}
+				<div class="row even">
+					<div class="col col-12">
+						<div class="img">
+							<img src="{{content.image.url}}" alt="AMR">
+						</div>
+					</div>
+					<div class="col col-12">
+						<div class="cont">
+							<p>{{content.text}}</p>
+						</div>
+					</div>
+				</div>
+			{% endif %}
+		{% endfor  %}
+	</div>
+</section>

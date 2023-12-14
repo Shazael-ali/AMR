@@ -122,7 +122,7 @@ onUnmounted(() => {
             </div>
             <div class="offcanvas-header">
                 <div class="actions">
-                    <a class="list-with" href="">
+                    <a class="list-with" :href="baseUrl + '/list-with-us'">
                         <p>List with us</p>
                     </a>
                     <template v-if="isAuth">
