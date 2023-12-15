@@ -22,6 +22,12 @@ return [
     'PUT requests/<id:\d+>' => '/request/update',
     'DELETE requests/<id:\d+>' => '/request/delete',
 
+    // Lisiting Requests
+    'GET listing-requests' => '/listing-request/index',
+    'POST listing-requests' => '/listing-request/create',
+    'PUT listing-requests/<id:\d+>' => '/listing-request/update',
+    'DELETE listing-requests/<id:\d+>' => '/listing-request/delete',
+
     // category
     'GET categories' => '/category/index',
     'POST categories' => '/category/create',
