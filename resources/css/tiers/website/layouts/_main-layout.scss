@@ -261,4 +261,15 @@ html {
 
 
     }
+
+    .route-default-listings {
+        .header-wrapper {
+            z-index: 4;
+        }
+
+        .body-wrapper {
+            overflow: visible;
+            z-index: 3;
+        }
+    }
 }

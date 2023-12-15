@@ -81,10 +81,19 @@ class CmsController extends Controller
             $query->andWhere(['<=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.price\') AS DECIMAL(10,2))'), $data['price']]);
         }
         if ($data['baths']) {
-            $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bathrooms\')' => $data['baths']]);
+            if ($data['baths'] == '6+') {
+                $query->andWhere(['>=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.bathrooms\') AS DECIMAL(10,2))'), 6]);
+            } else {
+                $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bathrooms\')' => $data['baths']]);
+            }
         }
+
         if ($data['beds']) {
-            $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bedRooms\')' => $data['beds']]);
+            if ($data['beds'] == '8+') {
+                $query->andWhere(['>=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.bedRooms\') AS DECIMAL(10,2))'), 8]);
+            } else {
+                $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bedRooms\')' => $data['beds']]);
+            }
         }
         if ($data['listingType']) {
             $query->innerJoin('content_category listingTypeCat', 'content.id = listingTypeCat.content_id');
