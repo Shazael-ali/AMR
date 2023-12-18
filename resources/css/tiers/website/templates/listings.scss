@@ -126,7 +126,7 @@
                                 top: 125%;
                                 left: 0;
                                 width: 180%;
-                                max-height: 650%;
+                                max-height: 700%;
                                 overflow-y: auto;
                                 display: none;
                                 flex-direction: column;
@@ -165,7 +165,7 @@
 
                                 .beds,
                                 .baths {
-                                    padding: 2rem 1.7rem;
+                                    padding: 1rem .7rem;
                                     display: flex;
                                     flex-direction: column;
 
@@ -179,15 +179,17 @@
                                     }
 
                                     .options {
-                                        margin-top: 2rem;
+                                        margin-top: 1rem;
 
                                         .option {
-                                            padding: 1rem;
+                                            margin-top: 1rem;
+                                            padding: 1rem 1.8rem;
                                             border: 1px solid $gray;
                                             background-color: $white;
                                             cursor: pointer;
                                             width: fit-content;
-                                            border-radius: 50%;
+                                            border-radius: 50px;
+                                            display: inline-block;
 
                                             span {
                                                 font-size: 1.7rem;
@@ -199,12 +201,13 @@
                                             &.active {
                                                 background-color: $gray;
                                             }
+
+                                            &:not(:first-child) {
+                                                margin-left: 1rem;
+                                            }
                                         }
                                     }
 
-                                    &:not(:first-child) {
-                                        margin-top: 2rem;
-                                    }
                                 }
 
 
