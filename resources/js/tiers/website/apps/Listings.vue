@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { createModel } from '@/modules/form/hooks/model';
 import { ListingsFilter } from '@/forms/listings-filter';
-import { ref, onMounted, nextTick, Teleport } from 'vue';
+import { ref, onMounted, nextTick } from 'vue';
 import Swiper, { Navigation, Pagination } from 'swiper';
 import { api } from '@/lib/api';
 import { numberWithCommas } from '@/lib/helper/numbers';
-import SelectInput from '@/modules/form/components/SelectInput.vue';
 import { beds, baths, prices } from '@/lib/helper/property';
 import { metadata } from '@/lib/metadata';
 import { addToWishlist } from '@/lib/helper/property';

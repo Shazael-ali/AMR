@@ -30,6 +30,7 @@ class DefaultController extends Controller
     {
         $listingTypesRef = Setting::reference("cms.categories.listings.listing-types");
         $propertyTypesRef = Setting::reference("cms.categories.listings.property-types");
+        $countriesRef = Setting::reference("cms.categories.listings.countries");
 
         $listingTypes = array_map(function ($child) {
             return [
@@ -44,8 +45,15 @@ class DefaultController extends Controller
             ];
         }, Category::findOne($propertyTypesRef->value)->children);
 
+        $countries = array_map(function ($child) {
+            return [
+                'value' => $child->id,
+                'label' => $child->local->title,
+            ];
+        }, Category::findOne($countriesRef->value)->children);
         return $this->render("home.twig", [
             'listingTypes' => $listingTypes,
+            'countries' => $countries,
             'propertyTypes' => $propertyTypes
         ]);
     }
@@ -300,10 +308,6 @@ class DefaultController extends Controller
         return $this->render("property-management.twig", ['default' => $default]);
     }
 
-    public function actionRent()
-    {
-        return $this->render("home.twig");
-    }
 
     public function actionMortageCalculator()
     {

@@ -76,10 +76,193 @@
                         position: relative;
                         gap: 1rem;
 
+                        .filter {
+                            position: relative;
+
+
+                            .select {
+
+                                border-radius: 10px;
+                                border: 1px solid $white;
+                                background-color: rgba(255, 255, 255, 0.63);
+                                backdrop-filter: blur(3px);
+                                padding: 1rem 2rem 1rem 2rem;
+                                border: none;
+                                box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                gap: 2.5rem;
+
+                                p {
+                                    font-size: 2rem;
+                                    font-weight: 500;
+                                    color: $light-black;
+                                }
+
+                                &::after {
+                                    content: '';
+                                    display: block;
+                                    position: relative;
+                                    background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+                                    background-position: center;
+                                    background-size: contain;
+                                    width: 2.2rem;
+                                    height: 2.2rem;
+                                    align-self: center;
+                                    margin: auto 0 auto auto;
+                                    z-index: 10;
+                                }
+                            }
+
+                            .dropdown {
+                                position: absolute;
+                                top: 125%;
+                                left: 0;
+                                width: 100%;
+                                max-height: 700%;
+                                overflow-y: auto;
+                                display: none;
+                                flex-direction: column;
+                                opacity: 0;
+                                transition: .5s;
+                                background-color: $white;
+                                padding: 1rem;
+                                border: none;
+                                box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+                                display: none;
+                                flex-direction: column;
+                                gap: 1rem;
+                                border-radius: 10px;
+                                z-index: 1;
+
+                                .dropdown-item {
+                                    padding: 1.2rem 2rem;
+                                    border-radius: 10px;
+                                    transition: .3s;
+                                    cursor: pointer;
+
+                                    span {
+                                        font-size: 2rem;
+                                        font-weight: 500;
+                                        color: $light-black;
+                                    }
+
+                                    &.active {
+                                        background-color: $gray ;
+                                    }
+
+                                    &:hover {
+                                        background-color: $gray ;
+                                    }
+                                }
+
+                                .beds,
+                                .baths {
+                                    padding: 1rem .7rem;
+                                    display: flex;
+                                    flex-direction: column;
+
+                                    h3 {
+                                        font-size: 2rem;
+                                        font-weight: 500;
+                                        color: $light-black;
+                                        padding-bottom: 1rem;
+                                        width: 100%;
+                                        border-bottom: 1px solid $gray;
+                                    }
+
+                                    .options {
+                                        margin-top: 1rem;
+
+                                        .option {
+                                            margin-top: 1rem;
+                                            padding: 1rem 1.8rem;
+                                            border: 1px solid $gray;
+                                            background-color: $white;
+                                            cursor: pointer;
+                                            width: fit-content;
+                                            border-radius: 50px;
+                                            display: inline-block;
+
+                                            span {
+                                                font-size: 1.7rem;
+                                                font-weight: 300;
+                                                color: $light-black;
+                                                width: fit-content;
+                                            }
+
+                                            &.active {
+                                                background-color: $gray;
+                                            }
+
+                                            &:not(:first-child) {
+                                                margin-left: 1rem;
+                                            }
+                                        }
+                                    }
+
+                                }
+
+
+                                &.active {
+                                    display: flex;
+                                    opacity: 1;
+                                }
+
+                                &::-webkit-scrollbar {
+                                    display: none;
+                                }
+                            }
+
+
+
+                            &:not(:nth-child(-n+3)) {
+                                .dropdown {
+                                    left: unset;
+                                    right: 0;
+                                }
+                            }
+
+                            &::before {
+                                content: '';
+                                display: none;
+                                position: absolute;
+                                top: 102%;
+                                left: 50%;
+                                transform: translateX(-50%) rotate(45deg);
+                                width: 20px;
+                                height: 20px;
+                                background-color: rgba(255, 255, 255, 0.63);
+                                backdrop-filter: blur(3px);
+                            }
+
+                            &.active {
+                                .select {
+                                    &::after {
+                                        transform: rotate(180deg);
+                                    }
+                                }
+
+                                &::before {
+                                    content: '';
+                                    display: block;
+                                }
+                            }
+
+                            @include sm() {
+                                &:nth-child(-n+6):not(:nth-child(-n+2)) {
+                                    display: none;
+                                }
+                            }
+                        }
+
                         .search-input-group {
                             display: flex;
                             align-items: center;
                             gap: 1rem;
+
 
                             .field-wrapper {
 
@@ -176,7 +359,7 @@
 
                         .more-filters {
                             display: flex;
-                            position: relative;
+                            justify-content: space-between;
 
                             button {
                                 font-size: 2rem;
@@ -185,10 +368,17 @@
                                 border-radius: 10px;
                                 background-color: rgba(255, 255, 255, 0.801);
                                 border: 2px solid $white;
-                                padding: 1rem 5rem 1rem 2rem;
+                                padding: 1rem 2rem 1rem 2rem;
                                 border: none;
                                 box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
                                 cursor: pointer;
+                            }
+
+                            svg {
+                                width: 2.2rem;
+                                height: 2.2rem;
+                                object-fit: contain;
+                                pointer-events: none;
                             }
 
                             .content {
@@ -199,9 +389,11 @@
                                 gap: 2rem;
                                 display: grid;
                                 grid-template-columns: calc(50% - 1rem) calc(50% - 1rem);
-                                width: 400%;
-                                background-color: rgba(255, 255, 255, 0.801);
+                                width: 100%;
+                                background-color: #ffffff63;
+                                backdrop-filter: blur(3px);
                                 border-radius: 10px;
+
 
                                 .field-wrapper {
 
@@ -235,7 +427,9 @@
                                             font-weight: 500;
                                             color: $light-black;
                                             border-radius: 10px;
-                                            background-color: $white;
+                                            border: 1px solid $white;
+                                            background-color: rgba(255, 255, 255, 0.63);
+                                            backdrop-filter: blur(3px);
                                             padding: 1rem 5rem 1rem 2rem;
                                             border: none;
                                             box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
@@ -247,23 +441,23 @@
                                 }
                             }
 
-                            &::before {
-                                content: '';
-                                display: block;
-                                position: absolute;
-                                right: 1.5rem;
-                                top: 50%;
-                                transform: translateY(-50%);
-                                background: url("#{$imagesPath}/filters.svg") no-repeat center;
-                                background-position: center;
-                                background-size: contain;
-                                width: 2.2rem;
-                                height: 2.2rem;
-                                align-self: center;
-                                margin: auto 0 auto auto;
-                                z-index: 10;
-                                pointer-events: none;
-                            }
+                            // &::before {
+                            //     content: '';
+                            //     display: block;
+                            //     position: absolute;
+                            //     right: 1.5rem;
+                            //     top: 50%;
+                            //     transform: translateY(-50%);
+                            //     background: url("#{$imagesPath}/filters.svg") no-repeat center;
+                            //     background-position: center;
+                            //     background-size: contain;
+                            //     width: 2.2rem;
+                            //     height: 2.2rem;
+                            //     align-self: center;
+                            //     margin: auto 0 auto auto;
+                            //     z-index: 10;
+                            //     pointer-events: none;
+                            // }
 
 
                         }
