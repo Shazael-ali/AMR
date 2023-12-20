@@ -20,6 +20,7 @@
                     border-radius: 20px;
                     overflow: hidden;
                     width: 100%;
+                    margin: auto 0;
 
                     img {
                         width: 100%;
@@ -31,11 +32,51 @@
                 .cont {
                     margin: auto 0;
 
-                    p {
-                        font-size: 2.2rem;
-                        font-weight: 300;
-                        color: $light-black;
+                    #UseBlocks {
+
+                        .editor-view-wrapper {
+                            .editor-view {
+                                align-items: unset !important;
+                                padding: unset;
+
+                                .block-header,
+                                .block-paragraph,
+                                .block {
+                                    width: unset !important;
+                                    position: relative;
+
+                                    h2 {
+                                        font-size: 3rem;
+                                        font-weight: 600;
+                                        color: $light-black;
+                                        margin-bottom: 3rem;
+                                    }
+
+                                    p {
+                                        font-size: 2.2rem;
+                                        font-weight: 300;
+                                        color: $light-black;
+                                        margin-bottom: 2rem;
+                                    }
+
+                                    ul {
+                                        margin-bottom: 2rem;
+                                        list-style: circle;
+                                        padding-left: 2rem;
+
+                                        li {
+                                            font-size: 2.2rem;
+                                            font-weight: 300;
+                                            color: $light-black;
+                                        }
+                                    }
+                                }
+
+
+                            }
+                        }
                     }
+
                 }
             }
 
