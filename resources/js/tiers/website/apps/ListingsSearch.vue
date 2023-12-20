@@ -30,7 +30,7 @@ const toggleElt = ref<any>(null)
 const [model, newModel, destroyModel] = createModel(ListingsFilter)
 
 const activeListingType = ref<any>(props.listingTypes[0])
-const activePropertyType = ref<any>('Property Type')
+const activePropertyType = ref<any>(props.propertyTypes[0])
 const activeCountry = ref<any>('Country')
 const activePrice = ref<any>('Price Max')
 const activeBeds = ref<any>(null)
@@ -67,7 +67,7 @@ const refresh = () => {
 }
 
 const setActive = (active: string) => {
-  if (active == 'listingType') {
+  if (active == 'listingType' || active == 'search') {
     if (toggleElt.value) {
       toggleElt.value.closed()
     }
@@ -172,7 +172,7 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
       <a :href="baseUrl + '/off-plan'">Off-Plan</a>
     </div>
     <div class="search-area">
-      <Search v-model="keywords" @clear="clear" @search="search" @update:modelValue="update"
+      <Search v-model="keywords" @clear="clear" @search="search" @update:modelValue="update" @focus="setActive('search')"
         placeholder="Search a Property">
         <template #before-search>
           <div v-if="props.listingTypes.length > 0" class="filter" :class="{ 'active': activeDropDown == 'listingType' }">
@@ -185,10 +185,6 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
               </template>
             </div>
             <div class="dropdown" :class="{ 'active': activeDropDown == 'listingType' }">
-              <div class="dropdown-item" :class="{ 'active': activeListingType == 'Listing Type' }"
-                @click="setFieldValue('listingType', null)">
-                <span>Listing Type</span>
-              </div>
               <div v-for="(item, i) in props.listingTypes" :key="i" class="dropdown-item"
                 :class="{ 'active': activeListingType.value == item.value }"
                 @click="setFieldValue('listingType', item.value)">

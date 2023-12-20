@@ -11,7 +11,7 @@ type Props = {
 
 const { modelValue, placeholder = '' } = defineProps<Props>();
 
-const emit = defineEmits(["update:modelValue", "clear", "search"]);
+const emit = defineEmits(["update:modelValue", "clear", "search", "focus"]);
 
 const changeValue = (event) => {
   emit("update:modelValue", event.target.value.trim());
@@ -21,6 +21,10 @@ const clear = () => {
 };
 const search = () => {
   emit("search");
+};
+
+const focus = () => {
+  emit("focus");
 };
 </script>
 <template>
@@ -34,8 +38,9 @@ const search = () => {
     <template v-if="$slots['before-search']">
       <slot name="before-search"> </slot>
     </template>
-    <input type="text" class="form-control" :placeholder="placeholder =='' ? translate('Search...') : placeholder " :value="modelValue"
-      @input="changeValue($event)" @keydown.stop.enter="search" @keydown.stop.esc="clear" />
+    <input type="text" class="form-control" :placeholder="placeholder == '' ? translate('Search...') : placeholder"
+      :value="modelValue" @input="changeValue($event)" @keydown.stop.enter="search" @keydown.stop.esc="clear"
+      @focus="focus" />
     <template v-if="$slots['after-search']">
       <slot name="after-search"> </slot>
     </template>
