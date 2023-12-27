@@ -137,6 +137,13 @@ class DefaultController extends Controller
         return $this->render("signup.twig");
     }
 
+    public function actionCompare($idFirst, $idSecond)
+    {
+        $listingFirst = Content::findOne($idFirst);
+        $listingSecond = Content::findOne($idSecond);
+        return $this->render("compare.twig", ['listingFirst' => $listingFirst, 'listingSecond' => $listingSecond]);
+    }
+
     public function actionListWithUs()
     {
         return $this->render("list-with-us.twig");

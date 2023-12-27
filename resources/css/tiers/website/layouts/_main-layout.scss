@@ -254,12 +254,17 @@ html {
 
 
             &.show {
+                width: 100% !important;
+                height: 100% !important;
                 background-color: #d8e7ee63;
                 -webkit-backdrop-filter: blur(3px);
                 backdrop-filter: blur(3px);
             }
         }
 
+        .modal-fullscreen {
+            width: 100% !important;
+        }
 
     }
 

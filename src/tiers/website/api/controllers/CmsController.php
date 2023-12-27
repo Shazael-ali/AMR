@@ -154,6 +154,19 @@ class CmsController extends Controller
         return  $query->all();
     }
 
+    public function actionListingsCompare()
+    {
+        $listingId = post("listing");
+        $listing = Content::findOne($listingId);
+
+        $compareListings = Content::find()->where([
+            'status' => ContentStatus::ACTIVE->value, 'JSON_EXTRACT(content.attrs, \'$.listingType\')' => $listing->attrs['listingType'],
+            'JSON_EXTRACT(content.attrs, \'$.propertyType\')' => $listing->attrs['propertyType']
+        ])->andWhere(['<>', 'id', $listingId])->all();
+
+        return $compareListings;
+    }
+
     public function actionProjects($country, $category = null, $page = 1, $pageSize = 6)
     {
 

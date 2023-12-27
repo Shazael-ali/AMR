@@ -45,6 +45,7 @@ $content->col2()->field("images")->label("Images")->type("repeater")->defaultVal
     ]
 ]);
 $content->col3()->field('photos')->label('Photos')->type('string');
+$content->col3()->field('amenities')->label('Amenities')->type('string');
 $content->col3()->field('developer')->label('Developer')->type('string');
 $content->col3()->field('developerLogo')->label('Developer Logo')->type('image')->prop("accept", ['image/*']);
 

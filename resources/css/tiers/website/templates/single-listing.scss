@@ -13,7 +13,6 @@
 
                 }
 
-
                 .modal-body {
                     display: flex;
 
@@ -775,4 +774,219 @@
             padding: 0;
         }
     }
+
+    .compareModal {
+        .modal-dialog {
+            .modal-content {
+                border-radius: 20px;
+                overflow: hidden;
+                padding: 0 2.5rem;
+
+                .modal-header {
+                    position: relative;
+                    padding: 0;
+                    border: 0;
+                    padding: 3rem 0;
+                    text-align: center;
+                    display: flex;
+
+
+                    h5 {
+                        font-size: 3.5rem;
+                        color: $light-black;
+                        font-weight: 600;
+                        text-align: center;
+                        margin: auto;
+                    }
+
+                    .btn-close {
+                        position: absolute;
+                        right: 0;
+                        top: 50%;
+                        transform: translateY(-50%);
+                    }
+                }
+
+                .modal-body {
+                    padding: 0;
+
+                    .search {
+                        width: 100%;
+                        margin-bottom: 3rem;
+                        position: relative;
+
+                        input {
+                            background-color: $gray;
+                            font-size: 1.6rem;
+                            border: 1px solid $white;
+                            border-radius: 10px;
+                            color: $light-black;
+                            outline: none;
+                            box-shadow: 0;
+                            width: 100%;
+                            padding: 1.2rem 2rem;
+
+                            &::placeholder {
+                                font-style: italic;
+                                color: $light-black;
+                            }
+
+                            @include xl() {
+                                padding: 2rem 2.4rem;
+
+                            }
+                        }
+
+                        button {
+                            position: absolute;
+                            top: 50%;
+                            right: 1rem;
+                            transform: translateY(-50%);
+                            border-radius: 50%;
+                            width: 30px !important;
+                            height: 30px !important;
+                            pointer-events: none;
+
+                            svg {
+                                width: 90%;
+                                object-fit: contain;
+                                object-position: center;
+                            }
+
+
+
+                        }
+                    }
+
+                    .items {
+                        max-height: 600px;
+                        overflow-y: auto;
+
+                        .item {
+                            .col {
+                                .image {
+                                    width: 90%;
+                                    height: 150px;
+                                    position: relative;
+
+                                    @include sm() {
+                                        width: 100%;
+                                    }
+
+                                    .img {
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                    }
+
+                                    .purpose {
+                                        position: absolute;
+                                        top: 0;
+                                        left: 4%;
+
+                                        p {
+                                            position: absolute;
+                                            top: 50%;
+                                            left: 50%;
+                                            transform: translate(-50%, -50%);
+                                            color: $white;
+                                            font-size: 1.8rem;
+                                            text-transform: capitalize;
+                                            z-index: 1;
+                                        }
+
+                                        img {
+                                            position: relative;
+                                            width: 100%;
+                                            object-fit: contain;
+                                        }
+                                    }
+
+                                }
+
+                                .cont {
+                                    width: 97%;
+                                    height: 100%;
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: space-between;
+
+                                    @include sm() {
+                                        margin-top: 2rem;
+                                        gap: 2rem;
+                                    }
+
+                                    h3 {
+                                        font-size: 2rem;
+                                        font-weight: 500;
+                                        color: $light-black;
+                                        line-height: 1.3;
+                                    }
+
+                                    h4 {
+                                        font-size: 2.5rem;
+                                        font-weight: 500;
+                                        color: $light-black;
+                                        line-height: 1.3;
+                                    }
+
+                                    a {
+                                        display: block;
+                                        border-radius: 15px;
+                                        background-color: $black;
+                                        color: $white;
+                                        text-align: center;
+                                        padding: 1rem 2.2rem;
+                                        width: fit-content;
+                                    }
+                                }
+
+                            }
+
+                            &:not(:first-child) {
+                                margin-top: 1.5rem;
+                            }
+
+                            &:last-child {
+                                margin-bottom: 1.5rem;
+                            }
+
+                            @include sm() {
+                                padding-right: 1rem;
+
+                                .col {
+                                    display: contents;
+                                }
+
+                                &:not(:first-child) {
+                                    margin-top: 2rem;
+                                }
+
+                                &:last-child {
+                                    margin-bottom: 2rem;
+                                }
+
+                            }
+                        }
+
+
+                        &::-webkit-scrollbar {
+                            width: 8px; // Set the width of the scrollbar
+                        }
+
+                        &::-webkit-scrollbar-thumb {
+                            background-color: $light-black; // Set the color of the thumb
+                            border-radius: 8px; // Set the border radius of the thumb
+                        }
+
+                        &::-webkit-scrollbar-track {
+                            background-color: $gray; // Set the color of the track
+                            border-radius: 8px; // Set the border radius of the track
+                        }
+                    }
+                }
+            }
+        }
+    }
+
 }

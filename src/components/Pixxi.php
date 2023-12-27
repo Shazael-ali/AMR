@@ -91,6 +91,7 @@ class Pixxi extends Component
                 $price = $property['price'];
                 $size = $property['size'];
                 $photos = $property['photos']; //array
+                $amenities = $property['amenities']; //array
                 $bedRooms = $property['bedRooms'];
                 $propertyType = $property['propertyType']; //array exemple RESIDENTIAL
                 $agent = $property['agent']; // id-phone-email-avatar-name
@@ -129,6 +130,11 @@ class Pixxi extends Component
                         $attrs['photos'] = implode(',', $photos);
                     } else {
                         $attrs['photos'] = null;
+                    }
+                    if ($amenities) {
+                        $attrs['amenities'] = implode(',', $amenities);
+                    } else {
+                        $attrs['amenities'] = null;
                     }
 
                     if ($listingType == 'SELL') {
@@ -252,6 +258,11 @@ class Pixxi extends Component
                         $attrs['photos'] = implode(',', $photos);
                     } else {
                         $attrs['photos'] = null;
+                    }
+                    if ($amenities) {
+                        $attrs['amenities'] = implode(',', $amenities);
+                    } else {
+                        $attrs['amenities'] = null;
                     }
                     $attrs['developer'] = $developer;
 

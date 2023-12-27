@@ -17,7 +17,7 @@ return [
     'careers' => '/default/careers',
     'property-management' => '/default/property-management',
     'mortage-calculator' => '/default/mortage-calculator',
-
+    'compare/<idFirst:\d+>/<idSecond:\d+>' => '/default/compare',
     // [
     //     "route" => "/default/content",
     //     "pattern" => "About",
