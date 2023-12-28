@@ -561,6 +561,9 @@ newModel({ listingType: props.activeCategory.category_id })
                 </template>
             </div>
         </template>
+        <template v-else>
+            <h6>Can't find your property? Please contact us</h6>
+        </template>
         <template v-if="isThereMore">
             <Button class="loadMore" ref="btnElt" @click="loadMore">Load More</Button>
         </template>
