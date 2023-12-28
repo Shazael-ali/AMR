@@ -32,6 +32,7 @@ const displayFlex = ref<boolean>(false)
 const baseUrl = metadata()?.url?.base.absolute;
 const btnElt = ref<any>(null)
 const numPage = ref<number>(1);
+const activeCategoryTitle = ref<string>(props.activeCategory.title)
 const [model, newModel, destroyModel] = createModel(ListingsFilter)
 
 interface Item {
@@ -145,10 +146,10 @@ const setFieldValue = (field: string, value: any) => {
 
         if (field === 'listingType') {
             const newActiveListingType = props.listingTypes.find((item) => item.value === value);
-
             // Update activeListingType ref
             if (newActiveListingType) {
                 activeListingType.value = newActiveListingType;
+                activeCategoryTitle.value = newActiveListingType.label
             } else {
                 activeListingType.value = 'Listing Type'
             }
@@ -202,7 +203,7 @@ newModel({ listingType: props.activeCategory.category_id })
 <template>
     <div class="container">
         <div class="head">
-            <h1>Properties for {{ props.activeCategory.title.toLowerCase() }}</h1>
+            <h1>Properties for {{ activeCategoryTitle.toLowerCase() }}</h1>
             <p> {{ numberWithCommas(listingsCount) }} Properties found in</p>
         </div>
         <div v-if="model" class="filters">

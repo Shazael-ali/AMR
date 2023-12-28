@@ -108,7 +108,7 @@ const create = () => {
     <div class="swiper listings-swiper" ref="swiperElt" data-aos="fade">
         <div v-if="apartments.length > 0" class="swiper-wrapper">
             <div v-for="(apartment, i) in apartments" :key="i" class="swiper-slide">
-                <div class="apartment">
+                <a :href="apartment.url" class="apartment">
                     <div class="image">
                         <template
                             v-if="apartment.attrs.photos != null && apartment.attrs.photos.split(',').length > 0 && apartment.attrs.photos.split(',')[0] != ''">
@@ -123,7 +123,7 @@ const create = () => {
                             <p>{{ apartment.listingType.toLowerCase() }}</p>
                             <img :src="baseUrl + '/images/purposeTab.svg'" alt="">
                         </div>
-                        <div class="favorite" @click="addToWishlist(apartment.id, $event)">
+                        <div class="favorite" @click.prevent="addToWishlist(apartment.id, $event)">
                             <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"
                                 :class="{ 'active': props.wishlistItems.includes(apartment.id) }">
                                 <path
@@ -165,7 +165,7 @@ const create = () => {
                             <a :href="apartment.url"></a>
                         </div>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </div>
