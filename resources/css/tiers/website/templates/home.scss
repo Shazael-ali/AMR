@@ -775,6 +775,9 @@
                                                 }
 
                                                 .dropdown-menu {
+                                                    max-height: 35rem;
+                                                    overflow: auto;
+
                                                     .dropdown-item {
                                                         font-size: 1.6rem;
                                                     }

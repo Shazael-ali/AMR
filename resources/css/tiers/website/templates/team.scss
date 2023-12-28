@@ -43,7 +43,7 @@
             .item {
                 display: flex;
                 flex-direction: column;
-                width: flexGapWidth(4, $gap);
+                width: calc((100% - (3 * 30px)) / 4);
 
                 .img {
                     width: 100%;
@@ -113,6 +113,10 @@
             @include sm() {
                 gap: 0;
                 flex-direction: column;
+
+                .item {
+                    width: 100%;
+                }
             }
         }
     }
