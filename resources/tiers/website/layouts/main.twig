@@ -21,7 +21,7 @@
 						<img src="{{ "general.logo" | setting | at('url') }}" alt="">
 					</div>
 				</a>
-				{{"website/menu#nav" | vue({list: navMenu(),location:'header'})}}
+				{{"website/menu#nav" | vue({list: navMenu(),location:'header',click : true})}}
 				<div class="actions">
 					<a class="list-with" href="{{ "default/list-with-us" | url }}">
 						<p>List with us</p>

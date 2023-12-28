@@ -2,14 +2,23 @@
     .body-wrapper {
         .offplans-section {
             padding: 10rem 0;
+
             .container {
                 display: grid;
                 grid-template-columns: 24% 24% 24% 24%;
                 justify-content: space-between;
+
                 .offplan {
                     height: 100%;
                     display: flex;
                     flex-direction: column;
+                    cursor: pointer;
+
+                    a {
+                        display: flex;
+                        flex-direction: column;
+                        height: 100%;
+                    }
 
                     .image {
                         width: 100%;
@@ -85,6 +94,9 @@
                         .price {
                             a {
                                 display: flex;
+                                flex-direction: row;
+                                height: unset;
+                                display: flex;
                                 align-items: center;
                                 justify-content: space-between;
                                 font-size: 2.2rem;
@@ -117,35 +129,43 @@
                             }
                         }
                     }
-                    &:not(:nth-child(-n+4)){
+
+                    &:not(:nth-child(-n+4)) {
                         margin-top: 2rem;
                     }
                 }
-                
+
             }
-            @include md(){
-                .container{
+
+            @include md() {
+                .container {
                     grid-template-columns: 31% 31% 31%;
-                    .offplan{
-                        &:not(:nth-child(-n+4)){
+
+                    .offplan {
+                        &:not(:nth-child(-n+4)) {
                             margin-top: unset;
                         }
-                        &:not(:nth-child(-n+3)){
+
+                        &:not(:nth-child(-n+3)) {
                             margin-top: 3rem;
                         }
                     }
                 }
             }
-            @include sm(){
+
+            @include sm() {
                 padding: 8rem 0;
-                .container{
+
+                .container {
                     grid-template-columns: 100%;
-                    .offplan{
-                  
-                        &:not(:nth-child(-n+3)){
+
+                    .offplan {
+
+                        &:not(:nth-child(-n+3)) {
                             margin-top: unset;
                         }
-                        &:not(:first-child){
+
+                        &:not(:first-child) {
                             margin-top: 3rem;
                         }
                     }

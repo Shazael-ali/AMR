@@ -62,8 +62,13 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
 
             if (headerOffsetTop >= headerHeight && headerOffsetTop < headerHeight + bannerHeight) {
                 header.classList.add('transparent');
+                header.classList.remove('white');
             } else {
                 header.classList.remove('transparent');
+                header.classList.remove('white');
+            }
+            if (headerOffsetTop > headerHeight + bannerHeight) {
+                header.classList.add('white');
             }
         }
 
