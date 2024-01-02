@@ -63,11 +63,11 @@
                                 &:not(.sub-menu-item) {
                                     padding: 3.3rem 0;
 
-                                    &:has(.sub-menu) {
-                                        a {
-                                            pointer-events: none;
-                                        }
-                                    }
+                                    // &:has(.sub-menu) {
+                                    //     a {
+                                    //         pointer-events: none;
+                                    //     }
+                                    // }
 
                                     // &::after {
                                     //     content: '';
@@ -149,7 +149,7 @@
                                     }
                                 }
 
-                                &:hover {
+                                &.menu-item-active {
 
                                     &:not(.sub-menu-item) {
                                         &::after {

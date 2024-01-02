@@ -40,21 +40,28 @@ const data = ref<Item[]>(list.map((item: Item) => {
 
 const toggle = (index: number, item: Item) => {
     if (data.value[index].sub?.length > 0) {
+        console.log(1);
+
         if (!data.value[index].active) {
+            console.log(2);
+
             data.value.map(item => {
                 item.active = false;
             });
         }
+        console.log(3);
+
         data.value[index].active = !data.value[index].active
+        console.log(4);
 
     } else {
         if (click) {
             document.location.href = item.url
+            console.log(5);
         }
     }
 
 }
-
 
 </script>
 <style scoped lang="scss">
