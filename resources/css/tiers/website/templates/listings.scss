@@ -104,6 +104,10 @@
                                     font-size: 2rem;
                                     font-weight: 500;
                                     color: $light-black;
+                                    max-width: 12ch;
+                                    white-space: nowrap;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
                                 }
 
                                 &::after {
@@ -427,6 +431,16 @@
                             @include sm() {
                                 display: flex;
                             }
+                        }
+
+                        @include md() {
+                            width: 120%;
+                            transform: translateX(-9%);
+                        }
+
+                        @include sm() {
+                            width: unset;
+                            transform: unset;
                         }
 
                     }

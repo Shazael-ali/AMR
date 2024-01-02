@@ -437,6 +437,21 @@ newModel({ listingType: props.activeCategory.category_id })
                                 </div>
                             </div>
                         </div>
+                        <div v-if="areas.length > 0" class="filter" :class="{ 'active': activeDropDown == 'area' }">
+                            <div class="select" @click="setActive('area')">
+                                <p>{{ activeArea }}</p>
+                            </div>
+                            <div class="dropdown" :class="{ 'active': activeDropDown == 'area' }">
+                                <div class="dropdown-item" :class="{ 'active': activeArea == 'Area' }"
+                                    @click="setFieldValue('area', null)">
+                                    <span>Area</span>
+                                </div>
+                                <div v-for="(item, i) in areas" :key="i" class="dropdown-item"
+                                    :class="{ 'active': activeArea == item }" @click="setFieldValue('area', item)">
+                                    <span>{{ item }}</span>
+                                </div>
+                            </div>
+                        </div>
                         <!--<SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType"
                             prompt="Property Type" @update="refresh">
                         </SelectInput>
