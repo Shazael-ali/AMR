@@ -1,6 +1,4 @@
 .route-default-careers {
-
-
     .careers-banner {
         position: relative;
 
@@ -27,130 +25,138 @@
             .cont {
                 width: 100%;
                 margin: auto;
+                text-align: center;
 
                 h1 {
-                    font-size: 4.5rem;
+                    font-size: 5.5rem;
                     font-weight: 600;
                     color: $white;
                 }
 
                 h2 {
-                    font-size: 4.5rem;
+                    font-size: 5.5rem;
                     font-weight: 600;
                     color: $white;
                 }
 
                 p {
-                    font-size: 1.7rem;
+                    font-size: 2rem;
                     color: $white;
                     margin-top: 2rem;
                 }
             }
 
-            .positions {
-                margin-top: 8rem;
 
-                h1 {
-                    font-size: 3.5rem;
-                    font-weight: 600;
-                    color: $white;
-                    margin-bottom: 4rem;
-                }
-
-                .items {
-                    height: 335px;
-                    overflow-y: auto;
-                    padding-right: 5px;
-
-                    @include lg() {
-                        height: 250px;
-                    }
-
-                    @include xs() {
-                        height: 350px;
-                    }
-
-                    .item {
-                        .career {
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 2.2rem 2.5rem;
-                            background-color: rgba(255, 255, 255, 0.349);
-                            backdrop-filter: blur(3px);
-                            border-radius: 20px;
-
-                            h3 {
-                                font-size: 2.2rem;
-                                font-weight: 700;
-                                color: $white;
-                                width: 50%;
-
-                            }
-
-                            h4 {
-                                font-size: 2.2rem;
-                                color: $white;
-                                font-weight: 500;
-                                background-color: $black;
-                                width: fit-content;
-                                padding: 1.7rem 3rem;
-                                border-radius: 10px;
-                            }
-
-                            @include xs() {
-                                flex-direction: column;
-                                align-items: unset;
-
-                                h3 {
-                                    width: 100%;
-                                    font-size: 2.6rem;
-                                }
-
-                                h4 {
-                                    width: 100%;
-                                    margin-top: 3rem;
-                                    font-size: 2.4rem;
-                                    text-align: center;
-                                }
-                            }
-                        }
-
-                        &:not(:first-child) {
-                            margin-top: 2rem;
-                        }
-                    }
-
-                    &::-webkit-scrollbar {
-                        width: 6px;
-                        /* Set the width of the scrollbar */
-                    }
-
-                    &::-webkit-scrollbar-thumb {
-                        background-color: rgba(255, 255, 255, 0.753);
-                        /* Set the color of the scrollbar thumb */
-                        border-radius: 3px;
-                        backdrop-filter: blur(3px);
-                        /* Set the radius of the scrollbar thumb */
-                    }
-
-                    &::-webkit-scrollbar-track {
-                        background-color: transparent;
-                        /* Set the background color of the scrollbar track to transparent */
-                    }
-                }
-
-
-            }
         }
 
         @include lg() {
-            height: 600px;
+            height: 400px;
         }
 
         @include xs() {
-            height: 800px;
+            height: 500px;
         }
     }
+
+
+
+
+    .positions {
+        padding: 5rem 0;
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: $white;
+            margin-bottom: 4rem;
+        }
+
+        .items {
+            // height: 335px;
+            // overflow-y: auto;
+            // padding-right: 5px;
+
+            // @include lg() {
+            //     height: 250px;
+            // }
+
+            // @include xs() {
+            //     height: 350px;
+            // }
+
+            .item {
+                box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+                border-radius: 20px;
+                overflow: hidden;
+
+                .career {
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 2.2rem 2.5rem;
+                    background-color: $white;
+
+                    h3 {
+                        font-size: 2.2rem;
+                        font-weight: 700;
+                        color: $black;
+                        width: 50%;
+
+                    }
+
+                    h4 {
+                        font-size: 2.2rem;
+                        color: $white;
+                        font-weight: 500;
+                        background-color: $black;
+                        width: fit-content;
+                        padding: 1.7rem 3rem;
+                        border-radius: 10px;
+                    }
+
+                    @include xs() {
+                        flex-direction: column;
+                        align-items: unset;
+
+                        h3 {
+                            width: 100%;
+                            font-size: 2.6rem;
+                        }
+
+                        h4 {
+                            width: 100%;
+                            margin-top: 3rem;
+                            font-size: 2.4rem;
+                            text-align: center;
+                        }
+                    }
+                }
+
+                &:not(:first-child) {
+                    margin-top: 2rem;
+                }
+            }
+
+            // &::-webkit-scrollbar {
+            //     width: 6px;
+            //     /* Set the width of the scrollbar */
+            // }
+
+            // &::-webkit-scrollbar-thumb {
+            //     background-color: rgba(255, 255, 255, 0.753);
+            //     /* Set the color of the scrollbar thumb */
+            //     border-radius: 3px;
+            //     backdrop-filter: blur(3px);
+            //     /* Set the radius of the scrollbar thumb */
+            // }
+
+            // &::-webkit-scrollbar-track {
+            //     background-color: transparent;
+            //     /* Set the background color of the scrollbar track to transparent */
+            // }
+        }
+    }
+
+
 
 
     .team-says {

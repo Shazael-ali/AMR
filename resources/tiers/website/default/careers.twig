@@ -9,7 +9,10 @@
 			<h2>{{default.local.banner_subtitle | nl2br}}</h2>
 			<p>{{default.local.head_subtitle | nl2br}}</p>
 		</div>
-		<div class="positions">
+
+	</section>
+	<section class="positions">
+		<div class="container">
 			<h1>{{default.local.head_title}}</h1>
 			<div class="items">
 				{% contents type="careers" sort="-position" %}
@@ -25,12 +28,11 @@
 			</div>
 		</div>
 	</section>
-
-	<section class="team-says">
-		<div class="container">
-			<h2>What Our Team Says</h2>
-			{% contents type="says" sort="-position" %}
-			{{ "website/says" | vue({says : contents}) }}
-			{% endcontents %}
-		</div>
-	</section>
+	<!--<section class="team-says">
+				<div class="container">
+					<h2>What Our Team Says</h2>
+					{% contents type="says" sort="-position" %}
+					{{ "website/says" | vue({says : contents}) }}
+					{% endcontents %}
+				</div>
+			</section>-->
