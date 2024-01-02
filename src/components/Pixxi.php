@@ -86,6 +86,7 @@ class Pixxi extends Component
                 $title = $property['title'];
                 $description = $property['description'];
                 $community = $property['community'];
+                $region = $property['region'];
                 $developer = $property['developer'];
                 $listingType = $property['listingType'];
                 $price = $property['price'];
@@ -113,6 +114,7 @@ class Pixxi extends Component
                     $attrs = [
                         'listingType' => $listingType,
                         'community' => $community,
+                        'region' => $region,
                         'price'  => $price,
                         'size' => $size,
                         'bedRooms' => $bedRooms,
@@ -244,6 +246,7 @@ class Pixxi extends Component
                     //Edit ATTRS fields
                     $attrs['listingType'] = $listingType;
                     $attrs['community'] = $community;
+                    $attrs['region'] = $region;
                     $attrs['price'] = $price;
                     $attrs['size'] = $size;
                     $attrs['bedRooms'] = $bedRooms;

@@ -6,6 +6,7 @@ import Swiper, { Navigation, Pagination } from 'swiper';
 import { api } from '@/lib/api';
 import { numberWithCommas } from '@/lib/helper/numbers';
 import { beds, baths, prices } from '@/lib/helper/property';
+import { areas } from '@/lib/vars';
 import { metadata } from '@/lib/metadata';
 import { addToWishlist } from '@/lib/helper/property';
 import Button from '@/modules/bootstrap/components/Button.vue';
@@ -47,6 +48,7 @@ const activeListingType = ref<any>(
 const activePropertyType = ref<any>('Property Type')
 const activeCountry = ref<any>('Country')
 const activePrice = ref<any>('Price Max')
+const activeArea = ref<any>('Area')
 const activeBeds = ref<any>(null)
 const activeBaths = ref<any>(null)
 const ToggleButtonElt = ref<any>(null)
@@ -182,6 +184,14 @@ const setFieldValue = (field: string, value: any) => {
                 activePrice.value = newPrice;
             } else {
                 activePrice.value = 'Price Max'
+            }
+        }
+
+        if (field === 'area') {
+            if (value) {
+                activeArea.value = value;
+            } else {
+                activeArea.value = 'Area'
             }
         }
 
@@ -335,13 +345,24 @@ newModel({ listingType: props.activeCategory.category_id })
                 </div>
             </div>
 
+            <div v-if="areas.length > 0" class="filter" :class="{ 'active': activeDropDown == 'area' }">
+                <div class="select" @click="setActive('area')">
+                    <p>{{ activeArea }}</p>
+                </div>
+                <div class="dropdown" :class="{ 'active': activeDropDown == 'area' }">
+                    <div class="dropdown-item" :class="{ 'active': activeArea == 'Area' }"
+                        @click="setFieldValue('area', null)">
+                        <span>Area</span>
+                    </div>
+                    <div v-for="(item, i) in areas" :key="i" class="dropdown-item" :class="{ 'active': activeArea == item }"
+                        @click="setFieldValue('area', item)">
+                        <span>{{ item }}</span>
+                    </div>
+                </div>
+            </div>
             <!--<SelectInput class="parent-filter" no-label :options="prices" :field="model?.price" prompt="Price Max"
                 @update="refresh">
             </SelectInput>-->
-
-
-
-
 
             <div class="more-filters">
                 <ToggleButton ref="ToggleButtonElt" @opened="setActive('more')">More Filters

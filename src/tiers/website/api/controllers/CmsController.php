@@ -95,6 +95,11 @@ class CmsController extends Controller
                 $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.bedRooms\')' => $data['beds']]);
             }
         }
+
+        if ($data['area']) {
+            $query->andWhere(['like', 'JSON_EXTRACT(content.attrs, \'$.region\')', $data['area']]);
+        }
+
         if ($data['listingType']) {
             $query->innerJoin('content_category listingTypeCat', 'content.id = listingTypeCat.content_id');
             $query->andWhere(['listingTypeCat.category_id' => $data['listingType']]);

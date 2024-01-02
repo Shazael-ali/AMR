@@ -27,6 +27,10 @@ export class ListingsFilter extends Model {
         return this.field("price", 'Price', this.initData?.price ?? '')
     }
 
+    get area(): Field {
+        return this.field("area", 'Area', this.initData?.area ?? '')
+    }
+
     get location(): Field {
         return this.field("location", 'Location', this.initData?.location ?? '')
     }
