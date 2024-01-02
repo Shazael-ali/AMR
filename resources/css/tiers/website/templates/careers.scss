@@ -1,6 +1,7 @@
 .route-default-careers {
     .careers-banner {
         position: relative;
+        height: 53rem;
 
         .lg {
             height: 100%;
@@ -49,11 +50,7 @@
 
         }
 
-        @include lg() {
-            height: 400px;
-        }
-
-        @include xs() {
+        @include sm () {
             height: 500px;
         }
     }
