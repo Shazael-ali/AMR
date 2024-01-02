@@ -36,6 +36,8 @@ const languages: Item[] = [
     { label: 'English', value: 'english' },
 ]
 
+const activeDropDown = ref<any>(null)
+const activeLanguage = ref<any>(languages[0].label)
 
 const send = () => {
     const data: any = model.value?.data
@@ -46,6 +48,23 @@ const send = () => {
         );
         buttonElt.value.stop()
     });
+}
+
+const setActive = (active: string) => {
+    activeDropDown.value = activeDropDown.value === active ? null : active;
+};
+
+const setFieldValue = (field: string, value: any) => {
+    if (model.value && field in model.value) {
+
+        model.value[field].update(value);
+
+        if (field === 'language') {
+            if (value) {
+                activeLanguage.value = value.label;
+            }
+        }
+    }
 }
 
 newModel()
@@ -73,9 +92,22 @@ newModel()
                             </PhoneInput>
                         </div>
                         <div class="field col-12">
-                            <SelectInput noLabel :field="model?.language" :options="languages"
+                            <div v-if="languages.length > 0" class="filter"
+                                :class="{ 'active': activeDropDown == 'language' }">
+                                <div class="select" @click="setActive('type')">
+                                    <p>{{ activeLanguage }}</p>
+                                </div>
+                                <div class="dropdown" :class="{ 'active': activeDropDown == 'type' }">
+                                    <div v-for="(item, i) in languages" :key="i" class="dropdown-item"
+                                        :class="{ 'active': activeLanguage == item.label }"
+                                        @click="setFieldValue('type', item)">
+                                        <span>{{ item.label }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<SelectInput noLabel :field="model?.language" :options="languages"
                                 :placeholder="model.language.label + '*'">
-                            </SelectInput>
+                            </SelectInput>-->
                         </div>
                         <div class="field col-12">
                             <TextInput noLabel :field="model?.message" :placeholder="model.message.label + '*'">

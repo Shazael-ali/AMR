@@ -5,7 +5,7 @@ import { onMounted, ref, nextTick } from 'vue';
 import { createModel } from '@/modules/form/hooks/model';
 import { ListingsFilter } from '@/forms/listings-filter';
 import { api } from '@/lib/api';
-import SelectInput from '@/modules/form/components/SelectInput.vue';
+import { areas } from '@/lib/vars';
 import { metadata } from '@/lib/metadata';
 import ToggleButton from '@/modules/bootstrap/components/ToggleButton.vue';
 import { beds, baths, prices } from '@/lib/helper/property';
@@ -33,6 +33,7 @@ const activeListingType = ref<any>(props.listingTypes[0])
 const activePropertyType = ref<any>(props.propertyTypes[0])
 const activeCountry = ref<any>('Country')
 const activePrice = ref<any>('Price Max')
+const activeArea = ref<any>('Area')
 const activeBeds = ref<any>(null)
 const activeBaths = ref<any>(null)
 const activeDropDown = ref<any>(null)
@@ -139,6 +140,14 @@ const setFieldValue = (field: string, value: any) => {
         activePrice.value = newPrice;
       } else {
         activePrice.value = 'Price Max'
+      }
+    }
+
+    if (field === 'area') {
+      if (value) {
+        activeArea.value = value;
+      } else {
+        activeArea.value = 'Area'
       }
     }
 
@@ -276,7 +285,21 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
                 </div>
               </div>
             </div>
-
+            <div v-if="areas.length > 0" class="filter" :class="{ 'active': activeDropDown == 'area' }">
+              <div class="select" @click="setActive('area')">
+                <p>{{ activeArea }}</p>
+              </div>
+              <div class="dropdown" :class="{ 'active': activeDropDown == 'area' }">
+                <div class="dropdown-item" :class="{ 'active': activeArea == 'Area' }"
+                  @click="setFieldValue('area', null)">
+                  <span>Area</span>
+                </div>
+                <div v-for="(item, i) in areas" :key="i" class="dropdown-item" :class="{ 'active': activeArea == item }"
+                  @click="setFieldValue('area', item)">
+                  <span>{{ item }}</span>
+                </div>
+              </div>
+            </div>
             <!-- <SelectInput class="toggle-select" no-label :options="props.propertyTypes" :field="model?.propertyType"
               prompt="Property Type" @update="refresh">
             </SelectInput>

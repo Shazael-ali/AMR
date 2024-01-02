@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { createModel } from '@/modules/form/hooks/model';
 import StringInput from '@/modules/form/components/StringInput.vue';
-import SelectInput from '@/modules/form/components/SelectInput.vue';
 import Button from '@/modules/bootstrap/components/Button.vue';
 import { AssessmentForm } from '@/forms/assessment-form';
 import { api } from '@/lib/api';
@@ -23,6 +22,8 @@ const types: Item[] = [
     { label: 'Rent', value: 'rent' },
 ]
 
+const activeDropDown = ref<any>(null)
+const activeType = ref<any>(types[0].label)
 
 const send = () => {
 
@@ -34,6 +35,23 @@ const send = () => {
         );
         buttonElt.value.stop()
     });
+}
+
+const setActive = (active: string) => {
+    activeDropDown.value = activeDropDown.value === active ? null : active;
+};
+
+const setFieldValue = (field: string, value: any) => {
+    if (model.value && field in model.value) {
+
+        model.value[field].update(value);
+
+        if (field === 'type') {
+            if (value) {
+                activeType.value = value.label;
+            }
+        }
+    }
 }
 
 newModel()
@@ -58,8 +76,19 @@ newModel()
                     </PhoneInput>
                 </div>
                 <div class="field col-12">
-                    <SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">
-                    </SelectInput>
+                    <div v-if="types.length > 0" class="filter" :class="{ 'active': activeDropDown == 'type' }">
+                        <div class="select" @click="setActive('type')">
+                            <p>{{ activeType }}</p>
+                        </div>
+                        <div class="dropdown" :class="{ 'active': activeDropDown == 'type' }">
+                            <div v-for="(item, i) in types" :key="i" class="dropdown-item"
+                                :class="{ 'active': activeType == item.label }" @click="setFieldValue('type', item)">
+                                <span>{{ item.label }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">
+                    </SelectInput>-->
                 </div>
                 <div class="field col-12">
                     <StringInput noLabel :field="model?.property_address" :placeholder="model.property_address.label + '*'">
