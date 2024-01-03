@@ -83,5 +83,13 @@ $content->col2()->field('link2')->label('Second link')->type('string');
 $content->col2()->field('link3')->label('third link')->type('string');
 
 $content->col3()->field('brochure')->label('Brochure (OFF_PLAN)')->type('file')->prop("accept",  ['application/pdf']);
-
+$nearbyLocations = $setting->repeater("nearbyLocations");
+$content->col2()->field("nearbyLocations")->label("Nearby Locations")->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $nearbyLocations->field("location")->label("Location")->type("string")->toArray()
+    ],
+    [
+        $nearbyLocations->field("distance")->label("Distance")->type("string")->toArray()
+    ]
+]);
 return $content();

@@ -807,6 +807,82 @@
 			}
 		}
 
+		.map {
+			padding: 0 0 10rem;
+			.container {
+				position: relative;
+				display: flex;
+
+				iframe {
+					width: 100%;
+					border-radius: 20px;
+					overflow: hidden;
+					.gmnoprint {
+						display: none !important;
+					}
+					@include sm() {
+						border-radius: 0;
+						border-top-left-radius: 20px;
+						border-top-right-radius: 20px;
+					}
+				}
+				.nearby-locations {
+					position: absolute;
+					z-index: 1;
+					background-color: $white;
+					border-radius: 20px;
+					right: 2rem;
+					top: 2rem;
+					bottom: 2rem;
+					width: 35%;
+					display: flex;
+					flex-direction: column;
+					padding: 3rem;
+
+					.location {
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+						width: 100%;
+						gap: 1rem;
+
+						h4,
+						h6 {
+							color: $black;
+							font-size: 1.7rem;
+							font-weight: 500;
+							white-space: nowrap;
+						}
+
+						.points {
+							width: -webkit-fill-available;
+							border-top: 1px dotted $black;
+						}
+
+						&:not(:first-child) {
+							margin-top: 1.5rem;
+						}
+					}
+
+					@include sm() {
+						background-color: $gray;
+						position: relative;
+						height: fit-content;
+						width: 100%;
+						right: unset;
+						top: unset;
+						bottom: unset;
+						border-radius: 0;
+						border-bottom-left-radius: 20px;
+						border-bottom-right-radius: 20px;
+					}
+				}
+				@include sm() {
+					flex-direction: column;
+				}
+			}
+		}
+
 		.contact-form-section {
 			padding: 0;
 		}

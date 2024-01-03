@@ -170,9 +170,23 @@
 		</div>
 	</div>
 </section>
-<!--<section id="map-section" class="map-section">
-	<iframe width="450" height="250" frameborder="0" style="border:0" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}" allowfullscreen></iframe>
-</section>-->
+<section class="map">
+	<div class="container">
+		<iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}&zoom=18"></iframe>
+		{% if model.attrs.nearbyLocations|length > 0 %}
+			<div class="nearby-locations">
+				{% for location in model.attrs.nearbyLocations %}
+					<div class="location">
+						<h4>{{location.location}}</h4>
+						<div class="points"></div>
+						<h6>{{location.distance}}</h6>
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+</section>
+
 <section class="similar-developers">
 	<div class="container">
 		{{ 'SimilarOffplans' | vue({developer:model.attrs.developer,listing:model.id}) }}
