@@ -71,54 +71,95 @@ newModel()
 </script>
 <template>
     <section class="contact-form-section">
-        <div class="container" data-aos="fade-up">
+        <div
+            class="container"
+            data-aos="fade-up"
+        >
             <template v-if="hugeTitle">
                 <h2>{{ hugeTitle }}</h2>
             </template>
             <p><b>{{ boldText }}</b> Please contact us today</p>
             <div class="form-body">
-                <form @submit.prevent="send" v-if="model">
+                <form
+                    @submit.prevent="send"
+                    v-if="model"
+                >
                     <div class="row">
                         <div class="field col-12 col-md-4">
-                            <StringInput noLabel :field="model?.fullName" :placeholder="model.fullName.label + '*'">
+                            <StringInput
+                                noLabel
+                                :field="model?.fullName"
+                                :placeholder="model.fullName.label + '*'"
+                            >
                             </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
+                            <StringInput
+                                noLabel
+                                :field="model?.email"
+                                :placeholder="model.email.label + '*'"
+                            ></StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'"
-                                defaultCountry="AE" defaultCallingCode="971">
+                            <PhoneInput
+                                noLabel
+                                :field="model?.phoneNumber"
+                                :placeholder="model.phoneNumber.label + '*'"
+                                defaultCountry="AE"
+                                defaultCallingCode="971"
+                            >
                             </PhoneInput>
                         </div>
                         <div class="field col-12">
-                            <div v-if="languages.length > 0" class="filter"
-                                :class="{ 'active': activeDropDown == 'language' }">
-                                <div class="select" @click="setActive('type')">
+                            <div
+                                v-if="languages.length > 0"
+                                class="filter"
+                                :class="{ 'active': activeDropDown == 'language' }"
+                            >
+                                <div
+                                    class="select"
+                                    @click="setActive('type')"
+                                >
                                     <p>{{ activeLanguage }}</p>
                                 </div>
-                                <div class="dropdown" :class="{ 'active': activeDropDown == 'type' }">
-                                    <div v-for="(item, i) in languages" :key="i" class="dropdown-item"
-                                        :class="{ 'active': activeLanguage == item.label }"
-                                        @click="setFieldValue('type', item)">
-                                        <span>{{ item.label }}</span>
-                                    </div>
+                                <div
+                                class="dropdown"
+                                :class="{ 'active': activeDropDown == 'type' }"
+                            >
+                                <div
+                                    v-for="(item, i) in languages"
+                                    :key="i"
+                                    class="dropdown-item"
+                                    :class="{ 'active': activeLanguage == item.label }"
+                                    @click="setFieldValue('language', item)"
+                                >
+                                    <span>{{ item.label }}</span>
                                 </div>
                             </div>
-                            <!--<SelectInput noLabel :field="model?.language" :options="languages"
+                        </div>
+                        <!--<SelectInput noLabel :field="model?.language" :options="languages"
                                 :placeholder="model.language.label + '*'">
                             </SelectInput>-->
-                        </div>
-                        <div class="field col-12">
-                            <TextInput noLabel :field="model?.message" :placeholder="model.message.label + '*'">
-                            </TextInput>
-                        </div>
                     </div>
-                    <div class="feet">
-                        <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Send</Button>
+                    <div class="field col-12">
+                        <TextInput
+                            noLabel
+                            :field="model?.message"
+                            :placeholder="model.message.label + '*'"
+                        >
+                        </TextInput>
                     </div>
-                </form>
-            </div>
+                </div>
+                <div class="feet">
+                    <Button
+                        type="submit"
+                        ref="buttonElt"
+                        :text="''"
+                        :loading-text="'SENDING...'"
+                    >Send</Button>
+                </div>
+            </form>
         </div>
-    </section>
+    </div>
+</section>
 </template>
