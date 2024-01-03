@@ -59,6 +59,7 @@ const setFieldValue = (field: string, value: any) => {
             if (value) {
                 activeLanguage.value = value.label;
             }
+            activeDropDown.value = value
         }
     }
 }

@@ -63,6 +63,7 @@ const setFieldValue = (field: string, value: any) => {
             if (value) {
                 activeLanguage.value = value.label;
             }
+            activeDropDown.value = value
         }
     }
 }
@@ -123,43 +124,43 @@ newModel()
                                     <p>{{ activeLanguage }}</p>
                                 </div>
                                 <div
-                                class="dropdown"
-                                :class="{ 'active': activeDropDown == 'type' }"
-                            >
-                                <div
-                                    v-for="(item, i) in languages"
-                                    :key="i"
-                                    class="dropdown-item"
-                                    :class="{ 'active': activeLanguage == item.label }"
-                                    @click="setFieldValue('language', item)"
+                                    class="dropdown"
+                                    :class="{ 'active': activeDropDown == 'type' }"
                                 >
-                                    <span>{{ item.label }}</span>
+                                    <div
+                                        v-for="(item, i) in languages"
+                                        :key="i"
+                                        class="dropdown-item"
+                                        :class="{ 'active': activeLanguage == item.label }"
+                                        @click="setFieldValue('language', item)"
+                                    >
+                                        <span>{{ item.label }}</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <!--<SelectInput noLabel :field="model?.language" :options="languages"
+                            <!--<SelectInput noLabel :field="model?.language" :options="languages"
                                 :placeholder="model.language.label + '*'">
                             </SelectInput>-->
+                        </div>
+                        <div class="field col-12">
+                            <TextInput
+                                noLabel
+                                :field="model?.message"
+                                :placeholder="model.message.label + '*'"
+                            >
+                            </TextInput>
+                        </div>
                     </div>
-                    <div class="field col-12">
-                        <TextInput
-                            noLabel
-                            :field="model?.message"
-                            :placeholder="model.message.label + '*'"
-                        >
-                        </TextInput>
+                    <div class="feet">
+                        <Button
+                            type="submit"
+                            ref="buttonElt"
+                            :text="''"
+                            :loading-text="'SENDING...'"
+                        >Send</Button>
                     </div>
-                </div>
-                <div class="feet">
-                    <Button
-                        type="submit"
-                        ref="buttonElt"
-                        :text="''"
-                        :loading-text="'SENDING...'"
-                    >Send</Button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 </template>
