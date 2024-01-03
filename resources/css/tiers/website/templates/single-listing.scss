@@ -817,9 +817,7 @@
 					width: 100%;
 					border-radius: 20px;
 					overflow: hidden;
-					.gmnoprint {
-						display: none !important;
-					}
+
 					@include sm() {
 						border-radius: 0;
 						border-top-left-radius: 20px;

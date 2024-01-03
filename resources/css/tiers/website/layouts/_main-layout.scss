@@ -1,281 +1,293 @@
 html {
-    font-size: 9px;
-    height: 100%;
-    zoom: 90%;
+	font-size: 9px;
+	height: 100%;
+	zoom: 90%;
 
-    @include xxl() {
-        font-size: 8.5px;
-    }
+	@include xxl() {
+		font-size: 8.5px;
+	}
 
-    @include lg() {
-        font-size: 8px;
-    }
+	@include lg() {
+		font-size: 8px;
+	}
 
-    @include md() {
-        font-size: 7px;
-    }
+	@include md() {
+		font-size: 7px;
+	}
 
-    @include xs() {
-        font-size: 6px;
-    }
+	@include xs() {
+		font-size: 6px;
+	}
 
-    @include fold() {
-        font-size: 5.5px;
-    }
+	@include fold() {
+		font-size: 5.5px;
+	}
 
-    .row {
-        margin: 0%;
-        width: 100%;
-    }
+	.row {
+		margin: 0%;
+		width: 100%;
+	}
 
-    .row>*,
-    .container,
-    .container-fluid {
-        padding: 0%;
-    }
+	.row > *,
+	.container,
+	.container-fluid {
+		padding: 0%;
+	}
 
-    a {
-        text-decoration: none !important;
-        color: $black;
+	a {
+		text-decoration: none !important;
+		color: $black;
 
-        &:hover {
-            color: $black;
-        }
-    }
+		&:hover {
+			color: $black;
+		}
+	}
 
-    p,
-    h1,
-    h2,
-    h3 {
-        margin: 0;
-    }
+	p,
+	h1,
+	h2,
+	h3 {
+		margin: 0;
+	}
 
-    ul {
-        padding: 0;
-        margin: 0;
-        list-style: none;
+	ul {
+		padding: 0;
+		margin: 0;
+		list-style: none;
 
-        li {
-            margin: 0;
-        }
-    }
+		li {
+			margin: 0;
+		}
+	}
 
-    .container {
-        @media (min-width: 1600px) {
-            max-width: 1400px;
-        }
+	.gmnoprint {
+		display: none !important;
+	}
+	.container {
+		@media (min-width: 1600px) {
+			max-width: 1400px;
+		}
 
-        @media (min-width: 1800px) {
-            max-width: 1600px;
-        }
+		@media (min-width: 1800px) {
+			max-width: 1600px;
+		}
 
-        @include xs() {
-            padding: 0px 5%;
-        }
-    }
+		@include xs() {
+			padding: 0px 5%;
+		}
+	}
 
-    .modal-content {
-        font-size: 2rem;
+	.modal-content {
+		font-size: 2rem;
 
-        .modal-header {
-            h5 {
-                font-size: 2.2rem;
+		.modal-header {
+			h5 {
+				font-size: 2.2rem;
+			}
+		}
 
-            }
-        }
+		.modal-footer {
+			button {
+				font-size: 2rem;
+			}
+		}
+	}
 
-        .modal-footer {
-            button {
-                font-size: 2rem;
+	.main-layout {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		height: auto;
+		overflow-x: hidden;
+		overflow-y: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		padding: 0 !important;
+		width: 100%;
+		background-color: $white;
 
-            }
-        }
-    }
+		&::-webkit-scrollbar {
+			display: none;
+		}
 
-    .main-layout {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        padding: 0 !important;
-        width: 100%;
-        background-color: $white;
+		.btn-close {
+			box-shadow: none;
 
-        &::-webkit-scrollbar {
-            display: none;
-        }
+			&:focus {
+				box-shadow: none;
+			}
+		}
 
-        .btn-close {
-            box-shadow: none;
+		.body-wrapper {
+			z-index: 1;
+			overflow: hidden;
+			transition: 1s;
+			filter: unset;
 
-            &:focus {
-                box-shadow: none;
-            }
-        }
+			&.blur {
+				filter: blur(4px);
+			}
+		}
 
-        .body-wrapper {
-            z-index: 1;
-            overflow: hidden;
-            transition: 1s;
-            filter: unset;
+		.gradiant {
+			&::before {
+				content: "";
+				display: block;
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				height: 50%;
+				z-index: 1;
+				background: rgb(255, 255, 255);
+				background: -moz-linear-gradient(
+					0deg,
+					rgba(255, 255, 255, 1) 0%,
+					rgba(0, 0, 0, 0) 100%
+				);
+				background: -webkit-linear-gradient(
+					0deg,
+					rgba(255, 255, 255, 1) 0%,
+					rgba(0, 0, 0, 0) 100%
+				);
+				background: linear-gradient(
+					0deg,
+					rgba(255, 255, 255, 1) 0%,
+					rgba(0, 0, 0, 0) 100%
+				);
+				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#ffffff", endColorstr="#000000", GradientType=1);
+			}
+		}
 
-            &.blur {
-                filter: blur(4px);
-            }
-        }
+		.gradiant-black {
+			&::before {
+				content: "";
+				display: block;
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				height: 40%;
+				z-index: 1;
+				background: rgb(0, 0, 0);
+				background: linear-gradient(
+					0deg,
+					rgba(0, 0, 0, 0.7) 0%,
+					rgba(255, 255, 255, 0) 85%
+				);
+			}
+		}
 
+		.toast {
+			font-size: 2rem;
 
-        .gradiant {
-            &::before {
-                content: '';
-                display: block;
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 100%;
-                height: 50%;
-                z-index: 1;
-                background: rgb(255, 255, 255);
-                background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0) 100%);
-                background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0) 100%);
-                background: linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0) 100%);
-                filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#ffffff", endColorstr="#000000", GradientType=1);
-            }
-        }
+			.toast-header {
+				border-bottom: 0;
+			}
 
-        .gradiant-black {
-            &::before {
-                content: '';
-                display: block;
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 100%;
-                height: 40%;
-                z-index: 1;
-                background: rgb(0, 0, 0);
-                background: linear-gradient(0deg, rgba(0, 0, 0, .7) 0%, rgba(255, 255, 255, 0) 85%);
-            }
-        }
+			.progress {
+				display: none;
+			}
+		}
 
-        .toast {
-            font-size: 2rem;
+		.confirm-modal {
+			.modal-dialog {
+				.modal-content {
+					background-color: $white;
+					padding: 4rem 5rem;
+					border-radius: 20px;
 
-            .toast-header {
-                border-bottom: 0;
-            }
+					.modal-header {
+						display: flex;
+						border-bottom: 0;
 
-            .progress {
-                display: none;
-            }
-        }
+						h5 {
+							margin: auto;
+							font-size: 3.5rem;
+							font-weight: 700;
+							color: $black;
+							text-align: center;
+						}
 
-        .confirm-modal {
-            .modal-dialog {
-                .modal-content {
-                    background-color: $white;
-                    padding: 4rem 5rem;
-                    border-radius: 20px;
+						button {
+							display: none;
+						}
+					}
 
-                    .modal-header {
-                        display: flex;
-                        border-bottom: 0;
+					.modal-body {
+						display: flex;
+						flex-direction: column;
 
-                        h5 {
-                            margin: auto;
-                            font-size: 3.5rem;
-                            font-weight: 700;
-                            color: $black;
-                            text-align: center;
-                        }
+						p {
+							padding: 4rem 0;
+							text-align: center;
+							font-size: 2.8rem;
+							color: $black;
+						}
+					}
 
-                        button {
-                            display: none;
-                        }
-                    }
+					.modal-footer {
+						border-top: none;
+						display: flex;
 
-                    .modal-body {
-                        display: flex;
-                        flex-direction: column;
+						.d-flex {
+							margin: auto;
+							gap: 3rem !important;
 
-                        p {
-                            padding: 4rem 0;
-                            text-align: center;
-                            font-size: 2.8rem;
-                            color: $black;
+							button {
+								font-size: 2.5rem;
+								font-weight: 500;
+								color: $black;
+								background-color: $white;
+								text-align: center;
+								padding: 1.5rem 0;
+								border-radius: 15px;
+								width: 22rem;
 
-                        }
-                    }
+								svg {
+									display: none;
+								}
 
-                    .modal-footer {
-                        border-top: none;
-                        display: flex;
+								&:last-child {
+									color: $white;
+									background-color: $black;
+								}
 
-                        .d-flex {
-                            margin: auto;
-                            gap: 3rem !important;
+								@include xs() {
+									width: 18rem;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 
-                            button {
-                                font-size: 2.5rem;
-                                font-weight: 500;
-                                color: $black;
-                                background-color: $white;
-                                text-align: center;
-                                padding: 1.5rem 0;
-                                border-radius: 15px;
-                                width: 22rem;
+		.modal-backdrop {
+			--bs-backdrop-opacity: unset;
 
-                                svg {
-                                    display: none;
-                                }
+			&.show {
+				width: 100% !important;
+				height: 100% !important;
+				background-color: #d8e7ee63;
+				-webkit-backdrop-filter: blur(3px);
+				backdrop-filter: blur(3px);
+			}
+		}
 
+		.modal-fullscreen {
+			width: 100% !important;
+		}
+	}
 
-                                &:last-child {
-                                    color: $white;
-                                    background-color: $black;
-                                }
+	.route-default-listings {
+		.header-wrapper {
+			z-index: 4;
+		}
 
-                                @include xs() {
-                                    width: 18rem;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        .modal-backdrop {
-            --bs-backdrop-opacity: unset;
-
-
-            &.show {
-                width: 100% !important;
-                height: 100% !important;
-                background-color: #d8e7ee63;
-                -webkit-backdrop-filter: blur(3px);
-                backdrop-filter: blur(3px);
-            }
-        }
-
-        .modal-fullscreen {
-            width: 100% !important;
-        }
-
-    }
-
-    .route-default-listings {
-        .header-wrapper {
-            z-index: 4;
-        }
-
-        .body-wrapper {
-            overflow: visible;
-            z-index: 3;
-        }
-    }
+		.body-wrapper {
+			overflow: visible;
+			z-index: 3;
+		}
+	}
 }
