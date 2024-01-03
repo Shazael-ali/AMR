@@ -1,992 +1,1019 @@
 .single-listing {
-
-    .clickyOne {
-        .modal-dialog {
-            .modal-content {
-                background-color: transparent;
-
-                .close-div {
-                    position: absolute;
-                    top: 5%;
-                    right: 5%;
-                    z-index: 1;
-
-                }
-
-                .modal-body {
-                    display: flex;
-
-                    .swiper {
-                        width: 80%;
-                        height: 70%;
-                        position: relative;
-                        z-index: 0;
-                        margin: auto;
-
-                        .swiper-wrapper {
-                            width: 100%;
-                            height: 100%;
-
-                            .swiper-slide {
-                                width: 100%;
-                                height: 100%;
-                                display: flex;
-
-                                img {
-                                    width: 100%;
-                                    height: 100%;
-                                    object-fit: contain;
-                                    object-position: center;
-                                }
-                            }
-                        }
-
-                        .swiper-pagination {
-                            width: fit-content !important;
-                            position: absolute !important;
-                            right: unset !important;
-                            left: 50% !important;
-                            bottom: 5% !important;
-                            transform: translateX(-50%);
-                            z-index: 1;
-                            display: flex;
-                            gap: 5px;
-
-                            .swiper-pagination-bullet,
-                            span {
-                                width: 1.3rem !important;
-                                height: 1.3rem !important;
-                                background: transparent !important;
-                                border-radius: .65rem !important;
-                                transition: .5s;
-                                display: block;
-                                cursor: pointer;
-                                background: white !important;
-                                opacity: .7;
-
-                                &.swiper-pagination-bullet-active {
-                                    width: 4rem !important;
-                                    opacity: 1;
-                                }
-
-
-                            }
-
-                            @include sm() {
-                                display: none;
-                            }
-                        }
-
-
-
-                        @include sm() {
-                            width: 90%;
-                            height: 80%;
-                        }
-                    }
-
-                    .swiper-button-next,
-                    .swiper-button-prev {
-                        position: absolute;
-                        top: 50%;
-                        width: 30px;
-                        height: 30px;
-                        z-index: 1;
-                        transform: translateY(-50%);
-                        cursor: pointer;
-
-                        &::before {
-                            content: '';
-                            width: 100%;
-                            height: 100%;
-                            display: block;
-                        }
-
-                    }
-
-                    .swiper-button-next {
-                        right: 5%;
-
-                        @include sm() {
-                            right: 10%;
-                        }
-
-                        &::before {
-                            background: url("#{$imagesPath}/btn-next.svg") no-repeat center;
-                            background-position: center;
-                            background-size: contain;
-                        }
-                    }
-
-                    .swiper-button-prev {
-                        left: 5%;
-
-                        @include sm() {
-                            left: 10%;
-                        }
-
-                        &::before {
-                            background: url("#{$imagesPath}/btn-prev.svg") no-repeat center;
-                            background-position: center;
-                            background-size: contain;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    .body-wrapper {
-        .head-section {
-            padding: 3.5rem 0;
-
-            .container {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-
-                .breadcrumb-container {
-                    display: flex;
-                    align-items: center;
-                    gap: 3rem;
-
-                    .back {
-                        font-size: 1.6rem;
-                        font-weight: 500;
-                        color: $black;
-                        display: flex;
-                        align-items: center;
-
-                        &::before {
-                            content: '';
-                            display: block;
-                            width: 20px;
-                            height: 20px;
-                            background: url("#{$imagesPath}/back.svg") no-repeat center;
-                            background-position: center;
-                            background-size: contain;
-                            margin-right: .3rem;
-                        }
-                    }
-
-                    .breadcrumb {
-                        display: flex;
-                        align-items: center;
-                        font-size: 1.6rem;
-                        color: $gray-font;
-                        gap: .6rem;
-
-                        a {
-                            display: block;
-                            width: fit-content;
-                            font-size: 1.6rem;
-                            color: $gray-font;
-                            text-transform: capitalize;
-                        }
-                    }
-                }
-
-                #InnerActions {
-                    display: flex;
-
-                    .favorite {
-                        position: relative;
-                        width: 4rem;
-                        height: 4rem;
-                        border-radius: 2rem;
-                        display: flex;
-                        background-color: rgba(0, 0, 0, 0.8);
-                        cursor: pointer;
-
-                        svg {
-                            width: 2rem;
-                            object-fit: contain;
-                            stroke: $white;
-                            margin: auto;
-                            overflow: visible;
-                            pointer-events: none;
-
-                            path {
-                                fill: transparent;
-                                transition: .5s;
-                            }
-
-                            &.active {
-                                path {
-                                    fill: $white;
-                                }
-                            }
-                        }
-                    }
-
-                    .compare {
-                        position: relative;
-                        margin-left: 1.3rem;
-                        width: 4rem;
-                        height: 4rem;
-                        border-radius: 2rem;
-                        display: flex;
-                        background-color: rgba(0, 0, 0, 0.8);
-                        cursor: pointer;
-
-                        svg {
-                            width: 2rem;
-                            object-fit: contain;
-                            stroke: $white;
-                            margin: auto;
-                            overflow: visible;
-                        }
-                    }
-                }
-            }
-        }
-
-        .informations-section {
-            padding: 3.5rem 0;
-
-            .container {
-                .row {
-                    .col {
-                        .listing {
-                            width: 90%;
-
-                            h2 {
-                                font-size: 3.5rem;
-                                font-weight: 700;
-                                color: $light-black;
-                                line-height: 1;
-                            }
-
-                            h1 {
-                                font-size: 3.5rem;
-                                color: $light-black;
-                                margin-top: 1rem;
-                            }
-
-                            .property-details {
-                                margin-top: 4rem;
-
-                                h3 {
-                                    font-size: 2.2rem;
-                                    font-weight: 500;
-                                    color: $black;
-                                }
-
-                                .row {
-                                    margin-top: 1.2rem;
-
-                                    .col-6 {
-                                        display: flex;
-                                        align-items: center;
-                                        padding: .8rem;
-                                        border-bottom: 1px solid #D9D9D9;
-
-                                        span {
-                                            width: 40%;
-                                            font-size: 1.6rem;
-                                            font-weight: 300;
-                                            color: $black;
-                                        }
-
-                                        p {
-                                            width: 60%;
-                                            font-size: 1.6rem;
-                                            font-weight: 600;
-                                            color: $black;
-                                        }
-                                    }
-                                }
-                            }
-
-                            .description {
-                                margin-top: 4rem;
-
-                                h5 {
-                                    font-size: 2.2rem;
-                                    font-weight: 500;
-                                    color: $black;
-                                }
-
-                                p {
-                                    margin-top: 2rem;
-                                    font-size: 1.6rem;
-                                    font-weight: 300;
-                                    color: $black;
-                                }
-                            }
-                        }
-
-                        @include sm() {
-                            &:not(:first-child) {
-                                margin-top: 4rem;
-                            }
-                        }
-                    }
-
-                    .agent {
-                        display: flex;
-                        flex-direction: column;
-
-                        .profile {
-                            display: flex;
-                            align-items: center;
-
-                            img {
-                                width: 8rem;
-                                height: 8rem;
-                                border-radius: 4rem;
-                                margin-right: 2rem;
-                            }
-
-                            h5 {
-                                font-size: 2rem;
-                                font-weight: 500;
-                                color: $black ;
-                                display: flex;
-                                flex-direction: column;
-
-                                &::before {
-                                    content: 'Agent';
-                                    font-size: 1.6rem;
-                                    color: $black;
-                                    font-weight: 400;
-                                    margin-bottom: .8rem;
-                                }
-                            }
-                        }
-
-                        .contact-agent {
-                            display: flex;
-                            justify-content: space-between;
-                            margin-top: 1.5rem;
-
-                            a {
-                                padding: 1rem 3rem;
-                                display: flex;
-                                align-items: center;
-                                color: $white;
-                                font-size: 2rem;
-                                font-weight: 500;
-                                text-transform: capitalize;
-                                border-radius: 10px;
-                                width: 48%;
-
-                                &::before {
-                                    content: '';
-                                    width: 2.8rem;
-                                    height: 2.8rem;
-                                    margin-right: 1rem;
-                                    display: block;
-                                }
-
-                                &:first-child {
-                                    background-color: #60D669;
-
-                                    &::before {
-                                        background: url("#{$imagesPath}/whatsapp.svg") no-repeat center;
-                                        background-position: center;
-                                        background-size: contain;
-                                    }
-
-                                }
-
-                                &:last-child {
-                                    background-color: $gray-font;
-
-                                    &::before {
-                                        background: url("#{$imagesPath}/phone.svg") no-repeat center;
-                                        background-position: center;
-                                        background-size: contain;
-                                    }
-                                }
-                            }
-                        }
-
-                        .share-property {
-                            margin-top: 2rem;
-
-                            h5 {
-                                color: $black;
-                                font-size: 2.2rem;
-                                font-weight: 700;
-                                margin-bottom: 1rem;
-                            }
-
-                            .copy-link {
-                                border: 1px solid $gray;
-                                border-radius: 8px;
-                                display: flex;
-                                align-items: center;
-                                cursor: pointer;
-
-                                p {
-                                    width: 70%;
-                                    padding: 1rem 1.4rem;
-                                    white-space: nowrap;
-                                    overflow: hidden;
-                                    text-overflow: ellipsis;
-                                    color: $black;
-                                    font-size: 1.6rem;
-                                    text-align: center;
-
-                                }
-
-                                span {
-                                    color: $black;
-                                    font-size: 1.6rem;
-                                    font-weight: 700;
-                                    text-align: center;
-                                    border-left: 1px solid $gray;
-                                    padding: 1rem 1.4rem;
-                                    width: 30%;
-                                }
-                            }
-                        }
-
-                        .check-on {
-                            margin-top: 2rem;
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-
-                            p {
-                                font-size: 2.2rem;
-                                font-weight: 700;
-                                color: $black;
-                            }
-
-                            .links {
-                                display: flex;
-                                gap: 3.5rem;
-
-                                .link {
-                                    width: 6rem;
-                                    height: 6rem;
-                                    display: flex;
-
-                                    img {
-                                        max-width: 100%;
-                                        max-height: 100%;
-                                        margin: auto;
-                                        object-fit: contain;
-                                    }
-                                }
-                            }
-                        }
-
-                        .mortage {
-                            margin-top: 2rem;
-                            background-color: #7AD289;
-                            border-radius: 10px;
-                            overflow: hidden;
-                            padding: 3rem 2.4rem;
-                            display: flex;
-                            align-items: center;
-
-                            .cont {
-                                display: flex;
-                                flex-direction: column;
-                                gap: .5rem;
-
-                                p {
-                                    font-size: 2rem;
-                                    color: $white;
-                                }
-
-                                h6 {
-                                    font-size: 2rem;
-                                    color: $black;
-                                    font-weight: 700;
-                                    text-transform: capitalize;
-                                }
-                            }
-
-                            &::before {
-                                content: '';
-                                width: 5.5rem;
-                                height: 5.5rem;
-                                margin-right: 1.5rem;
-                                align-self: center;
-                                background: url("#{$imagesPath}/mortage.svg") no-repeat center;
-                                background-position: center;
-                                background-size: contain;
-                            }
-                        }
-
-                        .need-sell {
-                            margin-top: 3.5rem;
-
-                            h6 {
-                                font-size: 2.2rem;
-                                color: $black;
-                                font-weight: 500;
-                            }
-
-                            a {
-                                display: block;
-                                margin-top: 1rem;
-                                width: 100%;
-                                background-color: $black;
-                                padding: 1rem;
-                                text-align: center;
-                                color: $white;
-                                font-size: 2.2rem;
-                                color: $white;
-                                font-weight: 500;
-                                border-radius: 10px;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        .schedule-section {
-            padding: 6rem 0;
-            scroll-margin-top: 7rem;
-
-            .container {
-                h1 {
-                    font-size: 3rem;
-                    color: $light-black;
-                    font-weight: 500;
-                }
-
-                #Booking {
-                    margin-top: 3rem;
-
-                    .types {
-                        width: 100%;
-                        display: flex;
-                        justify-content: space-between;
-
-                        .type {
-                            width: 48%;
-                            background-color: $white;
-                            border-radius: 10px;
-                            border: 1px solid $black;
-                            padding: 1.2rem;
-                            text-align: center;
-                            text-transform: capitalize;
-                            transition: .5s;
-                            cursor: pointer;
-
-                            p {
-                                color: $black;
-                                font-size: 2rem;
-                                font-weight: 500;
-                                text-align: center;
-                            }
-
-                            &.active {
-                                background-color: $black;
-
-                                p {
-                                    color: $white;
-                                }
-                            }
-                        }
-                    }
-
-                    .days {
-                        padding: 6rem 0;
-                        display: flex;
-                        align-items: center;
-
-                        .arrow {
-                            height: 100%;
-                            width: 40px;
-                            position: relative;
-                            display: flex;
-
-                            &::before {
-                                content: '';
-                                display: block;
-                                width: 25px;
-                                height: 25px;
-                                margin: auto;
-                                cursor: pointer;
-                            }
-
-                            &:first-child {
-                                &::before {
-                                    background: url("#{$imagesPath}/arrow-left.svg") no-repeat center;
-                                    background-position: center;
-                                    background-size: contain;
-                                }
-                            }
-
-                            &:last-child {
-                                &::before {
-                                    background: url("#{$imagesPath}/arrow-right.svg") no-repeat center;
-                                    background-position: center;
-                                    background-size: contain;
-                                }
-                            }
-                        }
-
-                        .days-swiper {
-                            width: calc(100% - 80px);
-                            overflow: hidden;
-
-                            .swiper-wrapper {
-                                .swiper-slide {
-                                    background-color: $white;
-                                    border-radius: 15px;
-                                    border: 1px solid #D9D9D9;
-                                    padding: 1.3rem;
-                                    display: flex;
-                                    flex-direction: column;
-                                    align-items: center;
-                                    color: $black;
-                                    cursor: pointer;
-                                    transition: .5s;
-
-                                    p {
-                                        width: fit-content;
-                                        line-height: 1;
-                                    }
-
-                                    .dayName {
-                                        font-size: 2rem;
-                                    }
-
-                                    .dayNum {
-                                        font-size: 3.5rem;
-                                        font-weight: 500;
-                                        margin-top: 1rem;
-                                    }
-
-                                    .month {
-                                        font-size: 2rem;
-                                        margin-top: .3rem;
-
-                                    }
-
-                                    .check {
-                                        width: 22px;
-                                        height: 22px;
-                                        border-radius: 11px;
-                                        overflow: hidden;
-                                        background-color: #D9D9D9;
-                                        position: relative;
-                                        margin-top: 1rem;
-
-                                        &::before {
-                                            content: '';
-                                            width: 100%;
-                                            height: 100%;
-                                            position: absolute;
-                                            left: 0;
-                                            top: 0;
-                                            z-index: 1;
-                                            opacity: 0;
-                                            transition: .4s;
-                                            background: url("#{$imagesPath}/check.svg") no-repeat center;
-                                            background-position: center;
-                                            background-size: contain;
-                                        }
-
-
-                                    }
-
-                                    &.active {
-                                        border: 1px solid $black;
-
-                                        .check {
-                                            &::before {
-                                                opacity: 1;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    .time {
-                        .row {
-                            .col {
-                                display: flex;
-
-                                h3 {
-                                    margin: auto;
-                                    font-size: 1.8rem;
-                                    font-weight: 500;
-                                    color: $black;
-                                    width: 95%;
-                                }
-
-                                select {
-                                    width: 100%;
-                                    padding: 1.3rem 2.6rem;
-                                    border: 1px solid #D9D9D9;
-                                    border-radius: 8px;
-                                    font-size: 1.8rem;
-                                    color: $black;
-                                    font-weight: 500;
-
-                                    option {
-                                        color: $light-black;
-                                        background-color: $white;
-                                        font-size: 1.8rem;
-                                        padding: 1rem 0;
-                                        transition: background-color 0.2s;
-                                        /* Add a smooth transition for hover effect */
-
-                                        &:hover {
-                                            background-color: $light-black;
-                                            color: $white;
-                                        }
-
-
-                                    }
-                                }
-
-                                @include sm() {
-                                    &:last-child {
-                                        margin-top: 2.5rem;
-                                    }
-                                }
-                            }
-                        }
-
-                        .btn {
-                            margin: 4rem auto 0;
-                            background-color: $black;
-                            outline: none;
-                            border: none;
-                            color: $white;
-                            font-size: 2rem;
-                            font-weight: 500;
-                            text-align: center;
-                            padding: 1.4rem 6rem;
-                            width: fit-content;
-                            border-radius: 10px;
-                        }
-                    }
-
-                }
-            }
-        }
-
-        .contact-form-section {
-            padding: 0;
-        }
-    }
-
-    .compareModal {
-        .modal-dialog {
-            .modal-content {
-                border-radius: 20px;
-                overflow: hidden;
-                padding: 0 2.5rem;
-
-                .modal-header {
-                    position: relative;
-                    padding: 0;
-                    border: 0;
-                    padding: 3rem 0;
-                    text-align: center;
-                    display: flex;
-
-
-                    h5 {
-                        font-size: 3.5rem;
-                        color: $light-black;
-                        font-weight: 600;
-                        text-align: center;
-                        margin: auto;
-                    }
-
-                    .btn-close {
-                        position: absolute;
-                        right: 0;
-                        top: 50%;
-                        transform: translateY(-50%);
-                    }
-                }
-
-                .modal-body {
-                    padding: 0;
-
-                    .search {
-                        width: 100%;
-                        margin-bottom: 3rem;
-                        position: relative;
-
-                        input {
-                            background-color: $gray;
-                            font-size: 1.6rem;
-                            border: 1px solid $white;
-                            border-radius: 10px;
-                            color: $light-black;
-                            outline: none;
-                            box-shadow: 0;
-                            width: 100%;
-                            padding: 1.2rem 2rem;
-
-                            &::placeholder {
-                                font-style: italic;
-                                color: $light-black;
-                            }
-
-                            @include xl() {
-                                padding: 2rem 2.4rem;
-
-                            }
-                        }
-
-                        button {
-                            position: absolute;
-                            top: 50%;
-                            right: 1rem;
-                            transform: translateY(-50%);
-                            border-radius: 50%;
-                            width: 30px !important;
-                            height: 30px !important;
-                            pointer-events: none;
-
-                            svg {
-                                width: 90%;
-                                object-fit: contain;
-                                object-position: center;
-                            }
-
-
-
-                        }
-                    }
-
-                    .items {
-                        max-height: 600px;
-                        overflow-y: auto;
-
-                        .item {
-                            .col {
-                                .image {
-                                    width: 90%;
-                                    height: 150px;
-                                    position: relative;
-
-                                    @include sm() {
-                                        width: 100%;
-                                    }
-
-                                    .img {
-                                        width: 100%;
-                                        height: 100%;
-                                        object-fit: cover;
-                                    }
-
-                                    .purpose {
-                                        position: absolute;
-                                        top: 0;
-                                        left: 4%;
-
-                                        p {
-                                            position: absolute;
-                                            top: 50%;
-                                            left: 50%;
-                                            transform: translate(-50%, -50%);
-                                            color: $white;
-                                            font-size: 1.8rem;
-                                            text-transform: capitalize;
-                                            z-index: 1;
-                                        }
-
-                                        img {
-                                            position: relative;
-                                            width: 100%;
-                                            object-fit: contain;
-                                        }
-                                    }
-
-                                }
-
-                                .cont {
-                                    width: 97%;
-                                    height: 100%;
-                                    display: flex;
-                                    flex-direction: column;
-                                    justify-content: space-between;
-
-                                    @include sm() {
-                                        margin-top: 2rem;
-                                        gap: 2rem;
-                                    }
-
-                                    h3 {
-                                        font-size: 2rem;
-                                        font-weight: 500;
-                                        color: $light-black;
-                                        line-height: 1.3;
-                                    }
-
-                                    h4 {
-                                        font-size: 2.5rem;
-                                        font-weight: 500;
-                                        color: $light-black;
-                                        line-height: 1.3;
-                                    }
-
-                                    a {
-                                        display: block;
-                                        border-radius: 15px;
-                                        background-color: $black;
-                                        color: $white;
-                                        text-align: center;
-                                        padding: 1rem 2.2rem;
-                                        width: fit-content;
-                                    }
-                                }
-
-                            }
-
-                            &:not(:first-child) {
-                                margin-top: 1.5rem;
-                            }
-
-                            &:last-child {
-                                margin-bottom: 1.5rem;
-                            }
-
-                            @include sm() {
-                                padding-right: 1rem;
-
-                                .col {
-                                    display: contents;
-                                }
-
-                                &:not(:first-child) {
-                                    margin-top: 2rem;
-                                }
-
-                                &:last-child {
-                                    margin-bottom: 2rem;
-                                }
-
-                            }
-                        }
-
-
-                        &::-webkit-scrollbar {
-                            width: 8px; // Set the width of the scrollbar
-                        }
-
-                        &::-webkit-scrollbar-thumb {
-                            background-color: $light-black; // Set the color of the thumb
-                            border-radius: 8px; // Set the border radius of the thumb
-                        }
-
-                        &::-webkit-scrollbar-track {
-                            background-color: $gray; // Set the color of the track
-                            border-radius: 8px; // Set the border radius of the track
-                        }
-                    }
-                }
-            }
-        }
-    }
-
+	.clickyOne {
+		.modal-dialog {
+			.modal-content {
+				background-color: transparent;
+
+				.close-div {
+					position: absolute;
+					top: 5%;
+					right: 5%;
+					z-index: 1;
+				}
+
+				.modal-body {
+					display: flex;
+
+					.swiper {
+						width: 80%;
+						height: 70%;
+						position: relative;
+						z-index: 0;
+						margin: auto;
+
+						.swiper-wrapper {
+							width: 100%;
+							height: 100%;
+
+							.swiper-slide {
+								width: 100%;
+								height: 100%;
+								display: flex;
+
+								img {
+									width: 100%;
+									height: 100%;
+									object-fit: contain;
+									object-position: center;
+								}
+							}
+						}
+
+						.swiper-pagination {
+							width: fit-content !important;
+							position: absolute !important;
+							right: unset !important;
+							left: 50% !important;
+							bottom: 5% !important;
+							transform: translateX(-50%);
+							z-index: 1;
+							display: flex;
+							gap: 5px;
+
+							.swiper-pagination-bullet,
+							span {
+								width: 1.3rem !important;
+								height: 1.3rem !important;
+								background: transparent !important;
+								border-radius: 0.65rem !important;
+								transition: 0.5s;
+								display: block;
+								cursor: pointer;
+								background: white !important;
+								opacity: 0.7;
+
+								&.swiper-pagination-bullet-active {
+									width: 4rem !important;
+									opacity: 1;
+								}
+							}
+
+							@include sm() {
+								display: none;
+							}
+						}
+
+						@include sm() {
+							width: 90%;
+							height: 80%;
+						}
+					}
+
+					.swiper-button-next,
+					.swiper-button-prev {
+						position: absolute;
+						top: 50%;
+						width: 30px;
+						height: 30px;
+						z-index: 1;
+						transform: translateY(-50%);
+						cursor: pointer;
+
+						&::before {
+							content: "";
+							width: 100%;
+							height: 100%;
+							display: block;
+						}
+					}
+
+					.swiper-button-next {
+						right: 5%;
+
+						@include sm() {
+							right: 10%;
+						}
+
+						&::before {
+							background: url("#{$imagesPath}/btn-next.svg") no-repeat center;
+							background-position: center;
+							background-size: contain;
+						}
+					}
+
+					.swiper-button-prev {
+						left: 5%;
+
+						@include sm() {
+							left: 10%;
+						}
+
+						&::before {
+							background: url("#{$imagesPath}/btn-prev.svg") no-repeat center;
+							background-position: center;
+							background-size: contain;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.body-wrapper {
+		.head-section {
+			padding: 3.5rem 0;
+
+			.container {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+
+				.breadcrumb-container {
+					display: flex;
+					align-items: center;
+					gap: 3rem;
+
+					.back {
+						font-size: 1.6rem;
+						font-weight: 500;
+						color: $black;
+						display: flex;
+						align-items: center;
+
+						&::before {
+							content: "";
+							display: block;
+							width: 20px;
+							height: 20px;
+							background: url("#{$imagesPath}/back.svg") no-repeat center;
+							background-position: center;
+							background-size: contain;
+							margin-right: 0.3rem;
+						}
+					}
+
+					.breadcrumb {
+						display: flex;
+						align-items: center;
+						font-size: 1.6rem;
+						color: $gray-font;
+						gap: 0.6rem;
+
+						a {
+							display: block;
+							width: fit-content;
+							font-size: 1.6rem;
+							color: $gray-font;
+							text-transform: capitalize;
+						}
+					}
+				}
+
+				#InnerActions {
+					display: flex;
+
+					.favorite {
+						position: relative;
+						width: 4rem;
+						height: 4rem;
+						border-radius: 2rem;
+						display: flex;
+						background-color: rgba(0, 0, 0, 0.8);
+						cursor: pointer;
+
+						svg {
+							width: 2rem;
+							object-fit: contain;
+							stroke: $white;
+							margin: auto;
+							overflow: visible;
+							pointer-events: none;
+
+							path {
+								fill: transparent;
+								transition: 0.5s;
+							}
+
+							&.active {
+								path {
+									fill: $white;
+								}
+							}
+						}
+					}
+
+					.compare {
+						position: relative;
+						margin-left: 1.3rem;
+						width: 4rem;
+						height: 4rem;
+						border-radius: 2rem;
+						display: flex;
+						background-color: rgba(0, 0, 0, 0.8);
+						cursor: pointer;
+
+						svg {
+							width: 2rem;
+							object-fit: contain;
+							stroke: $white;
+							margin: auto;
+							overflow: visible;
+						}
+					}
+				}
+			}
+		}
+
+		.informations-section {
+			padding: 3.5rem 0;
+
+			.container {
+				.row {
+					.col {
+						.listing {
+							width: 90%;
+
+							h2 {
+								font-size: 3.5rem;
+								font-weight: 700;
+								color: $light-black;
+								line-height: 1;
+							}
+
+							h1 {
+								font-size: 3.5rem;
+								color: $light-black;
+								margin-top: 1rem;
+							}
+
+							.property-details {
+								margin-top: 4rem;
+
+								h3 {
+									font-size: 2.2rem;
+									font-weight: 500;
+									color: $black;
+								}
+
+								.row {
+									margin-top: 1.2rem;
+
+									.col-6 {
+										display: flex;
+										align-items: center;
+										padding: 0.8rem;
+										border-bottom: 1px solid #d9d9d9;
+
+										span {
+											width: 40%;
+											font-size: 1.6rem;
+											font-weight: 300;
+											color: $black;
+										}
+
+										p {
+											width: 60%;
+											font-size: 1.6rem;
+											font-weight: 600;
+											color: $black;
+										}
+									}
+								}
+							}
+
+							.description {
+								margin-top: 4rem;
+
+								h5 {
+									font-size: 2.2rem;
+									font-weight: 500;
+									color: $black;
+								}
+
+								p {
+									margin-top: 2rem;
+									font-size: 1.6rem;
+									font-weight: 300;
+									color: $black;
+								}
+							}
+
+							.amenities {
+								position: relative;
+								margin-top: 4rem;
+
+								h3 {
+									font-size: 2.2rem;
+									font-weight: 500;
+									color: $black;
+									text-transform: capitalize;
+									width: 100%;
+									background-color: $white;
+									margin-bottom: 1rem;
+								}
+
+								ul {
+									display: grid;
+									grid-template-columns: 50% 50%;
+									padding: 1rem 1.5% 1rem 5%;
+									list-style: disc;
+
+									li {
+										font-size: 1.6rem;
+										color: $black;
+
+										&:not(:nth-child(-n + 2)) {
+											margin-top: 2rem;
+										}
+									}
+
+									@include sm() {
+										grid-template-columns: 100%;
+										padding: 1rem 1.5% 1rem 10%;
+
+										&:not(:nth-child(-n + 2)) {
+											margin-top: unset;
+										}
+
+										&:not(:first-child) {
+											margin-top: 1.5rem;
+										}
+									}
+								}
+
+								&:not(:first-child) {
+									margin-top: 2rem;
+								}
+							}
+						}
+
+						@include sm() {
+							&:not(:first-child) {
+								margin-top: 4rem;
+							}
+						}
+					}
+
+					.agent {
+						display: flex;
+						flex-direction: column;
+
+						.profile {
+							display: flex;
+							align-items: center;
+
+							img {
+								width: 8rem;
+								height: 8rem;
+								border-radius: 4rem;
+								margin-right: 2rem;
+							}
+
+							h5 {
+								font-size: 2rem;
+								font-weight: 500;
+								color: $black;
+								display: flex;
+								flex-direction: column;
+
+								&::before {
+									content: "Agent";
+									font-size: 1.6rem;
+									color: $black;
+									font-weight: 400;
+									margin-bottom: 0.8rem;
+								}
+							}
+						}
+
+						.contact-agent {
+							display: flex;
+							justify-content: space-between;
+							margin-top: 1.5rem;
+
+							a {
+								padding: 1rem 3rem;
+								display: flex;
+								align-items: center;
+								color: $white;
+								font-size: 2rem;
+								font-weight: 500;
+								text-transform: capitalize;
+								border-radius: 10px;
+								width: 48%;
+
+								&::before {
+									content: "";
+									width: 2.8rem;
+									height: 2.8rem;
+									margin-right: 1rem;
+									display: block;
+								}
+
+								&:first-child {
+									background-color: #60d669;
+
+									&::before {
+										background: url("#{$imagesPath}/whatsapp.svg") no-repeat
+											center;
+										background-position: center;
+										background-size: contain;
+									}
+								}
+
+								&:last-child {
+									background-color: $gray-font;
+
+									&::before {
+										background: url("#{$imagesPath}/phone.svg") no-repeat center;
+										background-position: center;
+										background-size: contain;
+									}
+								}
+							}
+						}
+
+						.share-property {
+							margin-top: 2rem;
+
+							h5 {
+								color: $black;
+								font-size: 2.2rem;
+								font-weight: 700;
+								margin-bottom: 1rem;
+							}
+
+							.copy-link {
+								border: 1px solid $gray;
+								border-radius: 8px;
+								display: flex;
+								align-items: center;
+								cursor: pointer;
+
+								p {
+									width: 70%;
+									padding: 1rem 1.4rem;
+									white-space: nowrap;
+									overflow: hidden;
+									text-overflow: ellipsis;
+									color: $black;
+									font-size: 1.6rem;
+									text-align: center;
+								}
+
+								span {
+									color: $black;
+									font-size: 1.6rem;
+									font-weight: 700;
+									text-align: center;
+									border-left: 1px solid $gray;
+									padding: 1rem 1.4rem;
+									width: 30%;
+								}
+							}
+						}
+
+						.check-on {
+							margin-top: 2rem;
+							display: flex;
+							align-items: center;
+							justify-content: space-between;
+
+							p {
+								font-size: 2.2rem;
+								font-weight: 700;
+								color: $black;
+							}
+
+							.links {
+								display: flex;
+								gap: 3.5rem;
+
+								.link {
+									width: 6rem;
+									height: 6rem;
+									display: flex;
+
+									img {
+										max-width: 100%;
+										max-height: 100%;
+										margin: auto;
+										object-fit: contain;
+									}
+								}
+							}
+						}
+
+						.mortage {
+							margin-top: 2rem;
+							background-color: #7ad289;
+							border-radius: 10px;
+							overflow: hidden;
+							padding: 3rem 2.4rem;
+							display: flex;
+							align-items: center;
+
+							.cont {
+								display: flex;
+								flex-direction: column;
+								gap: 0.5rem;
+
+								p {
+									font-size: 2rem;
+									color: $white;
+								}
+
+								h6 {
+									font-size: 2rem;
+									color: $black;
+									font-weight: 700;
+									text-transform: capitalize;
+								}
+							}
+
+							&::before {
+								content: "";
+								width: 5.5rem;
+								height: 5.5rem;
+								margin-right: 1.5rem;
+								align-self: center;
+								background: url("#{$imagesPath}/mortage.svg") no-repeat center;
+								background-position: center;
+								background-size: contain;
+							}
+						}
+
+						.need-sell {
+							margin-top: 3.5rem;
+
+							h6 {
+								font-size: 2.2rem;
+								color: $black;
+								font-weight: 500;
+							}
+
+							a {
+								display: block;
+								margin-top: 1rem;
+								width: 100%;
+								background-color: $black;
+								padding: 1rem;
+								text-align: center;
+								color: $white;
+								font-size: 2.2rem;
+								color: $white;
+								font-weight: 500;
+								border-radius: 10px;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.schedule-section {
+			padding: 6rem 0;
+			scroll-margin-top: 7rem;
+
+			.container {
+				h1 {
+					font-size: 3rem;
+					color: $light-black;
+					font-weight: 500;
+				}
+
+				#Booking {
+					margin-top: 3rem;
+
+					.types {
+						width: 100%;
+						display: flex;
+						justify-content: space-between;
+
+						.type {
+							width: 48%;
+							background-color: $white;
+							border-radius: 10px;
+							border: 1px solid $black;
+							padding: 1.2rem;
+							text-align: center;
+							text-transform: capitalize;
+							transition: 0.5s;
+							cursor: pointer;
+
+							p {
+								color: $black;
+								font-size: 2rem;
+								font-weight: 500;
+								text-align: center;
+							}
+
+							&.active {
+								background-color: $black;
+
+								p {
+									color: $white;
+								}
+							}
+						}
+					}
+
+					.days {
+						padding: 6rem 0;
+						display: flex;
+						align-items: center;
+
+						.arrow {
+							height: 100%;
+							width: 40px;
+							position: relative;
+							display: flex;
+
+							&::before {
+								content: "";
+								display: block;
+								width: 25px;
+								height: 25px;
+								margin: auto;
+								cursor: pointer;
+							}
+
+							&:first-child {
+								&::before {
+									background: url("#{$imagesPath}/arrow-left.svg") no-repeat
+										center;
+									background-position: center;
+									background-size: contain;
+								}
+							}
+
+							&:last-child {
+								&::before {
+									background: url("#{$imagesPath}/arrow-right.svg") no-repeat
+										center;
+									background-position: center;
+									background-size: contain;
+								}
+							}
+						}
+
+						.days-swiper {
+							width: calc(100% - 80px);
+							overflow: hidden;
+
+							.swiper-wrapper {
+								.swiper-slide {
+									background-color: $white;
+									border-radius: 15px;
+									border: 1px solid #d9d9d9;
+									padding: 1.3rem;
+									display: flex;
+									flex-direction: column;
+									align-items: center;
+									color: $black;
+									cursor: pointer;
+									transition: 0.5s;
+
+									p {
+										width: fit-content;
+										line-height: 1;
+									}
+
+									.dayName {
+										font-size: 2rem;
+									}
+
+									.dayNum {
+										font-size: 3.5rem;
+										font-weight: 500;
+										margin-top: 1rem;
+									}
+
+									.month {
+										font-size: 2rem;
+										margin-top: 0.3rem;
+									}
+
+									.check {
+										width: 22px;
+										height: 22px;
+										border-radius: 11px;
+										overflow: hidden;
+										background-color: #d9d9d9;
+										position: relative;
+										margin-top: 1rem;
+
+										&::before {
+											content: "";
+											width: 100%;
+											height: 100%;
+											position: absolute;
+											left: 0;
+											top: 0;
+											z-index: 1;
+											opacity: 0;
+											transition: 0.4s;
+											background: url("#{$imagesPath}/check.svg") no-repeat
+												center;
+											background-position: center;
+											background-size: contain;
+										}
+									}
+
+									&.active {
+										border: 1px solid $black;
+
+										.check {
+											&::before {
+												opacity: 1;
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+
+					.time {
+						.row {
+							.col {
+								display: flex;
+
+								h3 {
+									margin: auto;
+									font-size: 1.8rem;
+									font-weight: 500;
+									color: $black;
+									width: 95%;
+								}
+
+								select {
+									width: 100%;
+									padding: 1.3rem 2.6rem;
+									border: 1px solid #d9d9d9;
+									border-radius: 8px;
+									font-size: 1.8rem;
+									color: $black;
+									font-weight: 500;
+
+									option {
+										color: $light-black;
+										background-color: $white;
+										font-size: 1.8rem;
+										padding: 1rem 0;
+										transition: background-color 0.2s;
+										/* Add a smooth transition for hover effect */
+
+										&:hover {
+											background-color: $light-black;
+											color: $white;
+										}
+									}
+								}
+
+								@include sm() {
+									&:last-child {
+										margin-top: 2.5rem;
+									}
+								}
+							}
+						}
+
+						.btn {
+							margin: 4rem auto 0;
+							background-color: $black;
+							outline: none;
+							border: none;
+							color: $white;
+							font-size: 2rem;
+							font-weight: 500;
+							text-align: center;
+							padding: 1.4rem 6rem;
+							width: fit-content;
+							border-radius: 10px;
+						}
+					}
+				}
+			}
+		}
+
+		.contact-form-section {
+			padding: 0;
+		}
+	}
+
+	.compareModal {
+		.modal-dialog {
+			.modal-content {
+				border-radius: 20px;
+				overflow: hidden;
+				padding: 0 2.5rem;
+
+				.modal-header {
+					position: relative;
+					padding: 0;
+					border: 0;
+					padding: 3rem 0;
+					text-align: center;
+					display: flex;
+
+					h5 {
+						font-size: 3.5rem;
+						color: $light-black;
+						font-weight: 600;
+						text-align: center;
+						margin: auto;
+					}
+
+					.btn-close {
+						position: absolute;
+						right: 0;
+						top: 50%;
+						transform: translateY(-50%);
+					}
+				}
+
+				.modal-body {
+					padding: 0;
+
+					.search {
+						width: 100%;
+						margin-bottom: 3rem;
+						position: relative;
+
+						input {
+							background-color: $gray;
+							font-size: 1.6rem;
+							border: 1px solid $white;
+							border-radius: 10px;
+							color: $light-black;
+							outline: none;
+							box-shadow: 0;
+							width: 100%;
+							padding: 1.2rem 2rem;
+
+							&::placeholder {
+								font-style: italic;
+								color: $light-black;
+							}
+
+							@include xl() {
+								padding: 2rem 2.4rem;
+							}
+						}
+
+						button {
+							position: absolute;
+							top: 50%;
+							right: 1rem;
+							transform: translateY(-50%);
+							border-radius: 50%;
+							width: 30px !important;
+							height: 30px !important;
+							pointer-events: none;
+
+							svg {
+								width: 90%;
+								object-fit: contain;
+								object-position: center;
+							}
+						}
+					}
+
+					.items {
+						max-height: 600px;
+						overflow-y: auto;
+
+						.item {
+							.col {
+								.image {
+									width: 90%;
+									height: 150px;
+									position: relative;
+
+									@include sm() {
+										width: 100%;
+									}
+
+									.img {
+										width: 100%;
+										height: 100%;
+										object-fit: cover;
+									}
+
+									.purpose {
+										position: absolute;
+										top: 0;
+										left: 4%;
+
+										p {
+											position: absolute;
+											top: 50%;
+											left: 50%;
+											transform: translate(-50%, -50%);
+											color: $white;
+											font-size: 1.8rem;
+											text-transform: capitalize;
+											z-index: 1;
+										}
+
+										img {
+											position: relative;
+											width: 100%;
+											object-fit: contain;
+										}
+									}
+								}
+
+								.cont {
+									width: 97%;
+									height: 100%;
+									display: flex;
+									flex-direction: column;
+									justify-content: space-between;
+
+									@include sm() {
+										margin-top: 2rem;
+										gap: 2rem;
+									}
+
+									h3 {
+										font-size: 2rem;
+										font-weight: 500;
+										color: $light-black;
+										line-height: 1.3;
+									}
+
+									h4 {
+										font-size: 2.5rem;
+										font-weight: 500;
+										color: $light-black;
+										line-height: 1.3;
+									}
+
+									a {
+										display: block;
+										border-radius: 15px;
+										background-color: $black;
+										color: $white;
+										text-align: center;
+										padding: 1rem 2.2rem;
+										width: fit-content;
+									}
+								}
+							}
+
+							&:not(:first-child) {
+								margin-top: 1.5rem;
+							}
+
+							&:last-child {
+								margin-bottom: 1.5rem;
+							}
+
+							@include sm() {
+								padding-right: 1rem;
+
+								.col {
+									display: contents;
+								}
+
+								&:not(:first-child) {
+									margin-top: 2rem;
+								}
+
+								&:last-child {
+									margin-bottom: 2rem;
+								}
+							}
+						}
+
+						&::-webkit-scrollbar {
+							width: 8px; // Set the width of the scrollbar
+						}
+
+						&::-webkit-scrollbar-thumb {
+							background-color: $light-black; // Set the color of the thumb
+							border-radius: 8px; // Set the border radius of the thumb
+						}
+
+						&::-webkit-scrollbar-track {
+							background-color: $gray; // Set the color of the track
+							border-radius: 8px; // Set the border radius of the track
+						}
+					}
+				}
+			}
+		}
+	}
 }

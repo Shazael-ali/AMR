@@ -110,7 +110,8 @@
 								/
 								{{ model.attrs.priceType }}</h2>
 						{% else %}
-							<h2>AED {{ model.attrs.price | number_format }}</h2>
+							<h2>AED
+								{{ model.attrs.price | number_format }}</h2>
 						{% endif %}
 					{% endif %}
 					{% if model.listingType == 'RENT' %}
@@ -154,6 +155,17 @@
 						<h5 data-aos="fade-right">Description</h5>
 						<p data-aos="fade-up">{{model.local.excerpt | nl2br}}</p>
 					</div>
+					{% if model.attrs.amenities|split(',')|length > 0 and model.attrs.amenities|split(',')[0] != '' %}
+						<div class="amenities">
+							<h3>Amenities</h3>
+							<ul>
+								{% for amenity in model.attrs.amenities|split(',') %}
+									<li>{{ amenity }}</li>
+								{% endfor %}
+							</ul>
+						</div>
+					{% endif %}
+
 				</div>
 			</div>
 			<div class="col col-12 col-md-4">
@@ -212,10 +224,11 @@
 		{{ 'website/Booking' | vue({property:model.id,client:client})}}
 	</div>
 </section>
-<!--
-<iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}&zoom=18&maptype=map"></iframe>
--->
-
+<div class="map">
+	<div class="container">
+		<iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&center={{model.attrs.location}}&zoom=18"></iframe>
+	</div>
+</div>
 {{"website/ContactForm" | vue }}
 <section class="similar-properties">
 	{{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
