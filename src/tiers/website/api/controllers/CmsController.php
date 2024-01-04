@@ -56,6 +56,8 @@ class CmsController extends Controller
         $offset = ($page - 1) * $pageSize;
         $data = post('data');
         $keywords = post('keywords');
+        $lat= post('lat');
+        $lng = post('lng');
         $offplanRef = Setting::reference("cms.categories.listings.off-plans");
         $offplan = Category::findOne($offplanRef->value)->id ?? 0;
 
@@ -67,7 +69,7 @@ class CmsController extends Controller
                 'content.status' => ContentStatus::ACTIVE->value
             ]);
 
-        //exclude offplans    
+        //exclude offplans
         if ($offplan) {
             $query->andWhere([
                 'not in', 'content.id',
@@ -116,7 +118,14 @@ class CmsController extends Controller
         if (!empty($keywords)) {
             $query->andWhere(['like', 'content_local.title', $keywords]);
         }
-
+        if ($lat && $lng) {
+            $query->select([
+                'content.*',
+                '(6371 * acos(cos(radians(:lat)) * cos(radians(JSON_UNQUOTE(JSON_EXTRACT(content.attrs, \'$.location.lat\')))) * cos(radians(JSON_UNQUOTE(JSON_EXTRACT(content.attrs, \'$.location.lng\')) - radians(:lng))
+        + sin(radians(:lat)) * sin(radians(JSON_UNQUOTE(JSON_EXTRACT(content.attrs, \'$.location.lat\')))))) AS distance'
+            ])->addParams([':lat' => $lat, ':lng' => $lng]);
+            $query->having(['<=', 'distance', 30]);
+        }
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
         $listingsCount = $query->count();

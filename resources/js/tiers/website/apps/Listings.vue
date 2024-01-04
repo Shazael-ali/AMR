@@ -55,6 +55,9 @@ const ToggleButtonElt = ref<any>(null)
 
 const activeDropDown = ref<any>(null)
 
+const lng = ref<number>(0)
+const lat = ref<number>(0)
+
 const displayAsRows = () => {
     displayFlex.value = false
 }
@@ -82,7 +85,7 @@ const create = (target: string) => {
 }
 
 const refresh = (loadMore = false) => {
-    api().post(`/listings/${numPage.value}`, { data: model.value?.data }).then(({ data }: any) => {
+    api().post(`/listings/${numPage.value}`, { data: model.value?.data, lng: lng.value, lat: lat.value }).then(({ data }: any) => {
         if (loadMore) {
             listings.value = [...listings.value, ...data.listings];
             btnElt.value.stop()
@@ -228,12 +231,10 @@ const initMap = () => {
 }
 
 const updateMarkerPosition = (lat, lng) => {
-    console.log('Selected Location: ' + lat + ', ' + lng);
-    // You can use the latitude and longitude in your application as needed
+    refresh()
 }
 
 onMounted(() => {
-
     const script = document.createElement('script');
     script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places`;
     script.async = true;
@@ -258,12 +259,6 @@ newModel({ listingType: props.activeCategory.category_id })
             <h1>Properties for {{ activeCategoryTitle.toLowerCase() }}</h1>
             <p> {{ numberWithCommas(listingsCount) }} Properties found in</p>
         </div>
-
-        <div class="map">
-            <h2>Choose a Location</h2>
-            <div id="map"></div>
-        </div>
-
         <div
             v-if="model"
             class="filters"
@@ -349,6 +344,17 @@ newModel({ listingType: props.activeCategory.category_id })
             </div>
             <!--<SelectInput class="parent-filter" no-label :options="props.countries" :field="model?.listingCountry"
                 @update="refresh" prompt="Country"></SelectInput>-->
+            <div
+                class="filter location"
+                :class="{ 'active': activeDropDown == 'map' }"
+            >
+                <div
+                    class="select"
+                    @click="setActive('map')"
+                >
+                    <p>Location</p>
+                </div>
+            </div>
             <div
                 v-if="props.propertyTypes.length > 0"
                 class="filter"
@@ -703,6 +709,10 @@ newModel({ listingType: props.activeCategory.category_id })
                 </ToggleButton>
             </div>
         </div>
+        <div
+            id="map"
+            :class="{ 'active': activeDropDown == 'map' }"
+        ></div>
         <div class="display-options">
             <div
                 class="option grid"
