@@ -207,7 +207,7 @@ let map: any = null
 let marker: any = null
 let defaultLocation: any = { lat: 25.201034002031054, lng: 55.26900789794918 }
 
-function initMap () {
+const initMap = () => {
     // Initialize the map
     map = new window.google.maps.Map(document.getElementById('map'), {
         center: defaultLocation,
@@ -237,7 +237,6 @@ onMounted(() => {
     script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places&callback=initMap`;
     script.async = true;
     script.defer = true;
-    script.onload = initMap;
     document.head.appendChild(script);
 
     initSwipers()
