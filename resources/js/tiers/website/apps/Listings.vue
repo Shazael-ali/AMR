@@ -55,8 +55,8 @@ const ToggleButtonElt = ref<any>(null)
 
 const activeDropDown = ref<any>(null)
 
-const lng = ref<number>(0)
-const lat = ref<number>(0)
+const lngRef = ref<number>(0)
+const latRef = ref<number>(0)
 
 const displayAsRows = () => {
     displayFlex.value = false
@@ -85,7 +85,7 @@ const create = (target: string) => {
 }
 
 const refresh = (loadMore = false) => {
-    api().post(`/listings/${numPage.value}`, { data: model.value?.data, lng: lng.value, lat: lat.value }).then(({ data }: any) => {
+    api().post(`/listings/${numPage.value}`, { data: model.value?.data, lng: lngRef.value, lat: latRef.value }).then(({ data }: any) => {
         if (loadMore) {
             listings.value = [...listings.value, ...data.listings];
             btnElt.value.stop()
@@ -231,6 +231,9 @@ const initMap = () => {
 }
 
 const updateMarkerPosition = (lat, lng) => {
+    latRef.value = lat
+    lngRef.value = lng
+
     refresh()
 }
 
