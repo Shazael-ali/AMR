@@ -209,24 +209,22 @@ let defaultLocation: any = { lat: 25.201034002031054, lng: 55.26900789794918 }
 
 const initMap = () => {
     // Initialize the map
-    setTimeout(() => {
-        map = new window.google.maps.Map(document.getElementById('map'), {
-            center: defaultLocation,
-            zoom: 12
-        });
+    map = new window.google.maps.Map(document.getElementById('map'), {
+        center: defaultLocation,
+        zoom: 12
+    });
 
-        // Add a marker for the default location
-        marker = new window.google.maps.Marker({
-            position: defaultLocation,
-            map: map,
-            draggable: true
-        });
+    // Add a marker for the default location
+    marker = new window.google.maps.Marker({
+        position: defaultLocation,
+        map: map,
+        draggable: true
+    });
 
-        // Add a listener to update marker position when dragged
-        window.google.maps.event.addListener(marker, 'dragend', () => {
-            updateMarkerPosition(marker.getPosition().lat(), marker.getPosition().lng());
-        });
-    }, 5000)
+    // Add a listener to update marker position when dragged
+    window.google.maps.event.addListener(marker, 'dragend', () => {
+        updateMarkerPosition(marker.getPosition().lat(), marker.getPosition().lng());
+    });
 }
 
 const updateMarkerPosition = (lat, lng) => {
