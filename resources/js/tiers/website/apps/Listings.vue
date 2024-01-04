@@ -234,9 +234,10 @@ const updateMarkerPosition = (lat, lng) => {
 onMounted(() => {
 
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places&callback=initMap`;
     script.async = true;
     script.defer = true;
+    script.onload = initMap;
     document.head.appendChild(script);
 
     initSwipers()
