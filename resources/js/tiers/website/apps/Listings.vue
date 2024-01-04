@@ -207,7 +207,7 @@ let map: any = null
 let marker: any = null
 let defaultLocation: any = { lat: 25.201034002031054, lng: 55.26900789794918 }
 
-const initMap = () => {
+function initMap () {
     // Initialize the map
     map = new window.google.maps.Map(document.getElementById('map'), {
         center: defaultLocation,
