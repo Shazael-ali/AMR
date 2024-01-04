@@ -205,7 +205,7 @@ const setFieldValue = (field: string, value: any) => {
 
 let map: any = null
 let marker: any = null
-let defaultLocation: any = { lat: 37.7749, lng: -122.4194 }
+let defaultLocation: any = { lat: 25.201034002031054, lng: 55.26900789794918 }
 
 const initMap = () => {
     // Initialize the map
@@ -237,7 +237,6 @@ onMounted(() => {
     script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places`;
     script.async = true;
     script.defer = true;
-    script.onload = initMap;
     document.head.appendChild(script);
 
     initSwipers()
