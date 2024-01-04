@@ -9,6 +9,4 @@
  */
 import { App } from "@/lib/app"
 
-export default function(app: App){
-    // TODO ...
-}
+export default function (app: App) {}
