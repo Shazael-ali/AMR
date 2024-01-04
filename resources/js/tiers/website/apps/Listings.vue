@@ -209,34 +209,38 @@ let defaultLocation: any = { lat: 25.201034002031054, lng: 55.26900789794918 }
 
 const initMap = () => {
     // Initialize the map
-    map = new window.google.maps.Map(document.getElementById('map'), {
-        center: defaultLocation,
-        zoom: 12
-    });
+    setTimeout(() => {
+        map = new window.google.maps.Map(document.getElementById('map'), {
+            center: defaultLocation,
+            zoom: 12
+        });
 
-    // Add a marker for the default location
-    marker = new window.google.maps.Marker({
-        position: defaultLocation,
-        map: map,
-        draggable: true
-    });
+        // Add a marker for the default location
+        marker = new window.google.maps.Marker({
+            position: defaultLocation,
+            map: map,
+            draggable: true
+        });
 
-    // Add a listener to update marker position when dragged
-    window.google.maps.event.addListener(marker, 'dragend', () => {
-        updateMarkerPosition(marker.getPosition().lat(), marker.getPosition().lng());
-    });
+        // Add a listener to update marker position when dragged
+        window.google.maps.event.addListener(marker, 'dragend', () => {
+            updateMarkerPosition(marker.getPosition().lat(), marker.getPosition().lng());
+        });
+    }, 5000)
 }
 
 const updateMarkerPosition = (lat, lng) => {
     console.log('Selected Location: ' + lat + ', ' + lng);
     // You can use the latitude and longitude in your application as needed
 }
+
 onMounted(() => {
 
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places&callback=initMap`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCjzfpyjX84Ojkt1W7Z8jjVNinBbfLZTZc&libraries=places`;
     script.async = true;
     script.defer = true;
+    script.onload = initMap;
     document.head.appendChild(script);
 
     initSwipers()
