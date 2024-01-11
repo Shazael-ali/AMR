@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-50944883'], (function (workbox) { 'use strict';
+define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
 
   self.addEventListener('message', event => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -100,49 +100,49 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "2e9f2fb1fa2e7fd84c968326f09f4351"
   }, {
     "url": "images/area.svg",
-    "revision": "422911e041aa259ca75599c52fdad1f0"
+    "revision": "cdf483740a213cb2c6e03a60c05813b4"
   }, {
     "url": "images/arrow-inner.svg",
-    "revision": "34140531bb3ea41d7614414656cb14e1"
+    "revision": "f0251b9327a2b7b00dff6e0acdf1f711"
   }, {
     "url": "images/arrow-left.svg",
-    "revision": "70c0c85be6301e7ec4928c1bd3458842"
+    "revision": "bd3566f757eb176aa7c1a4cd0911d38a"
   }, {
     "url": "images/arrow-menu.svg",
-    "revision": "c07c8bf7cd72516b4c974d1aa13ed955"
+    "revision": "919b989313987a94b32ed92cfe1b6cfc"
   }, {
     "url": "images/arrow-minus.svg",
-    "revision": "cef6fd97b5c44863269b3b16faca2c8c"
+    "revision": "d66cf27e0d3279aed891cdcc864bffce"
   }, {
     "url": "images/arrow-plus.svg",
-    "revision": "65ccd481d8c485c50759e3ff0d318b0d"
+    "revision": "92cd68e209086c72ed9eba779493afef"
   }, {
     "url": "images/arrow-right.svg",
-    "revision": "3627dc0a000bb3ea5dc26c052d00cb6b"
+    "revision": "584f667689e7f004ac44d259c3d080c3"
   }, {
     "url": "images/assessment.png",
     "revision": "2d9164849738448b82f14d6b013f3b09"
   }, {
     "url": "images/back.svg",
-    "revision": "098565e6a3230d3b1a9f50439ead35b2"
+    "revision": "75e642ecd4c42f686ab88fe2b2722d1e"
   }, {
     "url": "images/bathroom.svg",
-    "revision": "be731c99e93ba5b503f566effd639fd5"
+    "revision": "f578dbb2c20786a57d4e8820cc0b546f"
   }, {
     "url": "images/bedroom.svg",
-    "revision": "a661d7b1fb932e5f3fe61db524a4aa03"
+    "revision": "c8538ccd622826bba8f1979eb8fba358"
   }, {
     "url": "images/brochure-image.png",
     "revision": "a4790eafcc8cc105d37be62ca628a029"
   }, {
     "url": "images/btn-next.svg",
-    "revision": "d2f03e6fc321fb067e74122b51dd3ee8"
+    "revision": "694e96ae322cc7042dbb8e15cfb5b373"
   }, {
     "url": "images/btn-prev.svg",
-    "revision": "34e088554d7d5ef4b31679ab1d38a824"
+    "revision": "c2321a17e634ebd2ee0932b443110b34"
   }, {
     "url": "images/calc.svg",
-    "revision": "a9b9c907bc77f7c852451dcc756f01cd"
+    "revision": "0058a6beed9ceb729c80ac9ac65c214c"
   }, {
     "url": "images/careers-banner.jpg",
     "revision": "fbecbc0147589aafe8e466eb05b26fff"
@@ -151,10 +151,10 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "f751016504c124b288a47438ccaeaf49"
   }, {
     "url": "images/check.svg",
-    "revision": "65ee299374b9ad6dfe0fd66c693374e1"
+    "revision": "c308ab8eaaaf011a81d0ba98e99c8be4"
   }, {
     "url": "images/compare.svg",
-    "revision": "29acacdcdf5fc62a3986ac6902c2b353"
+    "revision": "ab47effe396d2c47c2616947ffd5b624"
   }, {
     "url": "images/connect-side-image.png",
     "revision": "76465ea066be92eea97c385eea260e37"
@@ -178,64 +178,64 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "02da32b95f9d6f3c5ae52c145ca93e1f"
   }, {
     "url": "images/favicon.svg",
-    "revision": "2bf56d1d427a8417890bd076484db771"
+    "revision": "a8542ec278ba34392b6acf4d088b2781"
   }, {
     "url": "images/filters.svg",
-    "revision": "c68349e45b67533944227734babc4318"
+    "revision": "f895f194cadd6513174930dc53216067"
   }, {
     "url": "images/footer-logo.png",
     "revision": "7e87d03bdc31d193fc19be7ccf122fd1"
   }, {
     "url": "images/footer-logo.svg",
-    "revision": "040da78479e023743e21be8890a1cbee"
+    "revision": "8eabf665b73136437bc0637da8574ff6"
   }, {
     "url": "images/heart-fill.svg",
-    "revision": "7b6d193e086c31bf834bad48ac8e694a"
+    "revision": "777512e0fe49d03c1becdaf487dc3a6f"
   }, {
     "url": "images/heart.svg",
-    "revision": "04f7da46494aa7f55e6f51ae04d76cee"
+    "revision": "52345253cbfddd58e3c25011ab21ef39"
   }, {
     "url": "images/home-banner.jpg",
     "revision": "b472b6951cd6434c33df1f2b48cf8901"
   }, {
     "url": "images/icon-back.svg",
-    "revision": "098565e6a3230d3b1a9f50439ead35b2"
+    "revision": "75e642ecd4c42f686ab88fe2b2722d1e"
   }, {
     "url": "images/icon-brochure.svg",
-    "revision": "695a4150c3f4012d156b8268ad419b80"
+    "revision": "6a3a3b7957e4eb931cf1a2214826498e"
   }, {
     "url": "images/icon-facebook.svg",
-    "revision": "ed9eb025aa8658c195c30405657c7c2f"
+    "revision": "da003b6af73dcac458f37e1791e6ee20"
   }, {
     "url": "images/icon-instagram.svg",
-    "revision": "6e64086dff60c9c0a2c72d823b69ec0e"
+    "revision": "a98a97651bf0212ce188c041d1e624f0"
   }, {
     "url": "images/icon-li-team.svg",
-    "revision": "6be64aaad93529f2c7b4c133ee3d0bf5"
+    "revision": "0994137014f15d6c404308acafb06a78"
   }, {
     "url": "images/icon-linkedin.svg",
-    "revision": "d1156c925f5516a7ac5ecb472b2d789a"
+    "revision": "eff995b30ebdebf8dfbc42fff90d6e92"
   }, {
     "url": "images/icon-mission.svg",
-    "revision": "e81f0268e06bcf801cbfa7749cc4f6ba"
+    "revision": "8d8ad25318c3b42170e20e20c3b8a59d"
   }, {
     "url": "images/icon-select.svg",
-    "revision": "cf768badde98e8214a45f4ba6d4efefc"
+    "revision": "a69b3adfe9d5bd850f53c7a7bae3fce0"
   }, {
     "url": "images/icon-tiktok.svg",
-    "revision": "43f39b0fb1c8cf6bb6d986f92fe2767f"
+    "revision": "6a4e200a23f568149ba7f37e204ebdb3"
   }, {
     "url": "images/icon-twitter.svg",
-    "revision": "00676a92e0bdfd04c605ad1f3d7ee3cc"
+    "revision": "c9e615772be079abf601bafa792f89b3"
   }, {
     "url": "images/icon-vision.svg",
-    "revision": "d4e1a8fd613be144d959c1ce60e8e6c2"
+    "revision": "2a0cbfa840ce871914a13d5769309221"
   }, {
     "url": "images/Icon01.svg",
-    "revision": "41460d27de9caa60beec623a13883966"
+    "revision": "b2ade5fa2e65e39c747acfe0874f1411"
   }, {
     "url": "images/Icon02.svg",
-    "revision": "1aafbe5aecb8c8483529c421cb322cb6"
+    "revision": "505ca83a89276e8b93d5b6295aa08314"
   }, {
     "url": "images/inner-blog-2.jpg",
     "revision": "dc153fc9f8b77ed07f6a4a8777bef843"
@@ -259,7 +259,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "4ee2789ae508568622c0e9e6fb7cb44d"
   }, {
     "url": "images/loader-logo.svg",
-    "revision": "c1a462d25e22e735dc780c38893eb8ff"
+    "revision": "feb283f6bc39ac6299295d44ac37e518"
   }, {
     "url": "images/login-bg-min.jpg",
     "revision": "3f554666fe7b480ef38ff202d1a2a328"
@@ -268,16 +268,16 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "522886ccff74545621823a5562df5afa"
   }, {
     "url": "images/logo-footer.svg",
-    "revision": "040da78479e023743e21be8890a1cbee"
+    "revision": "8eabf665b73136437bc0637da8574ff6"
   }, {
     "url": "images/logo-h.svg",
-    "revision": "bd0483b8763805141301fd34aa0cd002"
+    "revision": "a006db7d6f319ab290876e5480a9fd98"
   }, {
     "url": "images/logo.png",
     "revision": "a3074dcdcb807c1b45ecd47cb33a8bfb"
   }, {
     "url": "images/logo.svg",
-    "revision": "bd0483b8763805141301fd34aa0cd002"
+    "revision": "a006db7d6f319ab290876e5480a9fd98"
   }, {
     "url": "images/management-up.png",
     "revision": "bfc09c27fb3937dcb06a7372b52e9f9b"
@@ -286,13 +286,13 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "dd4f1e538b3d4cc05486f0efa7b714ef"
   }, {
     "url": "images/media.svg",
-    "revision": "725fa4a2ac9640425ba4ea5ce5be7fa9"
+    "revision": "a86d8427c8da58a8eb8847354e5a2780"
   }, {
     "url": "images/mission-image.png",
     "revision": "4976bb0e19b0fc993462a76e9a4933a3"
   }, {
     "url": "images/mortage.svg",
-    "revision": "0950efa34d1878caf40ee5ab45aa8f90"
+    "revision": "37bc4c9bc2dbf01fca307f7dee03c8e0"
   }, {
     "url": "images/offplan-banner.jpg",
     "revision": "7c344f7aa485886fc459b4818f6e0128"
@@ -304,16 +304,16 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "0937d4c9e66fbff34237362d3a34f3bd"
   }, {
     "url": "images/phone.svg",
-    "revision": "8bc280483989d087553855b13146d721"
+    "revision": "32fffebe9018d30d476a06cdc48b78cd"
   }, {
     "url": "images/platform-1.svg",
-    "revision": "65f3ac16ca0525172fec6ac61b82c618"
+    "revision": "9ac64a6ea22ea55202ceb1216c7cf736"
   }, {
     "url": "images/platform-2.svg",
-    "revision": "d1454b72de47fab3b7dbbfb54d2181b9"
+    "revision": "16c4c6457895fbef5bbc388b59882312"
   }, {
     "url": "images/platform-3.svg",
-    "revision": "1511196f264d78785f93fb5e3e5faa5f"
+    "revision": "27f263ee7af5ca1f245b6cd85e5c7f22"
   }, {
     "url": "images/polygon.png",
     "revision": "2e2c7c2693eea868389a2660cd97096e"
@@ -325,40 +325,40 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "40315dda18eba7ecc3993bb4a328437b"
   }, {
     "url": "images/purposeTab.svg",
-    "revision": "f2968e5eb52bde88989a51291524345b"
+    "revision": "6d5bdb499f5f8256a8ad0c54e322c0dd"
   }, {
     "url": "images/quotation-a.svg",
-    "revision": "b02959ec103da2b90bf63a4898c41e18"
+    "revision": "7f3992949f5173adfb23d7d303e1ed6f"
   }, {
     "url": "images/quotation-b.svg",
-    "revision": "daec4a7f9672e986758c289f06e6072a"
+    "revision": "09f91d7d3ce6d7cb23b3096104ad0e6d"
   }, {
     "url": "images/range-arrow.svg",
-    "revision": "2ff72c81c2a88d86105ed180d2014408"
+    "revision": "e9d9d4d933b48625d13f9fc556d38f3a"
   }, {
     "url": "images/residential.svg",
-    "revision": "5e40280703ff12703ddad3fe4bb5861f"
+    "revision": "3b00a987bb4a239b4806e0a87a64db82"
   }, {
     "url": "images/search.svg",
-    "revision": "7df6f717f483c83f5729e03a7e32c18e"
+    "revision": "8f2d2dd3f81bb58e08fe4b8e39640110"
   }, {
     "url": "images/similar.svg",
-    "revision": "1c665c59aea10edf0ee9d10b3b6096f5"
+    "revision": "da09d51345e398651afd5b0a99a399b2"
   }, {
     "url": "images/slide-next.svg",
-    "revision": "a32f71f4f849cfc54b251152769e4946"
+    "revision": "752865151ad564f02925253cfa586e74"
   }, {
     "url": "images/slide-prev.svg",
-    "revision": "05f3c1efbeccc71dbe41a690503f2d0a"
+    "revision": "310a9862043a9ac4584af7b4b223fa32"
   }, {
     "url": "images/stats.svg",
-    "revision": "9d01ffd5b4a669181584bb33eb4bcecf"
+    "revision": "67f0ac2c687d9c795e534913d5af2889"
   }, {
     "url": "images/swiper-next.svg",
-    "revision": "a4faf885c64d945cc58b145b2686aba8"
+    "revision": "32a0c388d9a7651668b50eef03797034"
   }, {
     "url": "images/swiper-prev.svg",
-    "revision": "65f6d99d87a67122ac2b26437de2afaf"
+    "revision": "fbd37c38ac9e11cda9af0efa4607eaa0"
   }, {
     "url": "images/team-1.jpg",
     "revision": "10752f77c35491012baf125d061e4fb8"
@@ -376,25 +376,25 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "d3f76328f4e528c962371cab94314659"
   }, {
     "url": "images/value-1.svg",
-    "revision": "9c5650ffd4e7ce554c4337eeb91118be"
+    "revision": "0eee793f237f53369e242de06001e3e3"
   }, {
     "url": "images/value-2.svg",
-    "revision": "caa96f633a16248c2cab73ce8c7aff01"
+    "revision": "c1be4f75df4dd8975f58932a9d028ed9"
   }, {
     "url": "images/value-3.svg",
-    "revision": "179448c6cf5991cfe4a2a0271d15be06"
+    "revision": "91b71b4e608fa2e7b8bcc66ab8948eac"
   }, {
     "url": "images/value-4.svg",
-    "revision": "20dce41d2ac71915b9e07ffbe5ed4fa2"
+    "revision": "99b77fbb5e30039ec7416617addcc61e"
   }, {
     "url": "images/value-5.svg",
-    "revision": "bd258d894bcbb4c91cd4fbd22c35c08a"
+    "revision": "7f9fcb2f0e47efc26888b72e4f91c21d"
   }, {
     "url": "images/vision-image.png",
     "revision": "6f45412a9243b28fdf1a92ac74975c75"
   }, {
     "url": "images/whatsapp.svg",
-    "revision": "ba2eb69423d843cbfbf566edb70c5b7a"
+    "revision": "a2f493254eb5b52b8c58ed2968d98ef9"
   }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"

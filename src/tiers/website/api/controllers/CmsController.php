@@ -56,7 +56,7 @@ class CmsController extends Controller
         $offset = ($page - 1) * $pageSize;
         $data = post('data');
         $keywords = post('keywords');
-        $lat= post('lat');
+        $lat = post('lat');
         $lng = post('lng');
         $offplanRef = Setting::reference("cms.categories.listings.off-plans");
         $offplan = Category::findOne($offplanRef->value)->id ?? 0;
@@ -82,6 +82,7 @@ class CmsController extends Controller
         if ($data['price']) {
             $query->andWhere(['<=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.price\') AS DECIMAL(10,2))'), $data['price']]);
         }
+
         if ($data['baths']) {
             if ($data['baths'] == '6+') {
                 $query->andWhere(['>=', new Expression('CAST(JSON_EXTRACT(content.attrs, \'$.bathrooms\') AS DECIMAL(10,2))'), 6]);
@@ -106,10 +107,12 @@ class CmsController extends Controller
             $query->innerJoin('content_category listingTypeCat', 'content.id = listingTypeCat.content_id');
             $query->andWhere(['listingTypeCat.category_id' => $data['listingType']]);
         }
+
         if ($data['propertyType']) {
             $query->innerJoin('content_category propertyTypeCat', 'content.id = propertyTypeCat.content_id');
             $query->andWhere(['propertyTypeCat.category_id' => $data['propertyType']]);
         }
+
         if ($data['listingCountry']) {
             $query->innerJoin('content_category listingCountryCat', 'content.id = listingCountryCat.content_id');
             $query->andWhere(['listingCountryCat.category_id' => $data['listingCountry']]);
@@ -118,14 +121,21 @@ class CmsController extends Controller
         if (!empty($keywords)) {
             $query->andWhere(['like', 'content_local.title', $keywords]);
         }
+
         if ($lat && $lng) {
-            $query->select([
-                'content.*',
-                '(6371 * acos(cos(radians(:lat)) * cos(radians(JSON_UNQUOTE(JSON_EXTRACT(content.attrs, \'$.location.lat\')))) * cos(radians(JSON_UNQUOTE(JSON_EXTRACT(content.attrs, \'$.location.lng\')) - radians(:lng))
-        + sin(radians(:lat)) * sin(radians(JSON_UNQUOTE(JSON_EXTRACT(content.attrs, \'$.location.lat\')))))) AS distance'
-            ])->addParams([':lat' => $lat, ':lng' => $lng]);
-            $query->having(['<=', 'distance', 30]);
+            $haversine = new Expression('
+                111.045 * DEGREES(
+                    ACOS(
+                        COS(RADIANS(:lat)) * COS(RADIANS(SUBSTRING_INDEX(JSON_EXTRACT(content.attrs, \'$.location\'), \',\', 1))) * COS(RADIANS(:lng) - RADIANS(SUBSTRING_INDEX(JSON_EXTRACT(content.attrs, \'$.location\'), \',\', -1))) + 
+                        SIN(RADIANS(:lat)) * SIN(RADIANS(SUBSTRING_INDEX(JSON_EXTRACT(content.attrs, \'$.location\'), \',\', 1))
+                    )
+                )
+            ');
+
+            $query->andWhere(['<', $haversine, [':lat' => $lat, ':lng' => $lng]]);
         }
+
+
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
         $listingsCount = $query->count();

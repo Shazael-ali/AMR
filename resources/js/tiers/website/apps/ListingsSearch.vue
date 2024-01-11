@@ -160,6 +160,17 @@ const setFieldValue = (field: string, value: any) => {
 }
 
 onMounted(() => {
+
+  function handleOutsideClick(event) {
+    var listingsSearchDiv = document.getElementById('ListingsSearch') as HTMLElement;
+    if (!listingsSearchDiv.contains(event.target)) {
+      activeDropDown.value = null
+    }
+  }
+
+  // Attach click event listener to the entire document
+  document.addEventListener('click', handleOutsideClick);
+
   // document.addEventListener('click', function (event) {
   //   let target = event.target as HTMLElement
   //   if (!(target?.classList.contains('more-filters') || target?.classList.contains('toggle-select') || target?.classList.contains('btn-filters') || target?.classList.contains('toggle-content'))) {

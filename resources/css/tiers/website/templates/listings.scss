@@ -39,6 +39,7 @@
 					#map {
 						margin-bottom: 1.5rem;
 						display: none;
+
 						&.active {
 							display: block;
 						}
@@ -120,8 +121,7 @@
 									content: "";
 									display: block;
 									position: relative;
-									background: url("#{$imagesPath}/arrow-minus.svg") no-repeat
-										center;
+									background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
 									background-position: center;
 									background-size: contain;
 									width: 2.2rem;
@@ -261,6 +261,7 @@
 									display: block;
 								}
 							}
+
 							&.location {
 								&::before {
 									content: none;
@@ -268,7 +269,7 @@
 							}
 
 							@include sm() {
-								&:nth-child(-n + 6):not(:nth-child(-n + 2)) {
+								&:nth-child(-n + 7):not(:nth-child(-n + 3)) {
 									display: none;
 								}
 							}
@@ -288,8 +289,7 @@
 										right: 1.5rem;
 										top: 50%;
 										transform: translateY(-50%);
-										background: url("#{$imagesPath}/arrow-minus.svg") no-repeat
-											center;
+										background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
 										background-position: center;
 										background-size: contain;
 										width: 2.2rem;
@@ -386,8 +386,7 @@
 												right: 1.5rem;
 												top: 50%;
 												transform: translateY(-50%);
-												background: url("#{$imagesPath}/arrow-minus.svg")
-													no-repeat center;
+												background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
 												background-position: center;
 												background-size: contain;
 												width: 2.2rem;
@@ -410,8 +409,7 @@
 											box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
 											cursor: pointer;
 
-											option {
-											}
+											option {}
 										}
 									}
 								}
@@ -424,8 +422,7 @@
 								right: 1.5rem;
 								top: 50%;
 								transform: translateY(-50%);
-								background: url("#{$imagesPath}/arrow-minus.svg") no-repeat
-									center;
+								background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
 								background-position: center;
 								background-size: contain;
 								width: 2.2rem;
@@ -449,6 +446,11 @@
 						@include sm() {
 							width: unset;
 							transform: unset;
+						}
+
+						@include xs() {
+							width: 110%;
+							transform: translate(-4%);
 						}
 					}
 
@@ -540,8 +542,7 @@
 											right: 5%;
 
 											&::before {
-												background: url("#{$imagesPath}/swiper-next.svg")
-													no-repeat center;
+												background: url("#{$imagesPath}/swiper-next.svg") no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -551,8 +552,7 @@
 											left: 5%;
 
 											&::before {
-												background: url("#{$imagesPath}/swiper-prev.svg")
-													no-repeat center;
+												background: url("#{$imagesPath}/swiper-prev.svg") no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -708,8 +708,7 @@
 
 										.bedrooms {
 											&::before {
-												background: url("#{$imagesPath}/bedroom.svg") no-repeat
-													center;
+												background: url("#{$imagesPath}/bedroom.svg") no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -717,8 +716,7 @@
 
 										.bathrooms {
 											&::before {
-												background: url("#{$imagesPath}/bathroom.svg") no-repeat
-													center;
+												background: url("#{$imagesPath}/bathroom.svg") no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -726,8 +724,7 @@
 
 										.area {
 											&::before {
-												background: url("#{$imagesPath}/area.svg") no-repeat
-													center;
+												background: url("#{$imagesPath}/area.svg") no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -823,8 +820,7 @@
 													margin-right: 2rem;
 
 													&::before {
-														background: url("#{$imagesPath}/whatsapp.svg")
-															no-repeat center;
+														background: url("#{$imagesPath}/whatsapp.svg") no-repeat center;
 														background-position: center;
 														background-size: contain;
 													}
@@ -834,8 +830,7 @@
 													background-color: $gray-font;
 
 													&::before {
-														background: url("#{$imagesPath}/phone.svg")
-															no-repeat center;
+														background: url("#{$imagesPath}/phone.svg") no-repeat center;
 														background-position: center;
 														background-size: contain;
 													}
@@ -858,8 +853,7 @@
 										}
 									}
 
-									.content-area {
-									}
+									.content-area {}
 								}
 
 								@include sm() {
