@@ -37,6 +37,8 @@ $content->col3()->field('totalFloor')->label('Total Floor')->type('string');
 $content->col1()->field('parking')->label('Parking')->type('string');
 $content->col2()->field('bathrooms')->label('Bathrooms')->type('string');
 $content->col3()->field('location')->label('Location (Latitude, Longitude for Map)')->type('string');
+$content->col3()->field('lat')->label('Lat)')->type('string');
+$content->col3()->field('lng')->label('Lng)')->type('string');
 
 $content->col1()->field('video')->label('Video')->type('file')->prop("accept",  ['video/mp4', 'video/webm']);
 $images = $setting->repeater("images");

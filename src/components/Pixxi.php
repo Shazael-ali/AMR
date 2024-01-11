@@ -205,6 +205,8 @@ class Pixxi extends Component
                     $attrs['parking'] = $options['parking'];
                     if (isset($options['position'])) {
                         $attrs['location'] = $options['position'];
+                        $attrs['lat'] = explode(",", $options['position'])[0];
+                        $attrs['lng'] = explode(",", $options['position'])[1];
                     }
 
                     // $attrs['view360'] = $options['view360'];
@@ -335,6 +337,8 @@ class Pixxi extends Component
                     $attrs['parking'] = $options['parking'];
                     if (isset($options['position'])) {
                         $attrs['location'] = $options['position'];
+                        $attrs['lat'] = explode(",", $options['position'])[0];
+                        $attrs['lng'] = explode(",", $options['position'])[1];
                     }
                     // $attrs['view360'] = $options['view360'];
                     // $attrs['video'] = [

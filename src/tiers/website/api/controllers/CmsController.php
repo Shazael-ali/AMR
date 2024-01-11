@@ -123,18 +123,11 @@ class CmsController extends Controller
         }
 
         if ($lat && $lng) {
-            $haversine = new Expression('
-                111.045 * DEGREES(
-                    ACOS(
-                        COS(RADIANS(:lat)) * COS(RADIANS(SUBSTRING_INDEX(JSON_EXTRACT(content.attrs, \'$.location\'), \',\', 1))) * COS(RADIANS(:lng) - RADIANS(SUBSTRING_INDEX(JSON_EXTRACT(content.attrs, \'$.location\'), \',\', -1))) + 
-                        SIN(RADIANS(:lat)) * SIN(RADIANS(SUBSTRING_INDEX(JSON_EXTRACT(content.attrs, \'$.location\'), \',\', 1))
-                    )
-                )
-            ');
-
-            $query->andWhere(['<', $haversine, [':lat' => $lat, ':lng' => $lng]]);
+            $distanceThreshold = 20; // Set your desired distance threshold here
+            $query->andWhere(new \yii\db\Expression("
+                (6371 * acos(cos(radians({$lat})) * cos(radians(JSON_EXTRACT(content.attrs, '$.lat'))) * cos(radians(JSON_EXTRACT(content.attrs, '$.lng')) - radians({$lng})) + sin(radians({$lat})) * sin(radians(JSON_EXTRACT(content.attrs, '$.lat'))))) <= {$distanceThreshold}
+            "));
         }
-
 
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
