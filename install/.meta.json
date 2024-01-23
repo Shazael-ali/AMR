@@ -4,8 +4,8 @@
 	"composer": "/composer.json",
 	"package": "/package.json",
 	"color": "#c0382a",
-	"backgroundSize":"auto 40%",
+	"backgroundSize": "auto 40%",
 	"paths": {
-		"/cnd-admin": "Administration"
+		"/pepsi-admin": "Administration"
 	}
 }
