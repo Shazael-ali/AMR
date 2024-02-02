@@ -122,12 +122,12 @@ class CmsController extends Controller
             $query->andWhere(['like', 'content_local.title', $keywords]);
         }
 
-        if ($lat && $lng) {
-            $distanceThreshold = 20; // Set your desired distance threshold here
-            $query->andWhere(new \yii\db\Expression("
-                (6371 * acos(cos(radians({$lat})) * cos(radians(JSON_EXTRACT(content.attrs, '$.lat'))) * cos(radians(JSON_EXTRACT(content.attrs, '$.lng')) - radians({$lng})) + sin(radians({$lat})) * sin(radians(JSON_EXTRACT(content.attrs, '$.lat'))))) <= {$distanceThreshold}
-            "));
-        }
+        // if ($lat && $lng) {
+        //     $distanceThreshold = 20; // Set your desired distance threshold here
+        //     $query->andWhere(new \yii\db\Expression("
+        //         (6371 * acos(cos(radians({$lat})) * cos(radians(JSON_EXTRACT(content.attrs, '$.lat'))) * cos(radians(JSON_EXTRACT(content.attrs, '$.lng')) - radians({$lng})) + sin(radians({$lat})) * sin(radians(JSON_EXTRACT(content.attrs, '$.lat'))))) <= {$distanceThreshold}
+        //     "));
+        // }
 
         $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
         $query->groupBy('content.id');
