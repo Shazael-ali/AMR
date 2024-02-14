@@ -124,6 +124,7 @@ const setActive = (active: string) => {
 };
 
 const setFieldValue = (field: string, value: any) => {
+    activeDropDown.value = null
     if (model.value && field in model.value) {
 
         if (field != 'beds' && field != 'baths') {

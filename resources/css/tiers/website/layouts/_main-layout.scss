@@ -28,7 +28,7 @@ html {
 		width: 100%;
 	}
 
-	.row > *,
+	.row>*,
 	.container,
 	.container-fluid {
 		padding: 0%;
@@ -63,6 +63,7 @@ html {
 	.gmnoprint {
 		display: none !important;
 	}
+
 	.container {
 		@media (min-width: 1600px) {
 			max-width: 1400px;
@@ -106,9 +107,9 @@ html {
 		width: 100%;
 		background-color: $white;
 
-		&::-webkit-scrollbar {
-			display: none;
-		}
+		// &::-webkit-scrollbar {
+		// 	display: none;
+		// }
 
 		.btn-close {
 			box-shadow: none;
@@ -140,21 +141,15 @@ html {
 				height: 50%;
 				z-index: 1;
 				background: rgb(255, 255, 255);
-				background: -moz-linear-gradient(
-					0deg,
-					rgba(255, 255, 255, 1) 0%,
-					rgba(0, 0, 0, 0) 100%
-				);
-				background: -webkit-linear-gradient(
-					0deg,
-					rgba(255, 255, 255, 1) 0%,
-					rgba(0, 0, 0, 0) 100%
-				);
-				background: linear-gradient(
-					0deg,
-					rgba(255, 255, 255, 1) 0%,
-					rgba(0, 0, 0, 0) 100%
-				);
+				background: -moz-linear-gradient(0deg,
+						rgba(255, 255, 255, 1) 0%,
+						rgba(0, 0, 0, 0) 100%);
+				background: -webkit-linear-gradient(0deg,
+						rgba(255, 255, 255, 1) 0%,
+						rgba(0, 0, 0, 0) 100%);
+				background: linear-gradient(0deg,
+						rgba(255, 255, 255, 1) 0%,
+						rgba(0, 0, 0, 0) 100%);
 				filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#ffffff", endColorstr="#000000", GradientType=1);
 			}
 		}
@@ -170,11 +165,9 @@ html {
 				height: 40%;
 				z-index: 1;
 				background: rgb(0, 0, 0);
-				background: linear-gradient(
-					0deg,
-					rgba(0, 0, 0, 0.7) 0%,
-					rgba(255, 255, 255, 0) 85%
-				);
+				background: linear-gradient(0deg,
+						rgba(0, 0, 0, 0.7) 0%,
+						rgba(255, 255, 255, 0) 85%);
 			}
 		}
 
