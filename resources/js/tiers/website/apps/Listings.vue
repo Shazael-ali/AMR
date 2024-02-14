@@ -58,6 +58,8 @@ const activeDropDown = ref<any>(null)
 const lngRef = ref<number>(0)
 const latRef = ref<number>(0)
 
+const areasList = ref<any[]>(areas)
+
 const displayAsRows = () => {
     displayFlex.value = false
 }
@@ -238,6 +240,18 @@ const updateMarkerPosition = (lat, lng) => {
     refresh()
 }
 
+const searchArea = (event) => {
+    const sourceValue = event.target.value;
+    const filteredList = areas.filter(area => {
+        const areaName = area.toLowerCase();
+        return areaName.includes(sourceValue);
+    });
+    areasList.value = []
+    nextTick(() => {
+        areasList.value = filteredList
+    })
+}
+
 onMounted(() => {
     const script = document.createElement('script');
     script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyBnhBGLXzjPZ1ThPCkGex5LMc5Fx6R7VF4&libraries=places`;
@@ -406,10 +420,15 @@ newModel({ listingType: props.activeCategory.category_id })
                         @click="setFieldValue('area', null)">
                         <span>Area</span>
                     </div>
-                    <div v-for="(item, i) in areas" :key="i" class="dropdown-item" :class="{ 'active': activeArea == item }"
-                        @click="setFieldValue('area', item)">
-                        <span>{{ item }}</span>
+                    <div class="area-search">
+                        <input type="text" placeholder="Search" @input="searchArea($event)">
                     </div>
+                    <template v-if="areasList.length > 0">
+                        <div v-for="(item, i) in areasList" :key="i" class="dropdown-item"
+                            :class="{ 'active': activeArea == item }" @click="setFieldValue('area', item)">
+                            <span>{{ item }}</span>
+                        </div>
+                    </template>
                 </div>
             </div>
             <!--<SelectInput class="parent-filter" no-label :options="prices" :field="model?.price" prompt="Price Max"
@@ -498,10 +517,15 @@ newModel({ listingType: props.activeCategory.category_id })
                                     @click="setFieldValue('area', null)">
                                     <span>Area</span>
                                 </div>
-                                <div v-for="(item, i) in areas" :key="i" class="dropdown-item"
-                                    :class="{ 'active': activeArea == item }" @click="setFieldValue('area', item)">
-                                    <span>{{ item }}</span>
+                                <div class="area-search">
+                                    <input type="text" placeholder="Search" @input="searchArea($event)">
                                 </div>
+                                <template v-if="areasList.length > 0">
+                                    <div v-for="(item, i) in areasList" :key="i" class="dropdown-item"
+                                        :class="{ 'active': activeArea == item }" @click="setFieldValue('area', item)">
+                                        <span>{{ item }}</span>
+                                    </div>
+                                </template>
                             </div>
                         </div>
                         <!--<SelectInput no-label :options="props.propertyTypes" :field="model?.propertyType"

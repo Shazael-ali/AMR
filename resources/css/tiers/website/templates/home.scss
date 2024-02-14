@@ -158,6 +158,50 @@
                                     }
                                 }
 
+                                .area-search {
+                                    border-radius: 10px;
+                                    transition: 0.3s;
+                                    cursor: pointer;
+                                    position: relative;
+
+                                    input {
+                                        font-size: 2rem;
+                                        font-weight: 500;
+                                        color: $light-black;
+                                        width: 100%;
+                                        border: 1px solid $gray;
+                                        padding: 1rem 2rem;
+
+                                        &:focus {
+                                            border: none;
+                                            outline: 0;
+                                            box-shadow: none;
+                                        }
+
+                                        &::placeholder {
+
+                                            font-size: 2rem;
+                                            font-weight: 500;
+                                            color: $light-black;
+                                        }
+                                    }
+
+                                    &::after {
+                                        content: '';
+                                        display: block;
+                                        width: 20px;
+                                        height: 20px;
+                                        background: url("#{$imagesPath}/black-search.svg") no-repeat center;
+                                        background-position: center;
+                                        background-size: contain;
+                                        position: absolute;
+                                        right: 2.4rem;
+                                        top: 50%;
+                                        transform: translateY(-50%);
+                                        pointer-events: none;
+                                    }
+                                }
+
                                 .beds,
                                 .baths {
                                     padding: 1rem .7rem;

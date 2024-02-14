@@ -38,6 +38,8 @@ const activeBeds = ref<any>(null)
 const activeBaths = ref<any>(null)
 const activeDropDown = ref<any>(null)
 
+const areasList = ref<any[]>(areas)
+
 const search = () => {
   refresh()
 }
@@ -159,6 +161,18 @@ const setFieldValue = (field: string, value: any) => {
   } else {
     console.error(`Field "${field}" does not exist in the model.`);
   }
+}
+
+const searchArea = (event) => {
+  const sourceValue = event.target.value;
+  const filteredList = areas.filter(area => {
+    const areaName = area.toLowerCase();
+    return areaName.includes(sourceValue);
+  });
+  areasList.value = []
+  nextTick(() => {
+    areasList.value = filteredList
+  })
 }
 
 onMounted(() => {
@@ -307,10 +321,15 @@ newModel({ listingType: props.listingTypes[0].value, propertyType: props.propert
                   @click="setFieldValue('area', null)">
                   <span>Area</span>
                 </div>
-                <div v-for="(item, i) in areas" :key="i" class="dropdown-item" :class="{ 'active': activeArea == item }"
-                  @click="setFieldValue('area', item)">
-                  <span>{{ item }}</span>
+                <div class="area-search">
+                  <input type="text" placeholder="Search" @input="searchArea($event)">
                 </div>
+                <template v-if="areasList.length > 0">
+                  <div v-for="(item, i) in areasList" :key="i" class="dropdown-item"
+                    :class="{ 'active': activeArea == item }" @click="setFieldValue('area', item)">
+                    <span>{{ item }}</span>
+                  </div>
+                </template>
               </div>
             </div>
             <!-- <SelectInput class="toggle-select" no-label :options="props.propertyTypes" :field="model?.propertyType"
