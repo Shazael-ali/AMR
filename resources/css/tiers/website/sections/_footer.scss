@@ -249,16 +249,35 @@
                             width: fit-content;
                         }
 
-                        &:nth-child(2),
+                        &:nth-child(2) {
+                            .cont {
+                                margin: 0 27% 0 auto;
+                            }
+                        }
+
                         &:nth-child(3) {
                             .cont {
-                                margin: 0 auto;
+                                margin: 0 auto 0 27%;
                             }
                         }
 
                         &:last-child {
                             .cont {
                                 margin-left: auto;
+                            }
+                        }
+
+                        @include xl() {}
+
+                        &:nth-child(2) {
+                            .cont {
+                                margin: 0 20% 0 auto;
+                            }
+                        }
+
+                        &:nth-child(3) {
+                            .cont {
+                                margin: 0 auto 0 20%;
                             }
                         }
 

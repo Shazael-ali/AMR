@@ -486,3 +486,31 @@ export const areas = [
     'Dubai Healthcare City',
     'Al Nahda'
 ];
+export const residentials = [
+    { value: 'APARTMENT', label: 'Apartment' },
+    { value: 'VILLA', label: 'Villa' },
+    { value: 'TOWNHOUSE', label: 'Townhouse' },
+    { value: 'PENTHOUSE', label: 'Penthouse' },
+    { value: 'HOTEL_APARTMENT', label: 'Hotel Apartment' },
+    { value: 'DUPLEX', label: 'Duplex' },
+    { value: 'RESIDENTIAL_FLOOR', label: 'Residential Floor' },
+    { value: 'RESIDENTIAL_PLOT', label: 'Residential Plot' },
+    { value: 'RESIDENTIAL_BUILDING', label: 'Residential Building' },
+    { value: 'COMPOUND', label: 'Compound' }
+];
+
+export const commertials = [
+    { value: 'OFFICE', label: 'Office' },
+    { value: 'SHOP', label: 'Shop' },
+    { value: 'COMMERCIAL_BUILDING', label: 'Commercial Building' },
+    { value: 'COMMERCIAL_FLOOR', label: 'Commercial Floor' },
+    { value: 'COMMERCIAL_PLOT', label: 'Commercial Plot' },
+    { value: 'LABOR_CAMP', label: 'Labor Camp' },
+    { value: 'RETAIL', label: 'Retail' },
+    { value: 'SHOW_ROOM', label: 'Show Room' },
+    { value: 'COMMERCIAL_VILLA', label: 'Commercial Villa' },
+    { value: 'WAREHOUSE', label: 'Warehouse' },
+    { value: 'FARM', label: 'Farm' },
+    { value: 'FACTORY', label: 'Factory' },
+    { value: 'HOTEL', label: 'Hotel' }
+];

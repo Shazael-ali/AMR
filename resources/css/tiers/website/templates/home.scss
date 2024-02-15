@@ -427,7 +427,7 @@
 
                             .content {
                                 position: absolute;
-                                right: 0;
+                                right: 0 !important;
                                 top: calc(100% + 2rem);
                                 padding: 1rem;
                                 gap: 2rem;
@@ -437,7 +437,11 @@
                                 background-color: #ffffff63;
                                 backdrop-filter: blur(3px);
                                 border-radius: 10px;
+                                z-index: 1;
 
+                                .filter {
+                                    display: block !important;
+                                }
 
                                 .field-wrapper {
 
