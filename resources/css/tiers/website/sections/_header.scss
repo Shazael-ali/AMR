@@ -342,6 +342,28 @@
 
 }
 
+.header-wrapper {
+    .container {
+        .nav-wrapper {
+            #nav {
+                .header-menu {
+                    .container-menu {
+                        .parent-menu {
+                            .menu-item {
+                                .sub-menu {
+                                    background-color: $gray;
+                                }
+                            }
+                        }
+                    }
+                }
+
+
+            }
+        }
+    }
+}
+
 .route-default-index {
     .header-wrapper {
         background-color: $light-blue;
@@ -392,30 +414,6 @@
         &.white {
             background-color: $white;
             backdrop-filter: unset;
-        }
-    }
-}
-
-.single-service {
-    .header-wrapper {
-        .container {
-            .nav-wrapper {
-                #nav {
-                    .header-menu {
-                        .container-menu {
-                            .parent-menu {
-                                .menu-item {
-                                    .sub-menu {
-                                        background-color: $gray;
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-
-                }
-            }
         }
     }
 }

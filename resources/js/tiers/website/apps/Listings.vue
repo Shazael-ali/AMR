@@ -717,7 +717,8 @@ newModel({ listingType: props.activeCategory.category_id })
                                     </div>
                                     <div class="contact-agent">
                                         <template v-if="!displayFlex">
-                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp">
+                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp"
+                                                target="blank">
                                                 <span>Whatsapp</span>
                                             </a>
                                             <a :href="'tel:' + listing.attrs.agentPhone" class="call"
@@ -727,6 +728,7 @@ newModel({ listingType: props.activeCategory.category_id })
                                         </template>
                                         <template v-else>
                                             <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp"
+                                                target="blank"
                                                 @click.prevent="showContact(listing.attrs.agentName, listing.attrs.agentAvatar.url, listing.attrs.agentPhone)"></a>
                                             <a :href="'tel:' + listing.attrs.agentPhone" class="call"></a>
                                         </template>

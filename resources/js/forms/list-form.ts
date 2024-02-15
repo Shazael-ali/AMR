@@ -20,6 +20,10 @@ export class ListForm extends Model {
         return this.field("type", 'Listing Type', this.initData?.listingType ?? 'sale')
     }
 
+    get propertyType(): Field {
+        return this.field("propertyType", 'Property Type', this.initData?.propertyType ?? '')
+    }
+
     get property_address(): Field {
         return this.field("property_address", 'Property Address', this.initData?.propertyAddress ?? '')
     }

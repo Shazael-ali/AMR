@@ -24,6 +24,15 @@ const types: Item[] = [
   { label: 'Rent', value: 'rent' },
 ]
 
+const propertyTypes: Item[] = [
+  { label: 'Residential', value: 'residential' },
+  { label: 'Commertial', value: 'commertial' },
+]
+
+const activeDropDown = ref<any>(null)
+const activeType = ref<any>(types[0].label)
+const activePropertyType = ref<any>(propertyTypes[0].label)
+
 const signup = () => {
   model.value?.validate()?.then((valid: boolean) => {
     if (valid) {
@@ -40,6 +49,28 @@ const signup = () => {
       dangerToast('Missing Required Parameter');
     }
   });
+}
+const setActive = (active: string) => {
+  activeDropDown.value = activeDropDown.value === active ? null : active;
+};
+
+const setFieldValue = (field: string, value: any) => {
+  activeDropDown.value = null
+  if (model.value && field in model.value) {
+
+    model.value[field].update(value);
+
+    if (field === 'type') {
+      if (value) {
+        activeType.value = value.label;
+      }
+    }
+    if (field === 'propertyType') {
+      if (value) {
+        activePropertyType.value = value.label;
+      }
+    }
+  }
 }
 
 newModel()
@@ -63,8 +94,34 @@ newModel()
             </PhoneInput>
           </div>
           <div class="field col-12">
-            <SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">
-            </SelectInput>
+            <div v-if="types.length > 0" class="filter" :class="{ 'active': activeDropDown == 'type' }">
+              <div class="select" @click="setActive('type')">
+                <p>{{ activeType }}</p>
+              </div>
+              <div class="dropdown" :class="{ 'active': activeDropDown == 'type' }">
+                <div v-for="(item, i) in types" :key="i" class="dropdown-item"
+                  :class="{ 'active': activeType == item.label }" @click="setFieldValue('type', item)">
+                  <span>{{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+            <!--<SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">
+            </SelectInput>-->
+          </div>
+          <div class="field col-12">
+            <div v-if="propertyTypes.length > 0" class="filter" :class="{ 'active': activeDropDown == 'propertyType' }">
+              <div class="select" @click="setActive('propertyType')">
+                <p>{{ activePropertyType }}</p>
+              </div>
+              <div class="dropdown" :class="{ 'active': activeDropDown == 'propertyType' }">
+                <div v-for="(item, i) in propertyTypes" :key="i" class="dropdown-item"
+                  :class="{ 'active': activePropertyType == item.label }" @click="setFieldValue('propertyType', item)">
+                  <span>{{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+            <!--<SelectInput noLabel :field="model?.type" :options="types" :placeholder="model.type.label + '*'">
+            </SelectInput>-->
           </div>
           <div class="field col-12">
             <StringInput noLabel :field="model?.property_address" :placeholder="model.property_address.label + '*'">
