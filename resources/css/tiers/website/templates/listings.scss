@@ -187,9 +187,9 @@
 										width: 100%;
 										border: 1px solid $gray;
 										padding: 1rem 2rem;
+										border-radius: 10px;
 
 										&:focus {
-											border: none;
 											outline: 0;
 											box-shadow: none;
 										}
@@ -1082,6 +1082,91 @@
 						transition: 0.5s;
 					}
 				}
+			}
+		}
+	}
+
+	.agent-modal {
+		.modal-dialog {
+			.modal-content {
+				background-color: $white;
+				padding: 2.5rem 3rem;
+				border-radius: 20px;
+
+				.modal-header {
+					display: flex;
+					border-bottom: 0;
+
+					h5 {
+						font-size: 3.5rem;
+						font-weight: 700;
+						color: $black;
+					}
+
+				}
+
+				.modal-body {
+					display: flex;
+					flex-direction: column;
+
+					.agent {
+						display: flex;
+						align-items: center;
+						gap: 3rem;
+
+						.profile {
+							width: 120px;
+							height: 120px;
+							border-radius: 60px;
+							overflow: hidden;
+
+							img {
+								width: 100%;
+								height: 100%;
+								object-fit: cover;
+								object-position: center;
+							}
+						}
+
+						.contact-agent {
+							display: flex;
+							flex-direction: column;
+							gap: 3rem;
+
+							h5 {
+								font-size: 3rem;
+								font-weight: 700;
+								color: $light-black;
+							}
+
+							.call {
+								display: flex;
+								align-items: center;
+								gap: 1.5rem;
+								background-color: $light-black;
+								padding: 1.5rem 2rem;
+								border-radius: 15px;
+
+								p {
+									font-size: 3rem;
+									font-weight: 500;
+									color: $white;
+									margin-right: auto;
+								}
+
+								svg {
+									width: 30px;
+									height: 30px;
+									object-fit: contain;
+									margin-left: auto;
+								}
+							}
+						}
+					}
+
+				}
+
+
 			}
 		}
 	}

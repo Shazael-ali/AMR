@@ -342,6 +342,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/residential.svg",
     "revision": "3b00a987bb4a239b4806e0a87a64db82"
   }, {
+    "url": "images/scroll-up.svg",
+    "revision": "6542e1ac837c6d077c3cbd76a87337b0"
+  }, {
     "url": "images/search.svg",
     "revision": "8f2d2dd3f81bb58e08fe4b8e39640110"
   }, {

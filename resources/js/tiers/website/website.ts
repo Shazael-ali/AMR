@@ -39,6 +39,18 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
         });
         const header = document.querySelector('.header-wrapper') as HTMLElement;
 
+        window.addEventListener('scroll', scrollToTop);
+
+
+        const scrollerButton = document.querySelector('.scroll-to-top') as HTMLElement;
+        scrollerButton.addEventListener('click', () => {
+            // Scroll to the top of the page smoothly
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
         if (body?.classList.contains('route-default-index')) {
             window.addEventListener('scroll', handleScroll);
 
@@ -70,6 +82,19 @@ import { successToast } from '@/modules/bootstrap/lib/toast';
             if (headerOffsetTop > headerHeight + bannerHeight) {
                 header.classList.add('white');
             }
+        }
+        function scrollToTop() {
+            const body = document.querySelector('.main-layout') as HTMLElement;
+
+            const headerOffsetTop = header.offsetTop;
+            const bodyHeight = body.offsetHeight;
+
+            if (headerOffsetTop >= bodyHeight / 2) {
+                scrollerButton.classList.add('active');
+            } else {
+                scrollerButton.classList.remove('active');
+            }
+
         }
 
         // Wait for the DOM to be fully loaded

@@ -49,6 +49,11 @@
 	<main class="body-wrapper">
 		{{ content | raw }}
 	</main>
+	<div class="scroll-to-top">
+		<svg width="39" height="20" viewbox="0 0 39 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path d="M1.76538 18.3672L18.0859 2.04671C18.867 1.26566 20.1333 1.26566 20.9144 2.04671L37.2348 18.3672" stroke="white" stroke-width="2" stroke-linecap="round"/>
+		</svg>
+	</div>
 	<footer class="footer-wrapper">
 		<section class="footer-subscribe">
 			<div class="container">
@@ -103,7 +108,9 @@
 							</div>
 							<div class="col-6 col-lg-3">
 								<div class="cont">
-									<h3><a href='{{ "default/contact" | url}}'>Our Office</a></h3>
+									<h3>
+										<a href='{{ "default/contact" | url}}'>Our Office</a>
+									</h3>
 									{{"website/menu#footer4" | vue({list: footer4(),location:'footer'})}}
 								</div>
 							</div>

@@ -36,7 +36,7 @@ class Jwt extends BaseObject
 
         $secret = param('jwt.key.secret');
         $days = param('jwt.expiration.days', '30');
-        $expiration = Carbon::now()->addDays($days)->timestamp;
+        $expiration = Carbon::now()->addDays(intval($days))->timestamp;
 
         addLog("jwt_set_exp", ['seconds' => $expiration, 'expiration', Carbon::createFromTimestamp($expiration),]);
 
@@ -90,7 +90,7 @@ class Jwt extends BaseObject
         $expiration = Carbon::createFromTimestamp($this->_data['exp']);
         $tokenExpired = (Carbon::now()->diffInSeconds($expiration, false) < 0);
 
-        addLog("jwt_get_exp", ['expiration' => $expiration, 'diff' => Carbon::now()->diffInSeconds($expiration, false) , 'diffAbs' => Carbon::now()->diffInSeconds($expiration, true), 'expired' => $tokenExpired]);
+        addLog("jwt_get_exp", ['expiration' => $expiration, 'diff' => Carbon::now()->diffInSeconds($expiration, false), 'diffAbs' => Carbon::now()->diffInSeconds($expiration, true), 'expired' => $tokenExpired]);
 
         if ($tokenExpired) {
             file_put_contents(alias('@runtime/jwt_expired.txt'), $jwt);
@@ -106,7 +106,7 @@ class Jwt extends BaseObject
         $base64UrlSignature = $this->base64UrlEncode($signature);
 
         // verify it matches the signature provided in the token
-        addLog("jwt_signature_validation",['base64UrlSignature' => $base64UrlSignature, 'signatureProvided ' => $signatureProvided, '==' => $base64UrlSignature == $signatureProvided, '===' => $base64UrlSignature === $signatureProvided]);
+        addLog("jwt_signature_validation", ['base64UrlSignature' => $base64UrlSignature, 'signatureProvided ' => $signatureProvided, '==' => $base64UrlSignature == $signatureProvided, '===' => $base64UrlSignature === $signatureProvided]);
         $signatureValid = ($base64UrlSignature === $signatureProvided);
 
         if (!$signatureValid) {

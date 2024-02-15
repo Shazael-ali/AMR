@@ -12,6 +12,7 @@ import { addToWishlist } from '@/lib/helper/property';
 import Button from '@/modules/bootstrap/components/Button.vue';
 import AOS from 'aos';
 import ToggleButton from '@/modules/bootstrap/components/ToggleButton.vue';
+import Modal from '@/modules/bootstrap/components/Modal.vue';
 
 
 type Props = {
@@ -59,6 +60,9 @@ const lngRef = ref<number>(0)
 const latRef = ref<number>(0)
 
 const areasList = ref<any[]>(areas)
+
+const contactModal = ref<any>(null)
+const activeAgent = ref<any>(null)
 
 const displayAsRows = () => {
     displayFlex.value = false
@@ -255,6 +259,15 @@ const searchArea = (event) => {
     nextTick(() => {
         areasList.value = filteredList
     })
+}
+
+const showContact = (agentName: string, agentPhoto: string, phone: string) => {
+    activeAgent.value = {
+        agentName: agentName,
+        agentPhoto: agentPhoto,
+        phone: phone
+    }
+    contactModal.value.open()
 }
 
 onMounted(() => {
@@ -587,14 +600,16 @@ newModel({ listingType: props.activeCategory.category_id })
         <div id="map" :class="{ 'active': activeDropDown == 'map' }"></div>
         <div class="display-options">
             <div class="option grid" :class="{ 'active': displayFlex }" @click="displayAsGrid">
-                <svg width="22" height="22" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="22" height="22" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="border-radius: 10px;">
                     <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M0 10C0 4.47715 4.47715 0 10 0H19C24.5228 0 29 4.47715 29 10V19C29 24.5228 24.5228 29 19 29H10C4.47715 29 0 24.5228 0 19V10ZM6 7H13V14H6V7ZM13 16H6V23H13V16ZM16 7H23V14H16V7ZM23 16H16V23H23V16Z"
                         fill="#F5F5F5" />
                 </svg>
             </div>
             <div class="option rows" :class="{ 'active': !displayFlex }" @click="displayAsRows">
-                <svg width="22" height="22" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="22" height="22" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="border-radius: 10px;">
                     <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M10 0C4.47715 0 0 4.47715 0 10V19C0 24.5228 4.47715 29 10 29H19C24.5228 29 29 24.5228 29 19V10C29 4.47715 24.5228 0 19 0H10ZM24 20H6V22H24V20ZM6 14H24V16H6V14ZM24 8H6V10H24V8Z"
                         fill="#3C3C3C" />
@@ -652,46 +667,49 @@ newModel({ listingType: props.activeCategory.category_id })
                                 </div>
                             </div>
                             <div class="content-area">
-                                <div class="head-data">
-                                    <div class="title">
-                                        <a :href="listing.url">
-                                            <h2>{{ listing.local.title }}</h2>
-                                        </a>
-                                        <p>{{ listing.attrs.community }}</p>
+                                <a :href="listing.url">
+                                    <div class="head-data">
+                                        <div class="title">
+                                            <a :href="listing.url">
+                                                <h2>{{ listing.local.title }}</h2>
+                                            </a>
+                                            <p>{{ listing.attrs.community }}</p>
+                                        </div>
+                                        <div class="favorite" @click.prevent="addToWishlist(listing.id, $event)">
+                                            <svg width="20" height="19" viewBox="0 0 20 19" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                :class="{ 'active': wishlistItems.includes(listing.id) }">
+                                                <path
+                                                    d="M10 18.35L8.55 17.05C6.86667 15.5333 5.475 14.225 4.375 13.125C3.275 12.025 2.4 11.0373 1.75 10.162C1.1 9.28733 0.646 8.48333 0.388 7.75C0.13 7.01667 0.000666667 6.26667 0 5.5C0 3.93333 0.525 2.625 1.575 1.575C2.625 0.525 3.93333 0 5.5 0C6.36667 0 7.19167 0.183333 7.975 0.55C8.75833 0.916667 9.43333 1.43333 10 2.1C10.5667 1.43333 11.2417 0.916667 12.025 0.55C12.8083 0.183333 13.6333 0 14.5 0C16.0667 0 17.375 0.525 18.425 1.575C19.475 2.625 20 3.93333 20 5.5C20 6.26667 19.8707 7.01667 19.612 7.75C19.3533 8.48333 18.8993 9.28733 18.25 10.162C17.6 11.0373 16.725 12.025 15.625 13.125C14.525 14.225 13.1333 15.5333 11.45 17.05L10 18.35Z"
+                                                    fill="white" />
+                                            </svg>
+                                        </div>
                                     </div>
-                                    <div class="favorite" @click="addToWishlist(listing.id, $event)">
-                                        <svg width="20" height="19" viewBox="0 0 20 19" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            :class="{ 'active': wishlistItems.includes(listing.id) }">
-                                            <path
-                                                d="M10 18.35L8.55 17.05C6.86667 15.5333 5.475 14.225 4.375 13.125C3.275 12.025 2.4 11.0373 1.75 10.162C1.1 9.28733 0.646 8.48333 0.388 7.75C0.13 7.01667 0.000666667 6.26667 0 5.5C0 3.93333 0.525 2.625 1.575 1.575C2.625 0.525 3.93333 0 5.5 0C6.36667 0 7.19167 0.183333 7.975 0.55C8.75833 0.916667 9.43333 1.43333 10 2.1C10.5667 1.43333 11.2417 0.916667 12.025 0.55C12.8083 0.183333 13.6333 0 14.5 0C16.0667 0 17.375 0.525 18.425 1.575C19.475 2.625 20 3.93333 20 5.5C20 6.26667 19.8707 7.01667 19.612 7.75C19.3533 8.48333 18.8993 9.28733 18.25 10.162C17.6 11.0373 16.725 12.025 15.625 13.125C14.525 14.225 13.1333 15.5333 11.45 17.05L10 18.35Z"
-                                                fill="white" />
-                                        </svg>
+                                    <div class="rooms">
+                                        <p class="area">{{ numberWithCommas(listing.attrs.size) }} sq.ft</p>
+                                        <p class="bedrooms">{{ listing.attrs.bedRooms }}</p>
+                                        <p class="bathrooms">{{ listing.attrs.bathrooms }}</p>
                                     </div>
-                                </div>
-                                <div class="rooms">
-                                    <p class="area">{{ numberWithCommas(listing.attrs.size) }} sq.ft</p>
-                                    <p class="bedrooms">{{ listing.attrs.bedRooms }}</p>
-                                    <p class="bathrooms">{{ listing.attrs.bathrooms }}</p>
-                                </div>
-                                <div class="line"></div>
-                                <div class="price">
-                                    <p>{{ listing.attrs.bedRooms }} bedrooms apartment {{
-                                        numberWithCommas(listing.attrs.size) }} sqft</p>
-                                    <template v-if="listing.listingType == 'SELL'">
-                                        <template v-if="listing.attrs.priceType && listing.attrs.priceType != ''">
+                                    <div class="line"></div>
+                                    <div class="price">
+                                        <p>{{ listing.attrs.bedRooms }} bedrooms apartment {{
+                                            numberWithCommas(listing.attrs.size) }} sqft</p>
+                                        <template v-if="listing.listingType == 'SELL'">
+                                            <template v-if="listing.attrs.priceType && listing.attrs.priceType != ''">
+                                                <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{
+                                                    listing.attrs.priceType
+                                                }}</h4>
+                                            </template>
+                                            <template v-else>
+                                                <h4>AED {{ numberWithCommas(listing.attrs.price) }}</h4>
+                                            </template>
+                                        </template>
+                                        <template v-else>
                                             <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{ listing.attrs.priceType
                                             }}</h4>
                                         </template>
-                                        <template v-else>
-                                            <h4>AED {{ numberWithCommas(listing.attrs.price) }}</h4>
-                                        </template>
-                                    </template>
-                                    <template v-else>
-                                        <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{ listing.attrs.priceType
-                                        }}</h4>
-                                    </template>
-                                </div>
+                                    </div>
+                                </a>
                                 <div class="agent">
                                     <div class="profile">
                                         <img :src="listing.attrs.agentAvatar.url" alt="">
@@ -702,12 +720,14 @@ newModel({ listingType: props.activeCategory.category_id })
                                             <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp">
                                                 <span>Whatsapp</span>
                                             </a>
-                                            <a :href="'tel:' + listing.attrs.agentPhone" class="call">
+                                            <a :href="'tel:' + listing.attrs.agentPhone" class="call"
+                                                @click.prevent="showContact(listing.attrs.agentName, listing.attrs.agentAvatar.url, listing.attrs.agentPhone)">
                                                 <span>Call Agent</span>
                                             </a>
                                         </template>
                                         <template v-else>
-                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp"></a>
+                                            <a :href="'https://wa.me/' + listing.attrs.agentPhone" class="whatsapp"
+                                                @click.prevent="showContact(listing.attrs.agentName, listing.attrs.agentAvatar.url, listing.attrs.agentPhone)"></a>
                                             <a :href="'tel:' + listing.attrs.agentPhone" class="call"></a>
                                         </template>
                                     </div>
@@ -719,10 +739,31 @@ newModel({ listingType: props.activeCategory.category_id })
             </div>
         </template>
         <template v-else>
-            <h6>Can't find your property? Please contact us</h6>
+            <h6>Can't find your property? Please <a :href="baseUrl + '/contact'" style="font-weight: 700;">contact us</a>
+            </h6>
         </template>
         <template v-if="isThereMore">
             <Button class="loadMore" ref="btnElt" @click="loadMore">Load More</Button>
         </template>
     </div>
+    <Modal ref="contactModal" center noFooter title="Call Agent" class="agent-modal">
+        <template v-if="activeAgent">
+            <div class="agent">
+                <div class="profile">
+                    <img :src="activeAgent.agentPhoto" alt="">
+                </div>
+                <div class="contact-agent">
+                    <h5>{{ activeAgent.agentName }}</h5>
+                    <a :href="'tel:' + activeAgent.phone" class="call">
+                        <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M4.57625 0.789737C4.24447 0.0388143 3.8953 0.0236619 3.57979 0.0104928C3.32143 -0.000835503 3.02608 1.44713e-05 2.73101 1.44713e-05C2.43566 1.44713e-05 1.95579 0.113156 1.55017 0.564163C1.14413 1.01559 0 2.10651 0 4.32529C0 6.54422 1.58702 8.68852 1.80825 8.98971C2.02976 9.29033 4.87201 13.9893 9.37345 15.797C13.1145 17.2993 13.8759 17.0005 14.6878 16.9252C15.4999 16.8501 17.3081 15.8345 17.677 14.7814C18.0462 13.7285 18.0462 12.8259 17.9355 12.6373C17.8248 12.4494 17.5295 12.3365 17.0866 12.1111C16.6436 11.8855 14.4663 10.7944 14.0604 10.6439C13.6544 10.4935 13.3591 10.4185 13.0638 10.8701C12.7684 11.3209 11.9204 12.3365 11.6619 12.6373C11.4036 12.9387 11.1451 12.9763 10.7024 12.7507C10.2592 12.5244 8.83295 12.0488 7.14081 10.5125C5.82425 9.3171 4.93542 7.84088 4.67706 7.38931C4.4187 6.93844 4.64939 6.69403 4.87146 6.46931C5.07045 6.26724 5.31448 5.94269 5.53613 5.67945C5.75695 5.41606 5.83065 5.22815 5.97832 4.92739C6.12614 4.62634 6.05216 4.36296 5.94161 4.13738C5.83065 3.91181 4.97005 1.68141 4.57625 0.789737Z"
+                                fill="white" />
+                        </svg>
+                        <p>{{ activeAgent.phone }}</p>
+                    </a>
+                </div>
+            </div>
+        </template>
+    </Modal>
 </template>
