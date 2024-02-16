@@ -27,6 +27,7 @@ return [
     'POST schedule-view' => '/cms/schedule-view',
     //form 
     'POST contact-form/' => '/form/contact',
+    'POST career-form/' => '/form/career',
     'POST list-property/' => '/form/list-property',
     'POST list-with-us/' => '/form/list-with-us',
 

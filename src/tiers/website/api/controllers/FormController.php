@@ -25,13 +25,22 @@ class FormController extends Controller
         return 'Done';
     }
 
-    public function actionCareerForm()
+    public function actionCareer()
     {
         $data = post('data');
-        $position = post('position');
+        $subject = 'AMR | Job Application';
+        $message = mailer()->compose([
+            'html' => '@resources/mail/career-form/html.php',
+        ], ['data' => $data])
 
-        $subject = 'Job Application - ' . $position;
-        sendEmail([param('receiverEmail') => param('receiverName')], $subject, 'career-form', ['data' => $data], $data['cv']['path ']);
+            ->setTo([param('receiverEmail') => param('receiverName')])
+            ->setFrom([param('senderEmail') => $data['fullName']])
+            ->setSubject($subject);
+        $cv = alias($data['cv']['path']);
+        $cv_name = alias($data['cv']['name']);
+        $mime = \mime_content_type($cv);
+        $message->attach($cv, ['fileName' => $cv_name,   'contentType' => $mime]);
+        $message->send();
         return 'Done';
     }
 
@@ -56,11 +65,18 @@ class FormController extends Controller
     public function actionListWithUs()
     {
         $data = post('data');
+
         $fullName = explode(' ', $data['full_name']);
 
         $request = new ListingRequest();
         $request->first_name = $fullName[0] ?? ''; // First name
-        $request->last_name = isset($fullName[1]) ? implode(' ', array_slice($fullName, 1)) : ''; // Last name
+        if (sizeof($fullName) > 1) {
+            $lastName = '';
+            for ($i = 1; $i < sizeof($fullName); $i++) {
+                $lastName = $lastName . $fullName[$i] . ' ';
+            }
+            $request->last_name = $lastName;
+        }
         $request->email = $data['email'];
         $request->phone = $data['phone'];
         $request->type = $data['type'];

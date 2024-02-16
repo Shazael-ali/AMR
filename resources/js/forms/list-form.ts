@@ -22,7 +22,10 @@ export class ListForm extends Model {
     }
 
     get propertyType(): Field {
-        return this.field("propertyType", 'Property Type', this.initData?.propertyType ?? 'residential')
+        return this.field("propertyType", 'Property Type', this.initData?.propertyType ?? {
+            value: 'residential',
+            label: 'Residential'
+        })
     }
 
     get property_address(): Field {
