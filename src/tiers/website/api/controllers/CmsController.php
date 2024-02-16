@@ -108,9 +108,13 @@ class CmsController extends Controller
             $query->andWhere(['listingTypeCat.category_id' => $data['listingType']]);
         }
 
-        if ($data['propertyType']) {
-            // $query->innerJoin('content_category propertyTypeCat', 'content.id = propertyTypeCat.content_id');
-            $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.propertyType\')' => $data['propertyType']]);
+        if ($data['propertyType'] && $data['propertyType'] != '') {
+            if (preg_match('/^\d+$/', $data['propertyType'])) {
+                $query->innerJoin('content_category propertyTypeCat', 'content.id = propertyTypeCat.content_id');
+                $query->andWhere(['propertyTypeCat.category_id' => $data['propertyType']]);
+            } else {
+                $query->andWhere(['JSON_EXTRACT(content.attrs, \'$.propertyType\')' => $data['propertyType']]);
+            }
         }
 
         if ($data['listingCountry']) {
