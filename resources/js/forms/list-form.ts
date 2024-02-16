@@ -1,5 +1,6 @@
 import { Field } from "@/modules/form/lib/field"
 import { Model } from "@/modules/form/lib/model"
+import { EmailRule } from "@/modules/form/rules/email"
 import { RequiredRule } from "@/modules/form/rules/required"
 
 export class ListForm extends Model {
@@ -21,7 +22,7 @@ export class ListForm extends Model {
     }
 
     get propertyType(): Field {
-        return this.field("propertyType", 'Property Type', this.initData?.propertyType ?? '')
+        return this.field("propertyType", 'Property Type', this.initData?.propertyType ?? 'residential')
     }
 
     get property_address(): Field {
@@ -31,6 +32,7 @@ export class ListForm extends Model {
     get rules(): any[] {
         return [
             [[this.full_name, this.email, this.type, this.property_address], RequiredRule],
+            [[this.email], EmailRule],
         ]
     }
 }

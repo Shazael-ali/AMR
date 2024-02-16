@@ -13,6 +13,7 @@ use Yii;
  * @property string $email
  * @property string $phone
  * @property string|null $type
+ * @property string $property_type
  * @property string $property_address
  * @property string|null $status
  * @property int $created_at
@@ -36,7 +37,7 @@ class ListingRequest extends \app\components\inherits\db\ActiveRecord
     public function rules()
     {
         return [
-            [['first_name', 'last_name', 'phone', 'email', 'type'], 'string', 'max' => 255],
+            [['first_name', 'last_name', 'phone', 'email', 'type', 'property_type'], 'string', 'max' => 255],
             [['status'], 'string', 'max' => 255]
         ];
     }
@@ -53,6 +54,7 @@ class ListingRequest extends \app\components\inherits\db\ActiveRecord
             'email' => 'Email',
             'phone' => 'Phone',
             'type' => 'Type',
+            '$property_type' => 'Property Type',
             'property_address' => 'Property Address',
             'status' => 'Status',
             'created_at' => 'Created At',

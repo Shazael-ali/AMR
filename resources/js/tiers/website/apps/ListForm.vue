@@ -33,17 +33,16 @@ const activeDropDown = ref<any>(null)
 const activeType = ref<any>(types[0].label)
 const activePropertyType = ref<any>(propertyTypes[0].label)
 
-const signup = () => {
+const save = () => {
   model.value?.validate()?.then((valid: boolean) => {
     if (valid) {
       const data: any = model.value?.data
       buttonElt.value.start()
-      api().track().post("/signup", { 'data': data }).then((response: any) => {
+      api().track().post("/list-with-us", { 'data': data }).then((response: any) => {
         successToast(
-          `Account Created Successfully`
+          `Request Sended Successfully`
         );
         buttonElt.value.stop()
-        window.location.replace(metadata()?.url?.base.absolute + '/Login')
       });
     } else {
       dangerToast('Missing Required Parameter');
@@ -79,7 +78,7 @@ newModel()
   <div class="list-property-box">
     <h1>List Your Property</h1>
     <div class="form-body">
-      <form @submit.prevent="signup" v-if="model">
+      <form @submit.prevent="save" v-if="model">
         <div class="row">
           <div class="field col-12">
             <StringInput noLabel :field="model?.full_name" :placeholder="model.full_name.label + '*'">

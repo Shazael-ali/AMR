@@ -28,6 +28,7 @@ return [
     //form 
     'POST contact-form/' => '/form/contact',
     'POST list-property/' => '/form/list-property',
+    'POST list-with-us/' => '/form/list-with-us',
 
     // media
     'POST media/image' => '/media/upload-image',

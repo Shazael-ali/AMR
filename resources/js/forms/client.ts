@@ -12,7 +12,7 @@ export class Client extends Model {
 		return this.field("id", translate("ID"), this.initData?.id ?? "")
 	}
 
-    get name(): Field {
+	get name(): Field {
 		return this.field(
 			"name",
 			translate("Full Name"),
@@ -32,12 +32,12 @@ export class Client extends Model {
 		return this.field("password", translate("Password"), "")
 	}
 
-    get phone(): Field {
+	get phone(): Field {
 		return this.field("phone", translate("Phone"), "")
 	}
 
-    get privacy(): Field {
-		return this.field("privacy", translate("Privacy"),this.initData?.privacy ?? "")
+	get privacy(): Field {
+		return this.field("privacy", translate("Privacy"), this.initData?.privacy ?? "")
 	}
 
 	get confirmPassword(): Field {
@@ -55,10 +55,10 @@ export class Client extends Model {
 	get rules(): any[] {
 		return [
 			[
-				[this.username,this.name, this.password, this.confirmPassword],
+				[this.username, this.name, this.password, this.confirmPassword],
 				StringRule,
 			],
-			[[this.username,this.name,this.privacy,this.phone], RequiredRule],
+			[[this.username, this.name, this.privacy, this.phone], RequiredRule],
 			[[this.username], EmailRule],
 			[[this.password], PasswordRule],
 			[

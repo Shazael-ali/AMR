@@ -1,5 +1,6 @@
 import { Field } from "@/modules/form/lib/field"
 import { Model } from "@/modules/form/lib/model"
+import { EmailRule } from "@/modules/form/rules/email"
 import { RequiredRule } from "@/modules/form/rules/required"
 
 export class AssessmentForm extends Model {
@@ -32,6 +33,7 @@ export class AssessmentForm extends Model {
     get rules(): any[] {
         return [
             [[this.first_name, this.last_name, this.email, this.type, this.property_address], RequiredRule],
+            [[this.email], EmailRule],
         ]
     }
 }

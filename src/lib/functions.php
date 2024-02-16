@@ -103,10 +103,10 @@ function isJson(string $string): bool
     return false;
 }
 
-function sendEmail(string|array $receiver, string $title, string $view, array $params = [], $sender = 'support'): void
+function sendEmail(string|array $receiver, string $title, string $view, array $params = [], $sender = 'sender'): void
 {
     mailer()->compose([
-        'text' => '@resources/mail/' . $view . '/text.php',
+        // 'text' => '@resources/mail/' . $view . '/text.php',
         'html' => '@resources/mail/' . $view . '/html.php',
     ], $params)
         ->setTo($receiver)

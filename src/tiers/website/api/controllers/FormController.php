@@ -3,6 +3,7 @@
 namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
+use app\models\ListingRequest;
 use app\models\Request;
 
 class FormController extends Controller
@@ -20,7 +21,7 @@ class FormController extends Controller
     {
         $data = post('data');
         $subject = post('subject');
-        sendEmail(['yahya.a@codendot.com' => 'Yahya Al Omar'], $subject, 'contact-form', ['data' => $data]);
+        sendEmail([param('receiverEmail') => param('receiverName')], $subject, 'contact-form', ['data' => $data]);
         return 'Done';
     }
 
@@ -30,7 +31,7 @@ class FormController extends Controller
         $position = post('position');
 
         $subject = 'Job Application - ' . $position;
-        sendEmail(['yahya.a@codendot.com' => 'Yahya Al Omar'], $subject, 'career-form', ['data' => $data], $data['cv']['path ']);
+        sendEmail([param('receiverEmail') => param('receiverName')], $subject, 'career-form', ['data' => $data], $data['cv']['path ']);
         return 'Done';
     }
 
@@ -45,6 +46,28 @@ class FormController extends Controller
         $request->type = $data['type'];
         $request->property_address = $data['property_address'];
         $request->status = 'pending';
+        if ($request->save()) {
+            echo 'Done';
+        } else {
+            error('Error while saving the Request');
+        }
+    }
+
+    public function actionListWithUs()
+    {
+        $data = post('data');
+        $fullName = explode(' ', $data['full_name']);
+
+        $request = new ListingRequest();
+        $request->first_name = $fullName[0] ?? ''; // First name
+        $request->last_name = isset($fullName[1]) ? implode(' ', array_slice($fullName, 1)) : ''; // Last name
+        $request->email = $data['email'];
+        $request->phone = $data['phone'];
+        $request->type = $data['type'];
+        $request->property_type = $data['propertyType']['label'];
+        $request->property_address = $data['property_address'];
+        $request->status = 'pending';
+
         if ($request->save()) {
             echo 'Done';
         } else {
