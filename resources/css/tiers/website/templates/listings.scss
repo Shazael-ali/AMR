@@ -95,6 +95,22 @@
 						.filter {
 							position: relative;
 
+							&.display-none {
+								display: none;
+							}
+
+							&.search-icon {
+								.select {
+									&::after {
+										background: url("#{$imagesPath}/black-search.svg") no-repeat center;
+										width: 20px;
+										height: 20px;
+										transform: none !important;
+										background-size: 18px;
+									}
+								}
+							}
+
 							.select {
 								border-radius: 10px;
 								background-color: $white;
@@ -333,6 +349,26 @@
 								}
 							}
 
+							&.property-type-split {
+								>.dropdown.active {
+									overflow-y: visible;
+								}
+
+								.reset-button {
+									width: 100%;
+									height: fit-content;
+									background-color: $black;
+									color: $white;
+									border-radius: 10px;
+									margin-top: 1rem;
+									font-size: 2rem;
+									font-weight: 500;
+									text-transform: uppercase;
+									padding: 1.4rem 3rem;
+									transition: .5s;
+								}
+							}
+
 							&:not(:nth-child(-n + 3)) {
 								.dropdown {
 									left: unset;
@@ -353,7 +389,7 @@
 							}
 
 							&.active {
-								.select {
+								>.select {
 									&::after {
 										transform: rotate(180deg);
 									}
@@ -437,7 +473,7 @@
 						.more-filters {
 							flex-direction: column;
 							position: relative;
-							display: none;
+							// display: none;
 
 							button {
 								font-size: 2rem;
@@ -458,8 +494,9 @@
 								padding: 1rem;
 								gap: 2rem;
 								display: grid;
-								grid-template-columns: calc(50% - 1rem) calc(50% - 1rem);
-								width: 250%;
+								// grid-template-columns: calc(50% - 1rem) calc(50% - 1rem);
+								grid-template-columns: 100%;
+								// width: 250%;
 								background-color: $gray;
 								border-radius: 10px;
 
@@ -1033,7 +1070,7 @@
 
 								&:nth-child(2n) {
 									.cont {
-										margin-left: auto;
+										// margin-left: auto;
 									}
 								}
 
@@ -1041,7 +1078,7 @@
 									margin-top: unset;
 								}
 
-								&:not(:nth-child(-n + 2)) {
+								&:not(:nth-child(-n + 3)) {
 									margin-top: 3.5rem;
 								}
 

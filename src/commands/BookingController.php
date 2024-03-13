@@ -9,6 +9,7 @@ use yii\helpers\Console;
 
 class BookingController extends Controller
 {
+    // once per month (first day)
     public function actionGenerateSchedule()
     {
         //Delete not used old bookings

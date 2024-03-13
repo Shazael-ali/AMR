@@ -52,6 +52,8 @@ const activePrice = ref<any>('Price Max')
 const activeArea = ref<any>('Area')
 const activeBeds = ref<any>(null)
 const activeBaths = ref<any>(null)
+const activeBedsLabel = ref<any>(null)
+const activeBathsLabel = ref<any>(null)
 const ToggleButtonElt = ref<any>(null)
 
 const activeDropDown = ref<any>(null)
@@ -139,19 +141,33 @@ const setFieldValue = (field: string, value: any) => {
             if (model.value[field].value == value) {
                 model.value[field].update(null);
                 if (field == 'beds') {
-                    activeBeds.value = null
+                    activeBeds.value = null;
+                    activeBedsLabel.value = null;
                 }
                 if (field == 'baths') {
-                    activeBaths.value = null
+                    activeBaths.value = null;
+                    activeBathsLabel.value = null;
                 }
 
             } else {
                 model.value[field].update(value);
                 if (field == 'beds') {
-                    activeBeds.value = value
+                    activeBeds.value = value;
+                    if (value == "studio") {
+                        activeBedsLabel.value = "Studio";
+                    } else if (value == "1") {
+                        activeBedsLabel.value = "1 Bed";
+                    } else {
+                        activeBedsLabel.value = value + " Beds";
+                    }
                 }
                 if (field == 'baths') {
-                    activeBaths.value = value
+                    activeBaths.value = value;
+                    if (value == "1") {
+                        activeBathsLabel.value = "1 Bath";
+                    } else {
+                        activeBathsLabel.value = value + " Baths";
+                    }
                 }
             }
         }
@@ -343,17 +359,16 @@ newModel({ listingType: props.activeCategory.category_id })
             </div>
             <!--<SelectInput class="parent-filter" no-label :options="props.countries" :field="model?.listingCountry"
                 @update="refresh" prompt="Country"></SelectInput>-->
-            <div class="filter location" :class="{ 'active': activeDropDown == 'map' }">
+            <div class="filter location display-none" :class="{ 'active': activeDropDown == 'map' }">
                 <div class="select" @click="setActive('map')">
                     <p>Location</p>
                 </div>
             </div>
 
 
-
-            <div v-if="props.propertyTypes.length > 0" class="filter"
-                :class="{ 'active': activeDropDown == 'propertyType' }">
-                <div class="select" @click="setActive('propertyType')">
+            <div v-if="props.propertyTypes.length > 0" class="filter property-type-split"
+                :class="{ 'active': activeDropDown == 'propertyTypeSplit' || activeDropDown == 'propertyTypeResidential' || activeDropDown == 'propertyTypeCommertial' }">
+                <div class="select" @click="setActive('propertyTypeSplit')">
                     <template v-if="activePropertyType.label">
                         <p>{{ activePropertyType.label }}</p>
                     </template>
@@ -361,42 +376,44 @@ newModel({ listingType: props.activeCategory.category_id })
                         <p>{{ activePropertyType }}</p>
                     </template>
                 </div>
+                <div class="dropdown" style="min-width: 350px;"
+                    :class="{ 'active': activeDropDown == 'propertyTypeSplit' || activeDropDown == 'propertyTypeResidential' || activeDropDown == 'propertyTypeCommertial' }">
 
-
-                <div class="dropdown propertyTypes" :class="{ 'active': activeDropDown == 'propertyType' }">
-                    <div class="row">
+                    <div class="row" style="margin-top: 0">
                         <div class="col-6">
-                            <h3>Residential</h3>
-                            <div v-for="(item, i) in residentials" :key="i" class="dropdown-item"
-                                :class="{ 'active': activePropertyType.value == item.value }"
-                                @click="setFieldValue('propertyType', item.value)">
-                                <span>{{ item.label }}</span>
+                            <div class="filter" :class="{ 'active': activeDropDown == 'propertyTypeResidential' }">
+                                <div class="select" @click="setActive('propertyTypeResidential')">
+                                    <p>Residential</p>
+                                </div>
+                                <div class="dropdown" :class="{ 'active': activeDropDown == 'propertyTypeResidential' }">
+                                    <div v-for="(item, i) in residentials" :key="i" class="dropdown-item"
+                                        :class="{ 'active': activePropertyType.value == item.value }"
+                                        @click="setFieldValue('propertyType', item.value)">
+                                        <span>{{ item.label }}</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-6">
-                            <h3>Commertial</h3>
-                            <div v-for="(item, i) in commertials" :key="i" class="dropdown-item"
-                                :class="{ 'active': activePropertyType.value == item.value }"
-                                @click="setFieldValue('propertyType', item.value)">
-                                <span>{{ item.label }}</span>
+                            <div class="filter" :class="{ 'active': activeDropDown == 'propertyTypeCommertial' }">
+                                <div class="select" @click="setActive('propertyTypeCommertial')">
+                                    <p>Commercial</p>
+                                </div>
+                                <div class="dropdown" :class="{ 'active': activeDropDown == 'propertyTypeCommertial' }">
+                                    <div v-for="(item, i) in commertials" :key="i" class="dropdown-item"
+                                        :class="{ 'active': activePropertyType.value == item.value }"
+                                        @click="setFieldValue('propertyType', item.value)">
+                                        <span>{{ item.label }}</span>
+                                    </div>>
+                                </div>
                             </div>
                         </div>
-                        <button @click="setFieldValue('propertyType', null)">Reset</button>
+                        <div class="col-12">
+                            <button class="reset-button" @click="setFieldValue('propertyType', null)">Reset</button>
+                        </div>
                     </div>
                 </div>
-                <!--<div class="dropdown" :class="{ 'active': activeDropDown == 'propertyType' }">
-                    <div class="dropdown-item" :class="{ 'active': activePropertyType == 'Property Type' }"
-                        @click="setFieldValue('propertyType', null)">
-                        <span>Property Type</span>
-                    </div>
-                    <div v-for="(item, i) in props.propertyTypes" :key="i" class="dropdown-item"
-                        :class="{ 'active': activePropertyType.value == item.value }"
-                        @click="setFieldValue('propertyType', item.value)">
-                        <span>{{ item.label }}</span>
-                    </div>
-                </div>-->
             </div>
-
 
             <!--<SelectInput class="parent-filter" no-label :options="props.propertyTypes" :field="model?.propertyType"
                 prompt="Property Type" @update="refresh">
@@ -405,7 +422,16 @@ newModel({ listingType: props.activeCategory.category_id })
 
             <div class="filter" :class="{ 'active': activeDropDown == 'beds&baths' }">
                 <div class="select" @click="setActive('beds&baths')">
-                    <p>Beds & Baths</p>
+                    <p>
+                        <template v-if="activeBeds || activeBaths">
+                            <span v-if="activeBeds">{{ activeBedsLabel }}</span>
+                            <span v-if="activeBeds && activeBaths"> & </span>
+                            <span v-if="activeBaths">{{ activeBathsLabel }}</span>
+                        </template>
+                        <template v-else>
+                            Beds & Baths
+                        </template>
+                    </p>
                 </div>
                 <div class="dropdown" :class="{ 'active': activeDropDown == 'beds&baths' }">
                     <div v-if="beds.length > 0" class="beds">
@@ -457,14 +483,14 @@ newModel({ listingType: props.activeCategory.category_id })
                 </div>
             </div>
 
-            <div v-if="areas.length > 0" class="filter" :class="{ 'active': activeDropDown == 'area' }">
+            <div v-if="areas.length > 0" class="filter search-icon" :class="{ 'active': activeDropDown == 'area' }">
                 <div class="select" @click="setActive('area')">
                     <p>{{ activeArea }}</p>
                 </div>
                 <div class="dropdown" :class="{ 'active': activeDropDown == 'area' }">
                     <div class="dropdown-item" :class="{ 'active': activeArea == 'Area' }"
                         @click="setFieldValue('area', null)">
-                        <span>Area</span>
+                        <span>Any Area</span>
                     </div>
                     <div class="area-search">
                         <input type="text" placeholder="Search" @input="searchArea($event)">
@@ -481,7 +507,55 @@ newModel({ listingType: props.activeCategory.category_id })
                 @update="refresh">
             </SelectInput>-->
 
-            <div class="more-filters">
+
+
+
+
+            <div v-if="props.propertyTypes.length > 0" class="filter display-none"
+                :class="{ 'active': activeDropDown == 'propertyType' }">
+                <div class="select" @click="setActive('propertyType')">
+                    <template v-if="activePropertyType.label">
+                        <p>{{ activePropertyType.label }}</p>
+                    </template>
+                    <template v-else>
+                        <p>{{ activePropertyType }}</p>
+                    </template>
+                </div>
+                <div class="dropdown propertyTypes" :class="{ 'active': activeDropDown == 'propertyType' }">
+                    <div class="row">
+                        <div class="col-6">
+                            <h3>Residential</h3>
+                            <div v-for="(item, i) in residentials" :key="i" class="dropdown-item"
+                                :class="{ 'active': activePropertyType.value == item.value }"
+                                @click="setFieldValue('propertyType', item.value)">
+                                <span>{{ item.label }}</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h3>Commertial</h3>
+                            <div v-for="(item, i) in commertials" :key="i" class="dropdown-item"
+                                :class="{ 'active': activePropertyType.value == item.value }"
+                                @click="setFieldValue('propertyType', item.value)">
+                                <span>{{ item.label }}</span>
+                            </div>
+                        </div>
+                        <button @click="setFieldValue('propertyType', null)">Reset</button>
+                    </div>
+                </div>
+                <!--<div class="dropdown" :class="{ 'active': activeDropDown == 'propertyType' }">
+                    <div class="dropdown-item" :class="{ 'active': activePropertyType == 'Property Type' }"
+                        @click="setFieldValue('propertyType', null)">
+                        <span>Property Type</span>
+                    </div>
+                    <div v-for="(item, i) in props.propertyTypes" :key="i" class="dropdown-item"
+                        :class="{ 'active': activePropertyType.value == item.value }"
+                        @click="setFieldValue('propertyType', item.value)">
+                        <span>{{ item.label }}</span>
+                    </div>
+                </div>-->
+            </div>
+
+            <div class="more-filters filter display-none">
                 <ToggleButton ref="ToggleButtonElt" @opened="setActive('more')">More Filters
                     <template #content>
                         <div v-if="props.propertyTypes.length > 0" class="filter"
@@ -620,8 +694,8 @@ newModel({ listingType: props.activeCategory.category_id })
             <div class="row">
                 <template v-for="(listing, i) in  listings " :key="listing.id">
                     <div class="listing col-12"
-                        :class="{ 'col-md-6 vertically': displayFlex, 'horizantally': displayFlex == false }"
-                        :data-aos="i > 1 ? 'fade-up' : null">
+                        :class="{ 'col-md-4 vertically': displayFlex, 'horizantally': displayFlex == false }"
+                        :data-aos="i > 3 ? 'fade-up' : null">
                         <div class="cont">
                             <div class="swiper-area">
                                 <div :id="'swiper-' + listing.id" class="swiper listings-swiper">
