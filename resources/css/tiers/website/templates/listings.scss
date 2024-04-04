@@ -770,7 +770,7 @@
 
 									.head-data {
 										display: flex;
-										align-items: center;
+										align-items: flex-start;
 										padding: 2.2rem 3.5rem 0;
 
 										.title {
@@ -922,8 +922,8 @@
 											align-items: center;
 
 											img {
-												width: 8rem;
-												height: 8rem;
+												width: 7rem;
+												height: 7rem;
 												border-radius: 4rem;
 												margin-right: 2rem;
 											}
@@ -1023,7 +1023,7 @@
 											.agent {
 												.contact-agent {
 													a {
-														padding: 2rem;
+														padding: 1.4rem;
 														border-radius: 3.4rem;
 
 														span {
