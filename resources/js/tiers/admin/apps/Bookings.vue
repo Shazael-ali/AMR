@@ -3,6 +3,7 @@ import { User } from "@/forms/user";
 import { api } from "@/lib/api";
 import { metadata, translate } from "@/lib/metadata";
 import Button from "@/modules/bootstrap/components/Button.vue";
+import SelectItem from "@/modules/bootstrap/components/Dropdown.vue";
 import Crud from "@/modules/crud/components/Crud.vue";
 import { createFields, fetch } from "@/modules/crud/lib/crud";
 import { Field } from "@/modules/form/lib/field";
@@ -24,18 +25,52 @@ import Modal from "@/modules/bootstrap/components/Modal.vue";
 const fields = createFields(
   {
     type: FieldType.String,
+    name: "id",
+    label: "ID",
+    fitable: true,
+    sortable: false,
+    searchable: true,
+  },
+  {
+    type: FieldType.String,
+    name: "name",
+    label: "Name",
+    fitable: true,
+    sortable: false,
+    searchable: true,
+    filter: {
+      type: 'text',
+    }
+  },
+  {
+    type: FieldType.String,
+    name: "email",
+    label: "Email",
+    fitable: true,
+    sortable: false,
+    searchable: true,
+    filter: {
+      type: 'text',
+    }
+  },
+  {
+    type: FieldType.String,
     name: "day",
     label: "Day",
     fitable: true,
-    sortable: true,
-    searchable: true,
+    sortable: false,
+    searchable: false,
+    filter: {
+      type: 'date',
+      props: {},
+    }
   },
   {
     type: FieldType.String,
     name: "from",
     label: "From",
     fitable: true,
-    sortable: true,
+    sortable: false,
     searchable: true,
   },
   {
@@ -43,7 +78,7 @@ const fields = createFields(
     name: "to",
     label: "To",
     fitable: true,
-    sortable: true,
+    sortable: false,
     searchable: true,
   },
   {
@@ -51,7 +86,7 @@ const fields = createFields(
     name: "type",
     label: "Type",
     fitable: true,
-    sortable: true,
+    sortable: false,
     searchable: true,
   },
   {
@@ -59,8 +94,21 @@ const fields = createFields(
     name: "status",
     label: "Status",
     fitable: true,
-    sortable: true,
+    sortable: false,
     searchable: true,
+    filter: {
+      type: 'select',
+      props: {
+        options: [{ value: '', label: '' },
+        { value: 'available', label: 'Available' },
+        { value: 'reserved', label: 'Reserved' },
+        { value: 'done', label: 'Done' },
+        { value: 'delete', label: 'Delete' }
+        ]
+      },
+
+
+    }
   }
 );
 
@@ -110,8 +158,11 @@ const clientModal = ref<any>(null);
 const clientObj = ref<any>(null)
 
 const add = () => {
+
   modal.value?.open?.();
 };
+
+
 
 const edit = (data: any) => {
   modal.value?.open?.(data);
@@ -145,10 +196,22 @@ const save = (model: Booking, done: () => void) => {
 </script>
 <template>
   <Crud ref="crud" :fields="fields" :fetch="fetch<any>('/bookings', 'client,property')" :keyName="'day'">
+    <template #nameValue="{ item }">
+      <div v-if="item.client">
+        {{ item['client']['name'] }}
+      </div>
+    </template>
+
+    <template #emailValue="{ item }">
+      <div v-if="item.client">
+        {{ item['client']['email'] }}
+      </div>
+    </template>
+
     <template #statusValue="{ item }">
       <span style="text-transform: uppercase;"
         :class="{ 'text-success': item?.status === 'reserved', 'text-warning': item?.status === 'available', 'text-danger': item?.status === 'deleted' }">{{
-          item?.status }}</span>
+    item?.status }}</span>
     </template>
     <template #actions="{ item }">
       <Button color="info" size="sm" @click="edit(item)">
@@ -168,11 +231,13 @@ const save = (model: Booking, done: () => void) => {
         </template>
       </template>
     </template>
+
     <template #topActions>
       <Button color="primary" @click="add">
         <Icon :path="mdiPlusThick" color="light" /> Add New Booking
       </Button>
     </template>
+
   </Crud>
   <ModalForm name="Booking" :model-class="Booking" size="lg" ref="modal" @save="save">
     <template #="{ model }">
@@ -189,23 +254,23 @@ const save = (model: Booking, done: () => void) => {
       </div>
       <div>
         <RadioInput :field="model.status" :options="[
-          {
-            value: 'available',
-            label: 'Available',
-          },
-          {
-            value: 'reserved',
-            label: 'Reserved',
-          },
-          {
-            value: 'done',
-            label: 'Done',
-          },
-          {
-            value: 'deleted',
-            label: 'Deleted',
-          },
-        ]" inline />
+    {
+      value: 'available',
+      label: 'Available',
+    },
+    {
+      value: 'reserved',
+      label: 'Reserved',
+    },
+    {
+      value: 'done',
+      label: 'Done',
+    },
+    {
+      value: 'deleted',
+      label: 'Deleted',
+    },
+  ]" inline />
       </div>
     </template>
   </ModalForm>

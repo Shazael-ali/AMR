@@ -7,6 +7,10 @@ use app\models\Booking;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
 
+use app\models\Client;
+use yii\data\ActiveDataProvider;
+use yii\validators\DateValidator;
+
 class BookingController extends ActiveController
 {
     public $modelClass = Booking::class;
@@ -18,12 +22,58 @@ class BookingController extends ActiveController
             'class' => ActiveDataFilter::class,
             'searchModel' => function () {
                 $fields = (new $this->modelClass())->attributes;
-                return (new DynamicModel($fields))
-                    ->addRule(['id'], 'safe')
-                    ->addRule(['day', 'from', 'to'], 'trim')
-                    ->addRule(['day', 'from', 'to', 'type', 'status'], 'string');
+                return (new DynamicModel([...$fields, 'name' => null, 'email' => null]))
+                    ->addRule(['id', 'from', 'to'], 'safe')
+                    ->addRule(['type', 'status', 'name', 'email'], 'trim')
+                    ->addRule(['type', 'status', 'name', 'email'], 'string')
+                    ->addRule(['day'], createObject([
+                        'class' => DateValidator::class,
+                        'format' => 'php:Y-m-d',
+                        'type' => DateValidator::TYPE_DATE
+                    ]));
             },
+
+            'attributeMap' => [
+                'id' => '{{booking}}.[[id]]',
+                'day' => '{{booking}}.[[day]]',
+                'from' => '{{booking}}.[[from]]',
+                'to' => '{{booking}}.[[to]]',
+                'name' => '{{client}}.[[name]]',
+                'email' => '{{client}}.[[email]]',
+            ],
         ];
+        $actions['index']['prepareDataProvider'] = function ($action, $filter) {
+
+            $requestParams = request()->getBodyParams();
+            if (empty($requestParams)) {
+                $requestParams = request()->getQueryParams();
+            }
+
+            $query = $this->modelClass::find()->alias('booking');
+            $query->joinWith([
+                'client' => function ($query) {
+                    $query->alias('client');
+                }
+            ], true, 'LEFT JOIN');
+
+            if (!empty($filter)) {
+                $query->andWhere($filter);
+            } else {
+                $query->andWhere('status like "reserved" ');
+            }
+
+            return createObject([
+                'class' => ActiveDataProvider::class,
+                'query' => $query,
+                'pagination' => [
+                    'params' => $requestParams,
+                ],
+                'sort' => [
+                    'params' => $requestParams,
+                ],
+            ]);
+        };
+
         return $actions;
     }
 }

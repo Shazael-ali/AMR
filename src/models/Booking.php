@@ -43,6 +43,7 @@ class Booking extends \app\components\inherits\db\ActiveRecord
         return [
             [['from', 'to', 'day', 'status'], 'string', 'max' => 255],
             [['id'], 'unique'],
+
         ];
     }
 

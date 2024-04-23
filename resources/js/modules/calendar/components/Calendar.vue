@@ -153,39 +153,23 @@ const days = computed(() => {
           <div class="col-sm-8">
             <div class="heading">
               <template v-if="view === 'years'">
-                <strong
-                  :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
-                  >{{ yearsMeta.from }}</strong
-                >
+                <strong :class="{ 'text-dark': !isDark(), 'text-light': isDark() }">{{ yearsMeta.from }}</strong>
                 -
-                <strong
-                  :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
-                  >{{ yearsMeta.to }}</strong
-                >
+                <strong :class="{ 'text-dark': !isDark(), 'text-light': isDark() }">{{ yearsMeta.to }}</strong>
               </template>
               <template v-if="view === 'months'">
-                <strong
-                  :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
-                  @click.stop.prevent="setView('years')"
-                  >{{ year }}</strong
-                >
+                <strong :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
+                  @click.stop.prevent="setView('years')">{{ year }}</strong>
               </template>
               <template v-if="view === 'dates'">
                 <div @click.stop.prevent="setView('months')">
-                  <strong
-                    :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
-                    >{{ date.getDate().toString().padStart(2, "0") }}</strong
-                  >
+                  <strong :class="{ 'text-dark': !isDark(), 'text-light': isDark() }">{{
+              date.getDate().toString().padStart(2, "0") }}</strong>
                   &nbsp;
-                  <strong
-                    :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
-                    >{{ monthsNames[date.getMonth()] }}</strong
-                  >
+                  <strong :class="{ 'text-dark': !isDark(), 'text-light': isDark() }">{{ monthsNames[date.getMonth()]
+                    }}</strong>
                   &nbsp;
-                  <strong
-                    :class="{ 'text-dark': !isDark(), 'text-light': isDark() }"
-                    >{{ date.getFullYear() }}</strong
-                  >
+                  <strong :class="{ 'text-dark': !isDark(), 'text-light': isDark() }">{{ date.getFullYear() }}</strong>
                 </div>
               </template>
             </div>
@@ -196,42 +180,22 @@ const days = computed(() => {
         </div>
       </div>
       <div class="card-body">
-        <div
-          class="view-layout view-years"
-          :class="{ active: view === 'years' }"
-        >
+        <div class="view-layout view-years" :class="{ active: view === 'years' }">
           <div v-for="(items, i) in years" :key="i" class="row no-full-height">
             <div v-for="y in items" :key="y" class="col">
-              <a
-                href="#"
-                class="item year"
-                :class="{ active: y === year }"
-                @click.stop.prevent="setYear(y)"
-                >{{ y }}</a
-              >
+              <a href="#" class="item year" :class="{ active: y === year }" @click.stop.prevent="setYear(y)">{{ y }}</a>
             </div>
           </div>
         </div>
-        <div
-          class="view-layout view-months"
-          :class="{ active: view === 'months' }"
-        >
+        <div class="view-layout view-months" :class="{ active: view === 'months' }">
           <div v-for="(items, i) in months" :key="i" class="row no-full-height">
             <div v-for="m in items" :key="m" class="col">
-              <a
-                href="#"
-                class="item month"
-                :class="{ active: m.value === month }"
-                @click.stop.prevent="setMonth(m.value, year)"
-                >{{ m.name }}</a
-              >
+              <a href="#" class="item month" :class="{ active: m.value === month }"
+                @click.stop.prevent="setMonth(m.value, year)">{{ m.name }}</a>
             </div>
           </div>
         </div>
-        <div
-          class="view-layout view-dates"
-          :class="{ active: view === 'dates' }"
-        >
+        <div class="view-layout view-dates" :class="{ active: view === 'dates' }">
           <div class="row">
             <div v-for="d in daysNames" :key="d" class="col px-0">
               <div class="day-name">{{ d }}</div>
@@ -239,15 +203,11 @@ const days = computed(() => {
           </div>
           <div v-for="(chunk, i) in days" :key="i" class="row">
             <div v-for="day in chunk" :key="day.date" class="col px-0">
-              <div
-                class="day-date"
-                @click.stop.prevent="setDay(day.date)"
-                :class="{
-                  active: day.active,
-                  today: day.today,
-                  [day.type]: true,
-                }"
-              >
+              <div class="day-date" @click.stop.prevent="setDay(day.date)" :class="{
+              active: day.active,
+              today: day.today,
+              [day.type]: true,
+            }">
                 {{ day.text }}
               </div>
             </div>
@@ -269,6 +229,7 @@ const days = computed(() => {
     }
 
     --bs-card-bg: #{$white};
+
     @include dark {
       --bs-card-bg: #{$gray-9};
     }
@@ -278,9 +239,11 @@ const days = computed(() => {
 
     .card-header {
       border-radius: 0;
+
       svg {
         cursor: pointer;
         color: $gray-9;
+
         @include dark {
           color: $gray-1;
         }
@@ -316,6 +279,7 @@ const days = computed(() => {
         justify-content: center;
         align-items: center;
         background: $white;
+
         @include dark {
           background: $gray-9;
         }
@@ -351,6 +315,7 @@ const days = computed(() => {
             &.active {
               background: $gray-2;
               color: $black;
+
               @include dark {
                 background: $gray-8;
                 color: $white;
@@ -368,6 +333,7 @@ const days = computed(() => {
             padding: 0 10px;
             color: $black;
             border-bottom: 1px solid $gray-2;
+
             @include dark {
               color: $white;
               border-bottom: 1px solid $gray-8;
@@ -385,6 +351,7 @@ const days = computed(() => {
             margin: 2px;
             cursor: pointer;
             border-radius: 10px;
+
             &,
             * {
               transition: all 0.25s ease;
@@ -394,6 +361,7 @@ const days = computed(() => {
             &.active {
               background: $gray-2;
               color: $black;
+
               @include dark {
                 background: $gray-8;
                 color: $white;
@@ -412,6 +380,7 @@ const days = computed(() => {
                 height: 6px;
                 border-radius: 50%;
                 background: $black;
+
                 @include dark {
                   background: $white;
                 }
@@ -421,6 +390,7 @@ const days = computed(() => {
             &.previous,
             &.next {
               color: $gray-3;
+
               @include dark {
                 color: $gray-7;
               }

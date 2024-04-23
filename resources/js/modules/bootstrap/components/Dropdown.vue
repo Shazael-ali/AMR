@@ -162,51 +162,30 @@ onUnmounted(() => {
 });
 </script>
 <template>
-  <Wrapper
-    :tag="flat ? 'div' : false"
-    :class="{
-      'btn-group': true,
-      [`drop${direction}${center ? '-center' : ''}`]: true,
-    }"
-  >
-    <Button
-      :class="{ 'dropdown-toggle': !split, 'no-arrow': noArrow }"
-      :data-bs-toggle="!split ? 'dropdown' : false"
-      aria-expanded="false"
-      @click="open"
-      :ref="
-        (el: any) => {
-          if (!split && el) {
-            dropdownRef = el.element();
-          }
-        }
-      "
-      v-binds="$attrs"
-    >
+  <Wrapper :tag="flat ? 'div' : false" :class="{
+    'btn-group': true,
+    [`drop${direction}${center ? '-center' : ''}`]: true,
+  }">
+    <Button :class="{ 'dropdown-toggle': !split, 'no-arrow': noArrow }" :data-bs-toggle="!split ? 'dropdown' : false"
+      aria-expanded="false" @click="open" :ref="(el: any) => {
+      if (!split && el) {
+        dropdownRef = el.element();
+      }
+    }
+    " v-binds="$attrs">
       <slot name="button"> {{ title }} </slot>
     </Button>
     <template v-if="split">
-      <Button
-        class="dropdown-toggle dropdown-toggle-split"
-        :class="{ 'no-arrow': noArrow }"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
-        @click="open"
-        v-binds="$attrs"
-        :ref="(el: any) => {
-          if (!split && el) {
-            dropdownRef = el.element();
-          }
-        }"
-      >
+      <Button class="dropdown-toggle dropdown-toggle-split" :class="{ 'no-arrow': noArrow }" data-bs-toggle="dropdown"
+        aria-expanded="false" @click="open" v-binds="$attrs" :ref="(el: any) => {
+    if (!split && el) {
+      dropdownRef = el.element();
+    }
+  }">
         <span class="visually-hidden">Toggle Dropdown</span>
       </Button>
     </template>
-    <component
-      :is="div ? 'div' : 'ul'"
-      :class="menuClasses"
-      v-binds="menuOptions"
-    >
+    <component :is="div ? 'div' : 'ul'" :class="menuClasses" v-binds="menuOptions">
       <slot></slot>
     </component>
   </Wrapper>

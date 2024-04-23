@@ -7,6 +7,11 @@ export enum FieldType {
   Enum = "enum",
 }
 
+export type Filter = {
+  type: "date" | "select" | "text" | "number";
+  props?: { [name: string]: any };
+};
+
 export type Field<S extends string = string> = {
   type: FieldType;
   name: S;
@@ -15,9 +20,10 @@ export type Field<S extends string = string> = {
   searchable?: boolean;
   visible?: boolean;
   fitable?: boolean;
+  filter?: Filter;
 };
 
-export type Fields<S extends string = string> = Array<Field<S>>;
+export type Fields<S extends string = string> = Array<Field<S> | null>;
 
 export type FetchCallbackArgs = {
   page: number;
@@ -25,6 +31,7 @@ export type FetchCallbackArgs = {
   keyword: any;
   sort: string;
   fields: Fields;
+  extraFilter: any;
 };
 
 export type CrudResponse<T> = {
@@ -53,21 +60,23 @@ export const buildFilter = (keyword, fields: Fields) => {
   if (keyword) {
     let filter: any = [];
     for (const field of fields) {
-      if (field.searchable) {
-        const obj: any = {};
-        if (
-          field.type === FieldType.Number &&
-          /^\d+\.{0,1}\d{0,}$/.test(keyword as string)
-        ) {
-          obj[field.name] = keyword;
-        } else if (
-          field.type === FieldType.String ||
-          field.type === FieldType.Enum
-        ) {
-          obj[field.name] = { like: keyword };
-        }
-        if (Object.keys(obj).length > 0) {
-          filter.push(obj);
+      if (field) {
+        if (field.searchable) {
+          const obj: any = {};
+          if (
+            field.type === FieldType.Number &&
+            /^\d+\.{0,1}\d{0,}$/.test(keyword as string)
+          ) {
+            obj[field.name] = keyword;
+          } else if (
+            field.type === FieldType.String ||
+            field.type === FieldType.Enum
+          ) {
+            obj[field.name] = { like: encodeURIComponent(keyword) };
+          }
+          if (Object.keys(obj).length > 0) {
+            filter.push(obj);
+          }
         }
       }
     }
@@ -83,6 +92,7 @@ export type FetchResult<Item> = ({
   sort,
   keyword,
   fields,
+  extraFilter,
 }: any) => Promise<CrudResponse<Item>>;
 
 export const fetch = <Item = {}>(
@@ -96,11 +106,15 @@ export const fetch = <Item = {}>(
     sort,
     keyword,
     fields,
+    extraFilter,
   }: any): Promise<CrudResponse<Item>> => {
     return new Promise((resolve, reject) => {
       const extraParams = () => {
+        let p: any = [];
+        if (extraFilter && Object.keys(extraFilter).length > 0) {
+          p.push(serialize(extraFilter, "filter"));
+        }
         if (params && Object.keys(params).length > 0) {
-          let p: any = [];
           for (let i in params) {
             if (typeof params[i] === "object") {
               p.push(serialize(params[i], i));
@@ -108,9 +122,8 @@ export const fetch = <Item = {}>(
               p.push(`${i}=${params[i]}`);
             }
           }
-          return `&${p.join("&")}`;
         }
-        return "";
+        return p.length ? `&${p.join("&")}` : "";
       };
       const filters = buildFilter(keyword, fields);
       api()
@@ -134,5 +147,5 @@ export const fetch = <Item = {}>(
 export const createFields = <S extends string = string>(
   ...fields: Fields<S>
 ): Fields<S> => {
-  return [...fields];
+  return [...fields?.filter((x) => x)];
 };

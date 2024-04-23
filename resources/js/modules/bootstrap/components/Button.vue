@@ -77,11 +77,7 @@ defineExpose({ enable, disable, start, stop, spinning: () => loading.value, elem
 <template>
   <button :type="type" :class="classes" :disabled="isDisabled" v-bind="$attrs" ref="btn">
     <template v-if="loading">
-      <Spinner
-        :color="spinnerColor"
-        :type="spinnerType"
-        :small="spinnerSmall"
-      />
+      <Spinner :color="spinnerColor" :type="spinnerType" :small="spinnerSmall" />
     </template>
     <template v-else>
       <slot></slot>
