@@ -37,20 +37,20 @@ class DefaultController extends Controller
                 'value' => $child->id,
                 'label' => $child->local->title,
             ];
-        }, Category::findOne($listingTypesRef->value)->children);
+        }, Category::findOne($listingTypesRef->value)?->children ?? []);
         $propertyTypes = array_map(function ($child) {
             return [
                 'value' => $child->id,
                 'label' => $child->local->title,
             ];
-        }, Category::findOne($propertyTypesRef->value)->children);
+        }, Category::findOne($propertyTypesRef->value)?->children ?? []);
 
         $countries = array_map(function ($child) {
             return [
                 'value' => $child->id,
                 'label' => $child->local->title,
             ];
-        }, Category::findOne($countriesRef->value)->children);
+        }, Category::findOne($countriesRef->value)?->children ?? []);
         return $this->render("home.twig", [
             'listingTypes' => $listingTypes,
             'countries' => $countries,
