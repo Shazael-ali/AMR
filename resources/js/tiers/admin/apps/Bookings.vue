@@ -238,6 +238,7 @@ const save = (model: Booking, done: () => void) => {
       </Button>
     </template>
 
+
   </Crud>
   <ModalForm name="Booking" :model-class="Booking" size="lg" ref="modal" @save="save">
     <template #="{ model }">
