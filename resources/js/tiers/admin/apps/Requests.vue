@@ -99,6 +99,14 @@ const fields = createFields(
     },
     {
         type: FieldType.String,
+        name: "phone",
+        label: "Phone",
+        fitable: false,
+        sortable: true,
+        searchable: true,
+    },
+    {
+        type: FieldType.String,
         name: "email",
         label: "Email",
         fitable: true,

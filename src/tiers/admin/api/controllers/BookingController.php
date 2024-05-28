@@ -15,6 +15,42 @@ class BookingController extends ActiveController
 {
     public $modelClass = Booking::class;
 
+    public function beforeAction($action)
+    {
+
+        if (in_array($action->id, ['create', 'update'])) {
+            $this->modelClass::listen([
+                $this->modelClass::EVENT_AFTER_UPDATE => function ($event) {
+                    $this->afterSave($event->sender);
+                },
+            ]);
+        }
+        return parent::beforeAction($action);
+    }
+
+    protected function afterSave($data)
+    {
+
+        if ($data->status == 'reserved' || $data->status == 'deleted') {
+            $bookclients = Client::findone($data->client_id);
+            $isemail = $bookclients['email'];
+            $isname = $bookclients['name'];
+            $propertyurl = createUrl(['default/content', 'id' => $data->property_id]);
+
+            $subject = param('book_senderName');
+            $message = mailer()->compose([
+                'html' => '@resources/mail/booking/status.php',
+            ], ['data' => $data, 'isname' => $isname, 'propertyurl' => $propertyurl])
+
+                ->setTo([$isemail => $isname])
+                ->setFrom([param('book_senderEmail') => param('book_senderFromName')])
+                ->setSubject($subject);
+
+            $message->send();
+        }
+    }
+
+
     public function actions()
     {
         $actions = parent::actions();

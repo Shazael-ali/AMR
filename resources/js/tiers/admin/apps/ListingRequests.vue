@@ -28,6 +28,8 @@ class Request extends Model {
 
     get type(): Field {
         return this.field("type", "type", this.initData?.type ?? "");
+    } get property_type(): Field {
+        return this.field("property_type", "property_type", this.initData?.property_type ?? "");
     }
     get property_address(): Field {
         return this.field("property_address", "property_address", this.initData?.property_address ?? "");
@@ -107,12 +109,27 @@ const fields = createFields(
     },
     {
         type: FieldType.String,
+        name: "phone",
+        label: "Phone",
+        fitable: true,
+        sortable: true,
+        searchable: true,
+    },
+    {
+        type: FieldType.String,
         name: "type",
         label: "Type",
         fitable: true,
         sortable: true,
         searchable: true,
-    },
+    }, {
+    type: FieldType.String,
+    name: "property_type",
+    label: "Property Type",
+    fitable: true,
+    sortable: true,
+    searchable: true,
+},
     {
         type: FieldType.String,
         name: "property_address",
@@ -138,7 +155,7 @@ const save = async (item, event) => {
     const selectedValue = event.target.value;
     model.value?.updateData(item)
     model.value?.status.update(selectedValue)
-    console.log('val', model.value?.status.value);
+    //console.log('val', model.value?.status.value);
 
     event.target.className = '';
     event.target.className = selectedValue == 'accepted' ? 'text-success' : selectedValue == 'pending' ? 'text-warning' : 'text-danger';

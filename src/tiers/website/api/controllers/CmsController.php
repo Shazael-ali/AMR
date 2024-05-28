@@ -7,12 +7,14 @@ use app\enums\ContentStatus;
 use app\models\Booking;
 use app\models\Category;
 use app\models\Content;
+use app\models\Client;
 use app\models\ContentCategory;
 use app\models\Setting;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
+use yii\helpers\Url;
 
 class CmsController extends Controller
 {
@@ -318,6 +320,7 @@ class CmsController extends Controller
         $property = post('property');
         $type = post('type');
 
+
         $booking = Booking::findOne($target);
         if ($booking->status != 'available') {
             return false;
@@ -327,8 +330,38 @@ class CmsController extends Controller
             $booking->status = 'reserved';
             $booking->type = $type;
 
+            $bookclients = Client::findone($client);
+            $isemail = $bookclients['email'];
+            $isname = $bookclients['name'];
+
+
+            $propertyurl = createUrl(['default/content', 'id' => $property]);
+
             if (!$booking->save()) {
                 error('Error while Booking');
+            } else {
+
+                $subject = param('book_senderName');
+                $message = mailer()->compose([
+                    'html' => '@resources/mail/booking/html.php',
+                ], ['data' => $booking, 'bookuser' => $bookclients, 'propertyurl' => $propertyurl])
+
+                    ->setTo([$isemail => $isname])
+                    ->setFrom([param('book_senderEmail') => param('book_senderFromName')])
+                    ->setSubject($subject);
+
+                $message->send();
+
+                $subjects = param('book_senderName');
+                $messages = mailer()->compose([
+                    'html' => '@resources/mail/booking/admin.php',
+                ], ['data' => $booking, 'bookuser' => $bookclients, 'propertyurl' => $propertyurl])
+
+                    ->setTo([param('book_senderEmail') => param('book_senderFromName')])
+                    ->setFrom([param('book_senderEmail') => $isname])
+                    ->setSubject($subjects);
+
+                $messages->send();
             }
             return true;
         }

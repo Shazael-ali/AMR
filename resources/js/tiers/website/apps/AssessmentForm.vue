@@ -66,7 +66,8 @@ newModel()
                     </StringInput>
                 </div>
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.last_name" :placeholder="model.last_name.label + '*'"></StringInput>
+                    <StringInput noLabel :field="model?.last_name" :placeholder="model.last_name.label + '*'">
+                    </StringInput>
                 </div>
                 <div class="field col-6">
                     <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
@@ -92,7 +93,8 @@ newModel()
                     </SelectInput>-->
                 </div>
                 <div class="field col-12">
-                    <StringInput noLabel :field="model?.property_address" :placeholder="model.property_address.label + '*'">
+                    <StringInput noLabel :field="model?.property_address"
+                        :placeholder="model.property_address.label + '*'">
                     </StringInput>
                 </div>
             </div>

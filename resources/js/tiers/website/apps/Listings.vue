@@ -312,7 +312,8 @@ newModel({ listingType: props.activeCategory.category_id })
             <p> {{ numberWithCommas(listingsCount) }} Properties found in</p>
         </div>
         <div v-if="model" class="filters">
-            <div v-if="props.listingTypes.length > 0" class="filter" :class="{ 'active': activeDropDown == 'listingType' }">
+            <div v-if="props.listingTypes.length > 0" class="filter"
+                :class="{ 'active': activeDropDown == 'listingType' }">
                 <div class="select" @click="setActive('listingType')">
                     <template v-if="activeListingType.label">
                         <p>{{ activeListingType.label }}</p>
@@ -336,7 +337,8 @@ newModel({ listingType: props.activeCategory.category_id })
             <!--<SelectInput class="parent-filter" no-label :options="props.listingTypes" :field="model?.listingType"
                 @update="refresh" prompt="All">
             </SelectInput>-->
-            <div v-if="props.countries.length > 0" class="filter" :class="{ 'active': activeDropDown == 'listingCountry' }">
+            <div v-if="props.countries.length > 0" class="filter"
+                :class="{ 'active': activeDropDown == 'listingCountry' }">
                 <div class="select" @click="setActive('listingCountry')">
                     <template v-if="activeCountry.label">
                         <p>{{ activeCountry.label }}</p>
@@ -385,7 +387,8 @@ newModel({ listingType: props.activeCategory.category_id })
                                 <div class="select" @click="setActive('propertyTypeResidential')">
                                     <p>Residential</p>
                                 </div>
-                                <div class="dropdown" :class="{ 'active': activeDropDown == 'propertyTypeResidential' }">
+                                <div class="dropdown"
+                                    :class="{ 'active': activeDropDown == 'propertyTypeResidential' }">
                                     <div v-for="(item, i) in residentials" :key="i" class="dropdown-item"
                                         :class="{ 'active': activePropertyType.value == item.value }"
                                         @click="setFieldValue('propertyType', item.value)">
@@ -438,7 +441,8 @@ newModel({ listingType: props.activeCategory.category_id })
                         <h3>Beds</h3>
                         <div class="options">
                             <div v-for="(bed, e) in beds" :key="e" class="option"
-                                :class="{ 'active': activeBeds == bed.value }" @click="setFieldValue('beds', bed.value)">
+                                :class="{ 'active': activeBeds == bed.value }"
+                                @click="setFieldValue('beds', bed.value)">
                                 <span>{{ bed.label }}</span>
                             </div>
                         </div>
@@ -477,7 +481,8 @@ newModel({ listingType: props.activeCategory.category_id })
                         <span>Price Max</span>
                     </div>
                     <div v-for="(item, i) in prices" :key="i" class="dropdown-item"
-                        :class="{ 'active': activePrice.value == item.value }" @click="setFieldValue('price', item.value)">
+                        :class="{ 'active': activePrice.value == item.value }"
+                        @click="setFieldValue('price', item.value)">
                         <span>{{ item.label }}</span>
                     </div>
                 </div>
@@ -767,20 +772,21 @@ newModel({ listingType: props.activeCategory.category_id })
                                     <div class="line"></div>
                                     <div class="price">
                                         <p>{{ listing.attrs.bedRooms }} bedrooms apartment {{
-                                            numberWithCommas(listing.attrs.size) }} sqft</p>
+                numberWithCommas(listing.attrs.size) }} sqft</p>
                                         <template v-if="listing.listingType == 'SELL'">
                                             <template v-if="listing.attrs.priceType && listing.attrs.priceType != ''">
                                                 <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{
-                                                    listing.attrs.priceType
-                                                }}</h4>
+                listing.attrs.priceType
+            }}</h4>
                                             </template>
                                             <template v-else>
                                                 <h4>AED {{ numberWithCommas(listing.attrs.price) }}</h4>
                                             </template>
                                         </template>
                                         <template v-else>
-                                            <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{ listing.attrs.priceType
-                                            }}</h4>
+                                            <h4>AED {{ numberWithCommas(listing.attrs.price) }} / {{
+                listing.attrs.priceType
+            }}</h4>
                                         </template>
                                     </div>
                                 </a>
@@ -815,7 +821,8 @@ newModel({ listingType: props.activeCategory.category_id })
             </div>
         </template>
         <template v-else>
-            <h6>Can't find your property? Please <a :href="baseUrl + '/contact'" style="font-weight: 700;">contact us</a>
+            <h6>Can't find your property? Please <a :href="baseUrl + '/contact'" style="font-weight: 700;">contact
+                    us</a>
             </h6>
         </template>
         <template v-if="isThereMore">

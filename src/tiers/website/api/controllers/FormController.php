@@ -47,18 +47,42 @@ class FormController extends Controller
     public function actionListProperty()
     {
         $data = post('data');
+
         $request = new Request();
         $request->first_name = $data['first_name'];
         $request->last_name = $data['last_name'];
         $request->email = $data['email'];
         $request->phone = $data['phone'];
-        $request->type = $data['type'];
+        $request->type = $data['type']['label'];;
         $request->property_address = $data['property_address'];
         $request->status = 'pending';
         if ($request->save()) {
+
+            $subject = param('sch_senderName');
+            $message = mailer()->compose([
+                'html' => '@resources/mail/schedule_property/html.php',
+            ], ['data' => $data])
+
+                ->setTo([$data['email'] => $data['first_name'] . " " . $data['last_name']])
+                ->setFrom([param('sch_senderEmail') => param('sch_senderFromName')])
+                ->setSubject($subject);
+
+            $message->send();
+
+            $subjects = param('sch_senderName');
+            $messages = mailer()->compose([
+                'html' => '@resources/mail/schedule_property/admin.php',
+            ], ['data' => $data])
+
+                ->setFrom([param('sch_senderEmail') => $data['first_name'] . " " . $data['last_name']])
+                ->setTo([param('sch_senderEmail') => param('sch_senderFromName')])
+                ->setSubject($subjects);
+
+            $messages->send();
+
             echo 'Done';
         } else {
-            error('Error while saving the Request');
+            error('Error while saving the Request 123');
         }
     }
 
@@ -79,15 +103,37 @@ class FormController extends Controller
         }
         $request->email = $data['email'];
         $request->phone = $data['phone'];
-        $request->type = $data['type'];
+        $request->type = $data['type']['label'];
         $request->property_type = $data['propertyType']['label'];
         $request->property_address = $data['property_address'];
         $request->status = 'pending';
 
         if ($request->save()) {
+
+            $subject = param('lwu_senderName');
+            $message = mailer()->compose([
+                'html' => '@resources/mail/list_with_us/html.php',
+            ], ['data' => $data])
+
+                ->setTo([$data['email'] => $data['full_name']])
+                ->setFrom([param('lwu_senderEmail') => param('lwu_senderFromName')])
+                ->setSubject($subject);
+
+            $message->send();
+
+            $subjects = param('lwu_senderName');
+            $messages = mailer()->compose([
+                'html' => '@resources/mail/list_with_us/admin.php',
+            ], ['data' => $data])
+
+                ->setFrom([param('lwu_senderEmail') => $data['full_name']])
+                ->setTo([param('lwu_senderEmail') => param('lwu_senderFromName')])
+                ->setSubject($subjects);
+
+            $messages->send();
             echo 'Done';
         } else {
-            error('Error while saving the Request');
+            error('Error while saving the Request 321');
         }
     }
 }

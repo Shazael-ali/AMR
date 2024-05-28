@@ -11,5 +11,14 @@ return function () {
         'senderName' => env('EMAIL_SENDER_NAME'),
         'receiverEmail' => env('EMAIL_RECEIVER_EMAIL'),
         'receiverName' => env('EMAIL_RECEIVER_NAME'),
+        'lwu_senderEmail' => env('EMAIL_SENDER_EMAIL_LWU'),
+        'lwu_senderName' => env('EMAIL_SENDER_NAME_LWU'),
+        'lwu_senderFromName' => env('EMAIL_SENDER_FROM_NAME_LWU'),
+        'sch_senderEmail' => env('EMAIL_SENDER_EMAIL_SCHEDULE'),
+        'sch_senderName' => env('EMAIL_SENDER_NAME_SCHEDULE'),
+        'sch_senderFromName' => env('EMAIL_SENDER_FROM_NAME_SCHEDULE'),
+        'book_senderEmail' => env('EMAIL_SENDER_EMAIL_BOOKING'),
+        'book_senderName' => env('EMAIL_SENDER_NAME_BOOKING'),
+        'book_senderFromName' => env('EMAIL_SENDER_FROM_NAME_BOOKING'),
     ];
 };
