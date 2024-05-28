@@ -29,7 +29,7 @@ class ListingRequestController extends ActiveController
 
     protected function afterSave($model)
     {
-        print_r($model->status);
+
         if ($model->status == 'accepted' || $model->status == 'rejected') {
 
 
