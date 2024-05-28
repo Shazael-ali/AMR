@@ -103,7 +103,7 @@ const fields = createFields(
         { value: 'available', label: 'Available' },
         { value: 'reserved', label: 'Reserved' },
         { value: 'done', label: 'Done' },
-        { value: 'delete', label: 'Delete' }
+        { value: 'deleted', label: 'Delete' }
         ]
       },
 

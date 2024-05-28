@@ -1,7 +1,7 @@
 <p>Full Name:<?= $bookuser['name'] ?></p>
 <p>Email: <?= $bookuser['email'] ?></p>
 <p>phone: <?= $bookuser['phone'] ?></p>
-<h2 style='line-height:1.2;'>Message:</h2>
+<h3 style='line-height:1.2;'>Message:</h3>
 <p style='line-height:1.2;'>
     you have schedule an appointment to view this appartemnt <a href='<?= $propertyurl ?>'>Click here</a> <br> on :
     date <?= $data['day'] ?> <br>
