@@ -14,7 +14,12 @@ return function () {
         'class' => 'yii\symfonymailer\Mailer',
         'viewPath' => '@resources/mail',
         'useFileTransport' => envBool('MAILER_USE_FILE_TRANSPORT'),
+        'fileTransportPath' => '@runtime/mail',
+        'transport' => [
+            'dsn' => env('MAILER_USE_TRANSPORT'),
+        ],
     ];
+
     $config['db'] = [
         'class' => 'yii\db\Connection',
         'dsn' => 'mysql:host=' . env('DB_HOST') . ';dbname=' . env('DB_NAME'),
