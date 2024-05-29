@@ -82,7 +82,8 @@ class Pixxi extends Component
             echo Console::ansiFormat("Found a list of " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
 
             foreach ($list as $property) {
-                $id = $property['propertyId'];
+                //$id = $property['propertyId'];
+                $id = $property['id'];
                 $title = $property['title'];
                 $description = $property['description'];
                 $community = $property['community'];

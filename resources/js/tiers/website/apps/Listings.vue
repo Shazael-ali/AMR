@@ -792,7 +792,9 @@ newModel({ listingType: props.activeCategory.category_id })
                                 </a>
                                 <div class="agent">
                                     <div class="profile">
-                                        <img :src="listing.attrs.agentAvatar.url" alt="">
+                                        <img v-if="listing.attrs.agentAvatar.url.length > 0"
+                                            :src="listing.attrs.agentAvatar.url" alt="">
+
                                         <h5>{{ listing.attrs.agentName }}</h5>
                                     </div>
                                     <div class="contact-agent">
