@@ -80,7 +80,7 @@ class FormController extends Controller
 
             $messages->send();
 
-            echo 'Done';
+            return 'Done';
         } else {
             error('Error while saving the Request 123');
         }
@@ -131,7 +131,7 @@ class FormController extends Controller
                 ->setSubject($subjects);
 
             $messages->send();
-            echo 'Done';
+            return 'Done';
         } else {
             error('Error while saving the Request 321');
         }

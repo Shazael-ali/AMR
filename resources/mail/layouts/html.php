@@ -19,8 +19,10 @@ use yii\helpers\Html;
     <table border="0" cellspacing="0" cellpadding="0">
         <tr>
             <td>
-                <img src="https://amrdubai.com/uploads/images/2024/04/24/8461-2377-9246-8106-1713957734.svg" alt="">
+                <img src="https://amrdubai.com/images/amr_email_logo.png" alt="">
             </td>
+        </tr>
+
         <tr>
             <td>
                 <?php $this->beginBody() ?>
