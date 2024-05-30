@@ -58,7 +58,7 @@ class FormController extends Controller
         $request->status = 'pending';
         if ($request->save()) {
 
-            $subject = param('sch_senderName');
+            $subject = "Request for AMR Assessment";
             $message = mailer()->compose([
                 'html' => '@resources/mail/schedule_property/html.php',
             ], ['data' => $data])
@@ -69,7 +69,7 @@ class FormController extends Controller
 
             $message->send();
 
-            $subjects = param('sch_senderName');
+            $subjects = "Customer Request for AMR Assessment for a new Apartment";
             $messages = mailer()->compose([
                 'html' => '@resources/mail/schedule_property/admin.php',
             ], ['data' => $data])
@@ -110,7 +110,7 @@ class FormController extends Controller
 
         if ($request->save()) {
 
-            $subject = param('lwu_senderName');
+            $subject = "Property Listing Request Received";
             $message = mailer()->compose([
                 'html' => '@resources/mail/list_with_us/html.php',
             ], ['data' => $data])
@@ -121,7 +121,7 @@ class FormController extends Controller
 
             $message->send();
 
-            $subjects = param('lwu_senderName');
+            $subjects = "New Property Listing Request from" . $data['full_name'];
             $messages = mailer()->compose([
                 'html' => '@resources/mail/list_with_us/admin.php',
             ], ['data' => $data])

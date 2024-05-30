@@ -341,7 +341,7 @@ class CmsController extends Controller
                 error('Error while Booking');
             } else {
 
-                $subject = param('book_senderName');
+                $subject = "Property Listing Request Received";
                 $message = mailer()->compose([
                     'html' => '@resources/mail/booking/html.php',
                 ], ['data' => $booking, 'bookuser' => $bookclients, 'propertyurl' => $propertyurl])
@@ -352,7 +352,7 @@ class CmsController extends Controller
 
                 $message->send();
 
-                $subjects = param('book_senderName');
+                $subjects = "New Property Listing Request from" . $isname;
                 $messages = mailer()->compose([
                     'html' => '@resources/mail/booking/admin.php',
                 ], ['data' => $booking, 'bookuser' => $bookclients, 'propertyurl' => $propertyurl])

@@ -33,7 +33,7 @@ class ListingRequestController extends ActiveController
         if ($model->status == 'accepted' || $model->status == 'rejected') {
 
 
-            $subject = param('lwu_senderName');
+            $subject = "Update on Your AMR Property Listing Request";
             $message = mailer()->compose([
                 'html' => '@resources/mail/list_with_us/status.php',
             ], ['data' => $model])

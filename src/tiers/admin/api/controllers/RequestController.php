@@ -31,7 +31,8 @@ class RequestController extends ActiveController
     {
 
         if ($model->status == 'accepted' || $model->status == 'rejected') {
-            $subject = param('sch_senderName');
+
+            $subject = "Update on Your AMR Assessment Request";
             $message = mailer()->compose([
                 'html' => '@resources/mail/schedule_property/status.php',
             ], ['data' => $model])

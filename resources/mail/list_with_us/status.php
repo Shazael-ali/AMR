@@ -1,14 +1,18 @@
-<p style='line-height:1.2;'>
-    dear Mr/Mrs <?= $data['first_name'] . " " . $data['last_name']; ?>
-
-</p>
 <?php if ($data['status'] == 'accepted') { ?>
-    <p style='line-height:1.2;'> We inform you that your application to list your property with us has been accepted</p>
+    <p> Dear <?= $data['first_name'] . " " . $data['last_name']; ?>,</p>
+    <p>We are pleased to inform you that your request to list your property has been accepted.</p>
+    <p> Our team will be in touch with you soon to discuss the next steps.</p>
+    <p> Thank you for your patience and understanding. We look forward to working with you.</p>
+    <p> Best regards,</p>
 <?php } ?>
 <?php if ($data['status'] == 'rejected') { ?>
-    <p style='line-height:1.2;'> Unfortunately, we inform you that your request to list your property with us has been rejected</p>
+    <p> Dear <?= $data['first_name'] . " " . $data['last_name']; ?>,
+    <p> We regret to inform you that your request for list your property has been rejected. </p>
+    <p> Our team has reviewed your request and unfortunately, it does not meet our criteria.</p>
+
+    <p> If you have any questions or concerns, please don't hesitate to reach out to us.</p>
+    <p> Thank you for your understanding.</p>
+    <p> Best regards,</p>
+
+
 <?php } ?>
-your property is
-<p>Type: <?= $data['type']; ?></p>
-<p>Property Type: <?= $data['property_type']; ?></p>
-<p>Property Aaddress: <?= $data['property_address']; ?></p>

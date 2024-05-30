@@ -37,7 +37,15 @@ class BookingController extends ActiveController
             $isname = $bookclients['name'];
             $propertyurl = createUrl(['default/content', 'id' => $data->property_id]);
 
-            $subject = param('book_senderName');
+            if ($data->status == 'reserved') {
+                $subject = "Update to Your Booking - New Date and Time";
+            }
+
+            if ($data->status == 'deleted') {
+                $subject = "Cancellation of Your Booking";
+            }
+
+
             $message = mailer()->compose([
                 'html' => '@resources/mail/booking/status.php',
             ], ['data' => $data, 'isname' => $isname, 'propertyurl' => $propertyurl])

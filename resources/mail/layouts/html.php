@@ -16,9 +16,20 @@ use yii\helpers\Html;
 </head>
 
 <body>
-    <?php $this->beginBody() ?>
-    <?= $content ?>
-    <?php $this->endBody() ?>
+    <table border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td>
+                <img src="https://amrdubai.com/uploads/images/2024/04/24/8461-2377-9246-8106-1713957734.svg" alt="">
+            </td>
+        <tr>
+            <td>
+                <?php $this->beginBody() ?>
+                <?= $content ?>
+                <?php $this->endBody() ?>
+            </td>
+        </tr>
+    </table>
+
 </body>
 
 </html>
