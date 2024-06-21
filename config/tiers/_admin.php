@@ -9,6 +9,7 @@ return [
             ['mdiBookClockOutline', 'Bookings Schedule', Url::to(['/panel/bookings'], true), route() == "panel/bookings"],
             ['mdiFormatListGroupPlus', 'Listing Requests', Url::to(['/panel/listing-requests'], true), route() == "panel/listing-requests"],
             ['mdiCalendarSearch', 'Assessments Requests', Url::to(['/panel/requests'], true), route() == "panel/requests"],
+            ['mdiCalendarSearch', 'Type List', Url::to(['/panel/type-list'], true), route() == "panel/type-list"],
 
             [
                 'title' => ['mdiShapeOutline', 'CMS'],

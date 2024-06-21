@@ -105,7 +105,7 @@ export default defineConfig(async (args) => {
       jawdatPlugin({
         rootPath: __dirname,
         tier,
-        mode:directoryName,
+        mode: directoryName,
         env,
       }),
       vue({

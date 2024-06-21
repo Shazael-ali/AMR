@@ -6,7 +6,7 @@ import Swiper, { Navigation, Pagination } from 'swiper';
 import { api } from '@/lib/api';
 import { numberWithCommas } from '@/lib/helper/numbers';
 import { beds, baths, prices } from '@/lib/helper/property';
-import { areas, residentials, commertials } from '@/lib/vars';
+import { areas } from '@/lib/vars';
 import { metadata } from '@/lib/metadata';
 import { addToWishlist } from '@/lib/helper/property';
 import Button from '@/modules/bootstrap/components/Button.vue';
@@ -23,7 +23,9 @@ type Props = {
     countries: Item[],
     propertyTypes: Item[],
     listingTypes: Item[],
-    activeCategory: any
+    activeCategory: any,
+    residentials: any[],
+    commertials: any[]
 }
 const props = defineProps<Props>();
 
@@ -36,6 +38,8 @@ const btnElt = ref<any>(null)
 const numPage = ref<number>(1);
 const activeCategoryTitle = ref<string>(props.activeCategory.title)
 const [model, newModel, destroyModel] = createModel(ListingsFilter)
+const residentials = ref<any[]>(props.residentials)
+const commertials = ref<any[]>(props.commertials)
 
 interface Item {
     value: any;
@@ -184,18 +188,22 @@ const setFieldValue = (field: string, value: any) => {
         }
 
         if (field === 'propertyType') {
-            const newActivePropertyTypeRes = residentials.find((item) => item.value === value);
 
+            const newActivePropertyTypeRes = props.residentials.find((item) => item.label === value);
+            console.log(newActivePropertyTypeRes)
             if (newActivePropertyTypeRes) {
                 activePropertyType.value = newActivePropertyTypeRes;
+
             } else {
-                const newActivePropertyTypeComm = commertials.find((item) => item.value === value);
+                const newActivePropertyTypeComm = props.commertials.find((item) => item.value === value);
                 if (newActivePropertyTypeComm) {
                     activePropertyType.value = newActivePropertyTypeComm;
                 } else {
                     activePropertyType.value = 'Property Type'
                 }
             }
+
+
         }
 
         if (field === 'listingCountry') {
@@ -371,8 +379,8 @@ newModel({ listingType: props.activeCategory.category_id })
             <div v-if="props.propertyTypes.length > 0" class="filter property-type-split"
                 :class="{ 'active': activeDropDown == 'propertyTypeSplit' || activeDropDown == 'propertyTypeResidential' || activeDropDown == 'propertyTypeCommertial' }">
                 <div class="select" @click="setActive('propertyTypeSplit')">
-                    <template v-if="activePropertyType.label">
-                        <p>{{ activePropertyType.label }}</p>
+                    <template v-if="activePropertyType.value">
+                        <p>{{ activePropertyType.value }}</p>
                     </template>
                     <template v-else>
                         <p>{{ activePropertyType }}</p>
@@ -391,8 +399,8 @@ newModel({ listingType: props.activeCategory.category_id })
                                     :class="{ 'active': activeDropDown == 'propertyTypeResidential' }">
                                     <div v-for="(item, i) in residentials" :key="i" class="dropdown-item"
                                         :class="{ 'active': activePropertyType.value == item.value }"
-                                        @click="setFieldValue('propertyType', item.value)">
-                                        <span>{{ item.label }}</span>
+                                        @click="setFieldValue('propertyType', item.label)">
+                                        <span>{{ item.value }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -405,8 +413,8 @@ newModel({ listingType: props.activeCategory.category_id })
                                 <div class="dropdown" :class="{ 'active': activeDropDown == 'propertyTypeCommertial' }">
                                     <div v-for="(item, i) in commertials" :key="i" class="dropdown-item"
                                         :class="{ 'active': activePropertyType.value == item.value }"
-                                        @click="setFieldValue('propertyType', item.value)">
-                                        <span>{{ item.label }}</span>
+                                        @click="setFieldValue('propertyType', item.label)">
+                                        <span>{{ item.value }}</span>
                                     </div>>
                                 </div>
                             </div>
@@ -792,9 +800,7 @@ newModel({ listingType: props.activeCategory.category_id })
                                 </a>
                                 <div class="agent">
                                     <div class="profile">
-                                        <img v-if="listing.attrs.agentAvatar.url.length > 0"
-                                            :src="listing.attrs.agentAvatar.url" alt="">
-
+                                        <img :src="listing.attrs.agentAvatar.url" alt="">
                                         <h5>{{ listing.attrs.agentName }}</h5>
                                     </div>
                                     <div class="contact-agent">

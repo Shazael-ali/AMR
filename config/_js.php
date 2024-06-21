@@ -1,5 +1,6 @@
 <?php
 
+use app\enums\TypeList;
 use app\lib\core\Tier;
 use app\models\Setting;
 use yii\helpers\Url;
@@ -60,6 +61,7 @@ return function (Tier $tier) {
             'vapidKey' => env('FIREBASE_VAPID_KEY'),
         ],
         'recaptchaSiteKey' => env('RECAPTCHA_SITE_KEY'),
+        'typeList' => TypeList::cases(),
         ...$admin,
     ];
 };

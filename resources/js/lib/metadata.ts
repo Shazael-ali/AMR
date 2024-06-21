@@ -39,6 +39,10 @@ export type Language = {
   label: string;
 };
 
+export type TypeListItem = { name: string; value: string };
+
+export type TypeList = TypeListItem[];
+
 export type Metadata = {
   env?: string;
   id?: string;
@@ -61,6 +65,7 @@ export type Metadata = {
   balancesGroups?: string[][];
   currenciesSort?: string[];
   recaptchaSiteKey?: string;
+  typeList?: TypeList;
 };
 
 function decodeData(): any {

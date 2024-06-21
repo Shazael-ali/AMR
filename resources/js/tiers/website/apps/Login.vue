@@ -12,5 +12,6 @@ import { metadata } from "@/lib/metadata";
     <p class="signup">Don't have an account yet? <b><a :href="metadata()?.url?.base.absolute + '/signup'">Sign up
           now</a></b></p>
 
+
   </div>
 </template>

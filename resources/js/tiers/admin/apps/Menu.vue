@@ -18,9 +18,9 @@ const subHasActive = (items): boolean => {
   <ul class="menu">
     <template v-for="(item, i) in list" :key="i">
       <li :class="{
-        'has-sub-menu': !Array.isArray(item),
-        active: Array.isArray(item) ? item[3] : subHasActive(item.items),
-      }">
+      'has-sub-menu': !Array.isArray(item),
+      active: Array.isArray(item) ? item[3] : subHasActive(item.items),
+    }">
         <template v-if="Array.isArray(item)">
           <a :href="item[2]">
             <Icon :path="icons[item[0]]" />

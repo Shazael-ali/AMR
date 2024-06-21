@@ -1,5 +1,6 @@
 .route-default-login,
 .route-default-signup,
+.route-default-forgot-password,
 .route-default-list-with-us {
     .amr-registration {
         position: relative;
@@ -24,6 +25,7 @@
             opacity: .2;
         }
 
+        #ForgotPassword,
         #Signup,
         #Login,
         #ListForm {
@@ -37,6 +39,7 @@
             background-color: $gray;
             border-radius: 15px;
 
+            .client-forgot-password-box,
             .client-signup-box,
             .client-login-box,
             .list-property-box {
@@ -426,6 +429,18 @@
                         font-weight: 700;
                     }
                 }
+
+                .forgot-password {
+                    font-size: 1.6rem;
+                    color: $light-black;
+                    font-weight: 400;
+                    margin-top: 2.4rem;
+
+                    b {
+                        font-weight: 700;
+                    }
+                }
+
             }
 
             @include lg() {

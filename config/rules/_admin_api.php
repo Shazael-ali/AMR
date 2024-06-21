@@ -28,6 +28,12 @@ return [
     'PUT listing-requests/<id:\d+>' => '/listing-request/update',
     'DELETE listing-requests/<id:\d+>' => '/listing-request/delete',
 
+    // Type List Requests
+    'GET type-list' => '/type-list/index',
+    'POST type-list' => '/type-list/create',
+    'PUT type-list/<id:\d+>' => '/type-list/update',
+    'DELETE type-list/<id:\d+>' => '/type-list/delete',
+
     // category
     'GET categories' => '/category/index',
     'POST categories' => '/category/create',

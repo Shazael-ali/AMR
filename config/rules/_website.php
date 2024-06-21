@@ -5,6 +5,7 @@ return [
     'Login' => '/default/login',
     'Logout' => '/default/logout',
     'signup' => '/default/signup',
+    'forgotpassword' => '/default/forgot-password',
     'list-with-us' => '/default/list-with-us',
     'profile' => '/default/profile',
     'latest-insights' => '/default/blogs',

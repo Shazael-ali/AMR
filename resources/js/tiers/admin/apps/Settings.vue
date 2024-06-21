@@ -81,10 +81,7 @@ onMounted(() => {
       <div class="col-md-3">
         <ListGroup type="actions">
           <template v-for="category in setting" :key="category.name">
-            <ListGroupItem
-              :active="selected === category.name"
-              @click="select(category)"
-            >
+            <ListGroupItem :active="selected === category.name" @click="select(category)">
               {{ category.label }}
             </ListGroupItem>
           </template>
@@ -92,16 +89,8 @@ onMounted(() => {
       </div>
       <div v-if="category" class="col-md-9">
         <div class="display-6 mb-3">{{ category.label }}</div>
-        <template
-          v-for="item in category.items"
-          :key="`${category.name}-${item.name}`"
-        >
-          <SettingField
-            v-if="!Object.is(list, null)"
-            :item="item"
-            :category="category"
-            :value="list[`${item.key}`]"
-          />
+        <template v-for="item in category.items" :key="`${category.name}-${item.name}`">
+          <SettingField v-if="!Object.is(list, null)" :item="item" :category="category" :value="list[`${item.key}`]" />
         </template>
       </div>
     </div>

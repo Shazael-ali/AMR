@@ -11,6 +11,7 @@ use app\models\CategoryLocal;
 use app\models\Content;
 use app\models\ContentCategory;
 use app\models\Setting;
+use app\models\TypeList;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
@@ -164,9 +165,9 @@ class DefaultController extends Controller
         $dependency = createObject([
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT MAX(updated_at) FROM content 
-              INNER JOIN content_category ON content_category.content_id = content.id
-              WHERE content.type = "listings" 
-              AND content_category.category_id = :listingsType',
+            INNER JOIN content_category ON content_category.content_id = content.id
+            WHERE content.type = "listings" 
+            AND content_category.category_id = :listingsType',
             'params' => [':listingsType' => $listingsType->category_id],
         ]);
 
@@ -221,6 +222,8 @@ class DefaultController extends Controller
             ];
         }, Category::findOne($listingTypesRef->value)->children);
 
+        $residentials = TypeList::find()->where(['type' => 'residentials', 'status' => 'accepted'])->all();
+        $commertials = TypeList::find()->where(['type' => 'commercials', 'status' => 'accepted'])->all();
 
 
         return $this->render("listings.twig", [
@@ -230,7 +233,9 @@ class DefaultController extends Controller
             'countries' => $countries,
             'propertyTypes' => $propertyTypes,
             'listingTypes' => $listingTypes,
-            'activeCategory' => $listingsType
+            'activeCategory' => $listingsType,
+            'residentials' => $residentials,
+            'commertials' => $commertials
         ]);
     }
 
@@ -241,7 +246,7 @@ class DefaultController extends Controller
 
         $dependency = new \yii\caching\DbDependency([
             'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
-             WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
+            WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
             'params' => [':offplan' => $offplan->id],
         ]);
 
@@ -361,5 +366,10 @@ class DefaultController extends Controller
     public function actionCategories(string $type)
     {
         return $this->render("categories.twig", ['type' => $type]);
+    }
+
+    public function actionForgotPassword()
+    {
+        return $this->render("forgot-password.twig");
     }
 }

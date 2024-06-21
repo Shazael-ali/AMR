@@ -20,6 +20,13 @@ class PanelController extends SController
     {
         return $this->render('listing-requests.twig');
     }
+
+    public function actionTypeList()
+    {
+        return $this->render('type-list.twig');
+    }
+
+
     public function actionRequests()
     {
         return $this->render('requests.twig');

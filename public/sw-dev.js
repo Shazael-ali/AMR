@@ -87,6 +87,9 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
     "url": "images/about.png",
     "revision": "e5b48c747d637d410f3af987fc7e9444"
   }, {
+    "url": "images/amr_email_logo.png",
+    "revision": "f76e2f58a0d68da4ae9791e914847197"
+  }, {
     "url": "images/app1.jpg",
     "revision": "b943eb8ce18d54c339550d7c86cb43a8"
   }, {

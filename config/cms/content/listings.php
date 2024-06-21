@@ -1,6 +1,8 @@
 <?php
 
+use app\enums\ContentStatus;
 use app\lib\cms\ContentType;
+use app\models\TypeList;
 
 $content = new ContentType();
 
@@ -14,6 +16,15 @@ $content->col3()->field('listingType')->label('Listing Type')->type('string');
 $content->col3()->field('bedRooms')->label('Bed Rooms')->type('string');
 
 $content->col1()->field('propertyType')->label('Property Type')->type('string');
+$content->col1()->field('propertyType')->label('propertyType')->type('select')->prop("options", fn () => array_map(function ($propertyType) {
+    return [
+        'value' => $propertyType->label,
+        'label' => $propertyType->value,
+    ];
+}, TypeList::find()->where(['in', 'type', 'commercials,residentials'])->where(['status' => 'accepted'])->all()));
+
+
+
 $content->col2()->field('completionStatus')->label('Completion Status (SELL)')->type('string');
 $content->col3()->field('rentExpiry')->label('Rent Expiry (SELL)')->type('string');
 
