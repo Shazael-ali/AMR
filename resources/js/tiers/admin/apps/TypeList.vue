@@ -2,7 +2,7 @@
 import { api } from "@/lib/api";
 import Crud from "@/modules/crud/components/Crud.vue";
 import { createFields, fetch } from "@/modules/crud/lib/crud";
-import { nextTick, ref, shallowRef } from "vue";
+import {  ref } from "vue";
 import { FieldType } from "@/modules/crud/lib/crud";
 import { successToast } from '@/modules/bootstrap/lib/toast';
 import { RequiredRule } from "@/modules/form/rules/required";
@@ -23,6 +23,7 @@ import HiddenInput from "@/modules/form/components/HiddenInput.vue";
 import Label from "@/modules/form/components/base/Label.vue";
 import Modal from "@/modules/bootstrap/components/Modal.vue";
 import Form from "@apps/website/bootstrap/Form";
+
 
 
 
@@ -173,8 +174,7 @@ const select = (item: TypeListItem) => {
                 <template v-for="item in (metadata()?.typeList as Array<TypeListItem>)" :key="item.value">
                     
                     <Button @click="select(item)"
-                        :color="selectedType?.value === item.value ? 'primary' : 'secondary'">{{
-        item.name }}</Button>
+                        :color="selectedType?.value === item.value ? 'primary' : 'secondary'">{{item.name }}</Button>
         
                 </template>
                 

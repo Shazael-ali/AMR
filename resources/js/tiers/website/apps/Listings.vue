@@ -415,7 +415,7 @@ newModel({ listingType: props.activeCategory.category_id })
                                         :class="{ 'active': activePropertyType.value == item.value }"
                                         @click="setFieldValue('propertyType', item.label)">
                                         <span>{{ item.value }}</span>
-                                    </div>>
+                                    </div>
                                 </div>
                             </div>
                         </div>
