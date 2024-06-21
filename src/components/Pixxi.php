@@ -10,6 +10,7 @@ use app\models\Content;
 use app\models\ContentCategory;
 use app\models\ContentLocal;
 use app\models\Pixxicrm;
+use app\models\TypeList;
 use DateTime;
 use yii\helpers\Console;
 use yii\helpers\Json;
@@ -17,6 +18,7 @@ use yii\base\Component;
 
 class Pixxi extends Component
 {
+
     static $offplan_values = ['OFF_PLAN_PRIMARY', 'OFF_PLAN', 'OFF_PLAN_SECONDARY'];
     static $residential_values = [
         'APARTMENT', 'VILLA',
@@ -48,8 +50,20 @@ class Pixxi extends Component
     //     }
     // }
 
+    public static function typelist($type)
+    {
+        $res = TypeList::find()->select('label')->where(['type' => $type])->all();
+        $types = array_map(function ($res) {
+            return $res->label;
+        }, $res);
+
+        return $types;
+    }
+
     public static function syncPixxicrm()
     {
+
+
         // Fetch Data
         $response = Api::post('https://pixxicrm.ae/api/sync/pixxi/AMR', [
             "dateStart" => "2000-01-01 00:00:00",
@@ -453,10 +467,17 @@ class Pixxi extends Component
                 Pixxi::linkContent($content, $offplanCategory);
         }
 
+
         // Link to commertial or residential categories
-        if (in_array($propertyType, Pixxi::$residential_values)) {
+        // if (in_array($propertyType, Pixxi::$residential_values)) {
+        //     Pixxi::linkContent($content, $residentialCategory);
+        // } elseif (in_array($propertyType, Pixxi::$commertial_values)) {
+        //     Pixxi::linkContent($content, $commercialCategory);
+        // }
+
+        if (in_array($propertyType, pixxi::typelist('residentials'))) {
             Pixxi::linkContent($content, $residentialCategory);
-        } elseif (in_array($propertyType, Pixxi::$commertial_values)) {
+        } elseif (in_array($propertyType, pixxi::typelist('commercials'))) {
             Pixxi::linkContent($content, $commercialCategory);
         }
     }
