@@ -65,11 +65,20 @@ class Pixxi extends Component
 
 
         // Fetch Data
-        $response = Api::post('https://pixxicrm.ae/api/sync/pixxi/AMR', [
+        // $response = Api::post('https://pixxicrm.ae/api/sync/pixxi/AMR', [
+        //     "dateStart" => "2000-01-01 00:00:00",
+        //     "dateEnd" => "2030-01-01 23:59:59",
+        //     "status" => "ACTIVE"
+        // ]);
+
+        $response = Api::post('https://dataapi.pixxicrm.ae/pixxiapi/v1/properties/AMR/', [
             "dateStart" => "2000-01-01 00:00:00",
             "dateEnd" => "2030-01-01 23:59:59",
-            "status" => "ACTIVE"
+            "status" => "ACTIVE",
+            "size" => 10000
         ]);
+
+
 
         echo Console::ansiFormat("Request Results:", [Console::FG_YELLOW]) . "\n";
 
@@ -96,8 +105,8 @@ class Pixxi extends Component
             echo Console::ansiFormat("Found a list of " . $totalListings . ' Listings', [Console::FG_PURPLE]) . "\n";
 
             foreach ($list as $property) {
-                //$id = $property['propertyId'];
-                $id = $property['id'];
+                $id = $property['propertyId'];
+                //$id = $property['id'];
                 $title = $property['title'];
                 $description = $property['description'];
                 $community = $property['community'];
