@@ -43,12 +43,12 @@
 		"yiisoft/yii2": "~2.0.48",
 		"yiisoft/yii2-symfonymailer": "~3.0.0",
 		"yiisoft/yii2-queue": "2.3.4",
+		"twig/twig": "v3.7.1",
 		"yiisoft/yii2-twig": "^2.4.1",
 		"yiisoft/yii2-httpclient": "~2.0.0",
-		"twig/twig": "3.8.0",
 		"twig/intl-extra": "^2.4.1",
 		"hisorange/browser-detect": "dev-stable",
-		"nesbot/carbon": "3.x-dev",
+		"nesbot/carbon": "2.71.0",
 		"codemix/yii2-localeurls": "dev-master"
 	},
 	"require-dev": {

@@ -15,6 +15,7 @@ use DateTime;
 use yii\helpers\Console;
 use yii\helpers\Json;
 use yii\base\Component;
+use yii\httpclient\Client;
 
 class Pixxi extends Component
 {
@@ -62,21 +63,32 @@ class Pixxi extends Component
 
     public static function syncPixxicrm()
     {
-
+        $headers = [
+            'content-type' => 'application/json',
+            "X-PIXXI-TOKEN" => "jp68X9QuZBi5y-VFa1zU9PRs4ifajQwH"
+        ];
 
         // Fetch Data
-        // $response = Api::post('https://pixxicrm.ae/api/sync/pixxi/AMR', [
+        $response = Api::post(
+            'https://dataapi.pixxicrm.ae/pixxiapi/v1/properties/AMR/',
+            $headers,
+
+            [
+                "dateStart" => "2000-01-01 00:00:00",
+                "dateEnd" => "2030-01-01 23:59:59",
+                "status" => "ACTIVE",
+                "size" => 10000
+            ]
+        );
+        // $headers = [
+        //     'X-PIXXI-TOKEN: jp68X9QuZBi5y-VFa1zU9PRs4ifajQwH'
+        // ];
+        // $response = Api::post('https://dataapi.pixxicrm.ae/pixxiapi/v1/properties/AMR/', ['X-PIXXI-TOKEN: jp68X9QuZBi5y-VFa1zU9PRs4ifajQwH'], [
         //     "dateStart" => "2000-01-01 00:00:00",
         //     "dateEnd" => "2030-01-01 23:59:59",
-        //     "status" => "ACTIVE"
+        //     "status" => "ACTIVE",
+        //     "size" => 10000
         // ]);
-
-        $response = Api::post('https://dataapi.pixxicrm.ae/pixxiapi/v1/properties/AMR/', [
-            "dateStart" => "2000-01-01 00:00:00",
-            "dateEnd" => "2030-01-01 23:59:59",
-            "status" => "ACTIVE",
-            "size" => 10000
-        ]);
 
 
 

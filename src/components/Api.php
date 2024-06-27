@@ -7,7 +7,7 @@ use yii\base\Component;
 
 class Api extends Component
 {
-    public static function post(string $url, array $data = [])
+    public static function post(string $url, array $header, array $data = [])
     {
         $client = new Client();
         return $client->createRequest()
@@ -15,7 +15,7 @@ class Api extends Component
             ->setFormat(Client::FORMAT_JSON)
             ->setUrl($url)
             ->setData($data)
-            ->addHeaders(['content-type' => 'application/json'])
+            ->addHeaders($header)
             ->send();
     }
 }
