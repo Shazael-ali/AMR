@@ -78,7 +78,7 @@ newModel()
           </div>
         </div>
 
-        <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Signup</Button>
+        <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Save</Button>
       </form>
     </div>
   </div>
