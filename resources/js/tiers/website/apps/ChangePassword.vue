@@ -24,7 +24,6 @@ type Props = {
 }
 const props = defineProps<Props>();
 const token = ref<any[]>(props.token)
-console.log(token.value);
 
 const changepassword = () => {
   model.value?.validate()?.then((valid: boolean) => {

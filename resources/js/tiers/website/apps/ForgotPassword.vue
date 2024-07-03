@@ -39,7 +39,6 @@ const forgotpassword = () => {
           }, 3000);
         }
 
-        console.log(response)
         buttonElt.value.stop()
         //  window.location.replace(metadata()?.url?.base.absolute + '/Login')
       });
