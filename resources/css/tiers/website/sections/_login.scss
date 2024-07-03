@@ -1,6 +1,8 @@
 .route-default-login,
 .route-default-signup,
 .route-default-forgot-password,
+.route-default-change-password,
+.route-default-email-forgotten,
 .route-default-list-with-us {
     .amr-registration {
         position: relative;
@@ -25,7 +27,9 @@
             opacity: .2;
         }
 
+        #changepassword,
         #ForgotPassword,
+        #ChangePassword,
         #Signup,
         #Login,
         #ListForm {
@@ -40,6 +44,8 @@
             border-radius: 15px;
 
             .client-forgot-password-box,
+            .client-change-password-box,
+            .client-email-forgotten-box,
             .client-signup-box,
             .client-login-box,
             .list-property-box {
@@ -440,6 +446,29 @@
                         font-weight: 700;
                     }
                 }
+
+                .change-password {
+                    font-size: 1.6rem;
+                    color: $light-black;
+                    font-weight: 400;
+                    margin-top: 2.4rem;
+
+                    b {
+                        font-weight: 700;
+                    }
+                }
+
+                .email-forgotten {
+                    font-size: 1.6rem;
+                    color: $light-black;
+                    font-weight: 400;
+                    margin-top: 2.4rem;
+
+                    b {
+                        font-weight: 700;
+                    }
+                }
+
 
             }
 

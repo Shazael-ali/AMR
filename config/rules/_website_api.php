@@ -38,4 +38,11 @@ return [
     //wishlist
     'POST add-to-wishlist/' => '/wishlist/add-to-wishlist',
 
+    //Forgot Password
+    'POST sendforgotemail/' => '/default/send-forgot-email',
+    'GET emailforgotten/' => '/default/email-forgotten',
+    'GET changepassword/' => '/default/change-password',
+    'POST setnewpassword/' => '/default/set-new-password',
+
+
 ];

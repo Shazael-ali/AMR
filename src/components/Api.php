@@ -7,7 +7,7 @@ use yii\base\Component;
 
 class Api extends Component
 {
-    public static function post(string $url, array $header, array $data = [])
+    public static function post(string $url, array $header = [], array $data = [])
     {
         $client = new Client();
         return $client->createRequest()

@@ -5,11 +5,12 @@ import { ToastColor } from "../types";
 const createToast = async (
   title: string,
   message?: string,
+
   color: null | ToastColor = null
 ) => {
   const toast = await ToastController(
     {
-      position: "bottom-end",
+      position: "center",
       color,
       title,
       autohide: true,

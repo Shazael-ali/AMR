@@ -372,4 +372,10 @@ class DefaultController extends Controller
     {
         return $this->render("forgot-password.twig");
     }
+
+    public function actionChangePassword()
+    {
+        $token = Yii::$app->request->get('token');
+        return $this->render("change-password.twig", ['token' => $token]);
+    }
 }

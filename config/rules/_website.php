@@ -19,6 +19,8 @@ return [
     'property-management' => '/default/property-management',
     'mortage-calculator' => '/default/mortage-calculator',
     'compare/<idFirst:\d+>/<idSecond:\d+>' => '/default/compare',
+    'emailforgotten/' => '/default/email-forgotten',
+    'changepassword/' => '/default/change-password',
     // [
     //     "route" => "/default/content",
     //     "pattern" => "About",
