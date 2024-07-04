@@ -72,7 +72,7 @@ export const buildFilter = (keyword, fields: Fields) => {
             field.type === FieldType.String ||
             field.type === FieldType.Enum
           ) {
-            obj[field.name] = { like: encodeURIComponent(keyword) };
+            obj[field.name] = { like: keyword };
           }
           if (Object.keys(obj).length > 0) {
             filter.push(obj);

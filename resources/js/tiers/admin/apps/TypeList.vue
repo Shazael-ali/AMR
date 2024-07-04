@@ -175,7 +175,6 @@ const select = (item: TypeListItem) => {
                     
                     <Button @click="select(item)"
                         :color="selectedType?.value === item.value ? 'primary' : 'secondary'">{{item.name }}</Button>
-        
                 </template>
                 
             </ButtonGroup>

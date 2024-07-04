@@ -63,7 +63,8 @@ class DefaultController extends Controller
     {
 
         if (isAuth()) {
-            return $this->redirect(['/default/index']);
+            return $this->redirect(Yii::$app->user->returnUrl ?: Yii::$app->homeUrl);
+            //    return $this->redirect(['/default/index']);
         }
 
         if (isPost()) {
@@ -74,6 +75,7 @@ class DefaultController extends Controller
             flash("error", "Login Failed!");
             return $this->redirect(['/default/login']);
         }
+        Yii::$app->user->setReturnUrl(Yii::$app->request->referrer);
         return $this->render('login.twig');
     }
 
