@@ -63,7 +63,13 @@ class DefaultController extends Controller
     {
 
         if (isAuth()) {
-            return $this->redirect(Yii::$app->user->returnUrl ?: Yii::$app->homeUrl);
+
+            if (strpos(Yii::$app->user->returnUrl, 'changepassword') !== false) {
+                return $this->redirect(['/default/index']);
+            } else {
+                return $this->redirect(Yii::$app->user->returnUrl ?: Yii::$app->homeUrl);
+            }
+
             //    return $this->redirect(['/default/index']);
         }
 
@@ -377,6 +383,7 @@ class DefaultController extends Controller
 
     public function actionChangePassword()
     {
+
         $token = Yii::$app->request->get('token');
         return $this->render("change-password.twig", ['token' => $token]);
     }

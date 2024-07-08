@@ -15,6 +15,7 @@ use app\lib\Jwt;
 use app\models\Notification;
 use app\models\Seo;
 use app\models\Session;
+use app\models\TypeList;
 use app\models\User;
 use app\models\Wishlist;
 use app\models\WishlistItem;
@@ -799,4 +800,17 @@ function getWishlistItems(int $client_id)
         $items[] = $item->content_id;
     }
     return $items;
+}
+
+function getPropertyType($label)
+{
+    $res = TypeList::find()->select('value')->where(['like', 'label', $label])->andWhere(['like', 'status', 'accepted'])->one();
+    if ($res) {
+        $types = $res['value'];
+    } else {
+        $types = '';
+    }
+
+
+    return $types;
 }
