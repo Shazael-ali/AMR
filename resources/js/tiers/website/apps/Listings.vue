@@ -773,7 +773,13 @@ newModel({ listingType: props.activeCategory.category_id })
                                         </div>
                                     </div>
                                     <div class="rooms">
-                                        <p class="area">{{ numberWithCommas(listing.attrs.size) }} sq.ft</p>
+                                        <p class="area" v-if="numberWithCommas(listing.attrs.size) !== ''">
+                                            {{ numberWithCommas(listing.attrs.size) }}
+                                            sq.ft</p>
+                                        <p class="area" v-else-if="numberWithCommas(listing.attrs.plotsize) !== ''">
+                                            {{ numberWithCommas(listing.attrs.plotsize) }} sq.ft</p>
+
+                                        <p v-else>N/P</p>
                                         <p class="bedrooms">{{ listing.attrs.bedRooms }}</p>
                                         <p class="bathrooms">{{ listing.attrs.bathrooms }}</p>
                                     </div>

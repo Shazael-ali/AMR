@@ -142,8 +142,16 @@
 							</div>
 							<div class="col-6" data-aos="fade-up">
 								<span>Area</span>
-								<p>{{model.attrs.size}}
-									sqft</p>
+								<p >
+								{% if ((model.attrs.size))!= '' %}
+                                    {{ (model.attrs.size) }} sqft
+								{% elseif  ((model.attrs.size))!= '' %}
+                            		{{ (model.attrs.plotsize) }} sqft
+								{% else %}
+                                N/A
+							    {% endif %}
+							    
+							</p>
 							</div>
 							<div class="col-6" data-aos="fade-up">
 								<span>Parking(s):</span>

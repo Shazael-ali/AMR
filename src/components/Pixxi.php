@@ -127,6 +127,7 @@ class Pixxi extends Component
                 $listingType = $property['listingType'];
                 $price = $property['price'];
                 $size = $property['size'];
+                $plotsize = $property['plotSize'];
                 $photos = $property['photos']; //array
                 $amenities = $property['amenities']; //array
                 $bedRooms = $property['bedRooms'];
@@ -153,6 +154,7 @@ class Pixxi extends Component
                         'region' => $region,
                         'price'  => $price,
                         'size' => $size,
+                        'plotsize' => $plotsize,
                         'bedRooms' => $bedRooms,
                         'propertyType' => implode(',', $propertyType),
                         'agentName' => $agent['name'],
@@ -287,6 +289,7 @@ class Pixxi extends Component
                     $attrs['region'] = $region;
                     $attrs['price'] = $price;
                     $attrs['size'] = $size;
+                    $attrs['plotsize'] = $plotsize;
                     $attrs['bedRooms'] = $bedRooms;
                     $attrs['propertyType'] = implode(',', $propertyType);
                     $attrs['agentName'] = $agent['name'];

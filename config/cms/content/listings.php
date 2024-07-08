@@ -10,6 +10,8 @@ $content->linked();
 
 $content->col1()->field('price')->label('Price (AED)')->type('string');
 $content->col2()->field('size')->label('Size (sqft)')->type('string');
+$content->col2()->field('plotsize')->label('Plot Size (sqft)')->type('string');
+
 $content->col3()->field('community')->label('Community')->type('string');
 $content->col3()->field('region')->label('Region')->type('string');
 $content->col3()->field('listingType')->label('Listing Type')->type('string');
