@@ -116,6 +116,9 @@ const loadMore = () => {
     numPage.value += 1
     btnElt.value.start()
     refresh(true)
+    setTimeout(function () {
+        initSwipers()
+    }, 2000);
 }
 
 const initSwipers = () => {
