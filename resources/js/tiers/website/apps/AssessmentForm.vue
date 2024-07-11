@@ -4,8 +4,8 @@ import StringInput from '@/modules/form/components/StringInput.vue';
 import Button from '@/modules/bootstrap/components/Button.vue';
 import { AssessmentForm } from '@/forms/assessment-form';
 import { api } from '@/lib/api';
-import { ref } from 'vue';
-import { successToast } from '@/modules/bootstrap/lib/toast';
+import { nextTick, ref } from 'vue';
+import { dangerToast, successToast } from '@/modules/bootstrap/lib/toast';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 
 const [model, newModel, destroyModel] = createModel(AssessmentForm)
@@ -26,14 +26,23 @@ const activeDropDown = ref<any>(null)
 const activeType = ref<any>(types[0].label)
 
 const send = () => {
-
-    const data: any = model.value?.data
-    buttonElt.value.start()
-    api().track().post("/list-property", { 'data': data }).then((response: any) => {
-        successToast(
-            `Your form has submitted successfuly`
-        );
-        buttonElt.value.stop()
+    model.value?.validate()?.then((valid: boolean) => {
+        if (valid) {
+            const data: any = model.value?.data
+            buttonElt.value.start()
+            api().track().post("/list-property", { 'data': data }).then((response: any) => {
+                successToast(
+                    `Your form has submitted successfuly`
+                );
+                destroyModel()
+                nextTick(() => {
+                    newModel()
+                })
+                //  buttonElt.value.stop()
+            });
+        } else {
+            dangerToast('Missing Required Parameter');
+        }
     });
 }
 

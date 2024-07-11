@@ -5,7 +5,7 @@ import TextInput from '@/modules/form/components/TextInput.vue';
 import Button from '@/modules/bootstrap/components/Button.vue';
 import { ContactForm } from '@/forms/contact-form';
 import { api } from '@/lib/api';
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import { successToast } from '@/modules/bootstrap/lib/toast';
 
 const [model, newModel, destroyModel] = createModel(ContactForm)
@@ -19,7 +19,11 @@ const send = () => {
         successToast(
             `Your form has submitted successfuly`
         );
-        buttonElt.value.stop()
+        destroyModel()
+        nextTick(() => {
+            newModel()
+        })
+        //  buttonElt.value.stop()
     });
 }
 

@@ -63,8 +63,12 @@ class DefaultController extends Controller
     {
 
         if (isAuth()) {
-
-            if (strpos(Yii::$app->user->returnUrl, 'changepassword') !== false) {
+            $urlstr = Yii::$app->user->returnUrl;
+            if (strpos($urlstr, 'changepassword') !== false) {
+                return $this->redirect(['/default/index']);
+            } else if (strpos($urlstr, 'signup') !== false) {
+                return $this->redirect(['/default/index']);
+            } else if (strpos($urlstr, 'Login') !== false) {
                 return $this->redirect(['/default/index']);
             } else {
                 return $this->redirect(Yii::$app->user->returnUrl ?: Yii::$app->homeUrl);

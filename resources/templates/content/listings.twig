@@ -237,7 +237,9 @@
 </section>
 <section class="map">
 	<div class="container">
-		<iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/view?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&center={{model.attrs.location}}&zoom=18"></iframe>
+	{% if (model.attrs.community!='')%}
+		<iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&q={{model.attrs.community}} {{model.attrs.region}}&maptype=satellite&zoom=18"></iframe>
+	{% endif %}
 		{% if model.attrs.nearbyLocations|length > 0 %}
 			<div class="nearby-locations">
 				{% for location in model.attrs.nearbyLocations %}

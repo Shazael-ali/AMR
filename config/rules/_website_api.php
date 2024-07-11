@@ -30,6 +30,7 @@ return [
     'POST career-form/' => '/form/career',
     'POST list-property/' => '/form/list-property',
     'POST list-with-us/' => '/form/list-with-us',
+    'POST subscribe/' => '/form/subscribe',
 
     // media
     'POST media/image' => '/media/upload-image',

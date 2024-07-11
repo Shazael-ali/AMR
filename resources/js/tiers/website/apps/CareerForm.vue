@@ -6,10 +6,11 @@ import Button from '@/modules/bootstrap/components/Button.vue';
 import { CareerForm } from '@/forms/career-form';
 import { api } from '@/lib/api';
 import { ref } from 'vue';
-import { successToast } from '@/modules/bootstrap/lib/toast';
+import { dangerToast, successToast } from '@/modules/bootstrap/lib/toast';
 import TextInput from '@/modules/form/components/TextInput.vue';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 import FileInput from '@/modules/upload/components/form/FileInput.vue';
+import { metadata } from '@/lib/metadata';
 
 const [model, newModel, destroyModel] = createModel(CareerForm)
 
@@ -35,14 +36,23 @@ const activeLanguage = ref<any>(languages[0].label)
 
 
 const send = () => {
+    model.value?.validate()?.then((valid: boolean) => {
+        if (valid) {
+            const data: any = model.value?.data
+            buttonElt.value.start()
+            api().track().post("/career-form", { 'data': data }).then((response: any) => {
+                successToast(
+                    `Your application has submitted successfuly`
+                );
+                buttonElt.value.stop()
+                setTimeout(function () {
+                    window.location.replace(metadata()?.url?.base.absolute + '/careers') // Replace with your desired URL
+                }, 3000);
+            });
 
-    const data: any = model.value?.data
-    buttonElt.value.start()
-    api().track().post("/career-form", { 'data': data }).then((response: any) => {
-        successToast(
-            `Your application has submitted successfuly`
-        );
-        buttonElt.value.stop()
+        } else {
+            dangerToast('Missing Required Parameter');
+        }
     });
 }
 
@@ -78,7 +88,8 @@ newModel()
                             </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
+                            <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'">
+                            </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
                             <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'"

@@ -28,11 +28,30 @@ return [
     'PUT listing-requests/<id:\d+>' => '/listing-request/update',
     'DELETE listing-requests/<id:\d+>' => '/listing-request/delete',
 
+    // Lisiting Requests
+    'GET subscriber' => '/subscriber/index',
+    'PUT subscriber/<id:\d+>' => '/subscriber/update',
+    'DELETE subscriber/<id:\d+>' => '/subscriber/delete',
+
+
     // Type List Requests
     'GET type-list' => '/type-list/index',
     'POST type-list' => '/type-list/create',
     'PUT type-list/<id:\d+>' => '/type-list/update',
     'DELETE type-list/<id:\d+>' => '/type-list/delete',
+
+
+    // Newsletter
+    'GET newsletter' => '/newsletter/index',
+    'POST newsletter' => '/newsletter/create',
+    'PUT newsletter/<id:\d+>' => '/newsletter/update',
+    'POST updatenewsletter' => '/newsletter/update-newsletter',
+    'POST addnewsletter' => '/newsletter/add-newsletter',
+    'DELETE newsletter/<id:\d+>' => '/newsletter/delete',
+    'POST sendnewsletter' => '/newsletter/send-newsletter',
+
+    // EmailSent
+    'GET emailsent' => '/email-sent/index',
 
     // category
     'GET categories' => '/category/index',

@@ -294,7 +294,7 @@ fetchCategories();
     ('/contents',
       'local,locals,categories',
       { filter: { type: { like: realType }, ...(selectedCategory === 'all' ? {} : { cid: selectedCategory }) } })
-  ">
+    ">
     <template #before-search>
       <select class="select-category" v-model="selectedCategory" @change="refresh()">
         <option value="all">All</option>
@@ -308,20 +308,21 @@ fetchCategories();
         <template v-if="type == 'listings'">
           <Button color="primary" @click="syncListings">
             <Icon :path="mdiAutorenew" color="info" />{{
-              `${translate("Sync")}`
-            }}
+    `${translate("Sync")}`
+  }}
           </Button>
         </template>
         <FriendlyUrlModal :target="`content:${realType}`" :name="type" route="/default/contents"
-          :params="{ type: realType }"></FriendlyUrlModal>
+          :params="{ type: realType }">
+        </FriendlyUrlModal>
         <SeoModal :target="`contents:${realType}-`" :title="type" color="primary"></SeoModal>
         <Button color="primary" @click="openCategories">
           <Icon :path="mdiFileTree" color="info" />{{ translate("Categories") }}
         </Button>
         <Button color="primary" @click="add">
           <Icon :path="mdiPlusThick" color="info" />{{
-            `${translate("Add New")} ${title}`
-          }}
+    `${translate("Add New")} ${title}`
+  }}
         </Button>
       </template>
     </template>
@@ -361,26 +362,26 @@ fetchCategories();
       <TabContent :tabs="tabs" type="tabs" disable-navs ref="tabContent">
         <template v-for="(language, i) in languages()" :key="language.value" #[language.value]="{ tab }">
           <div class="row h-100" :style="[
-            language.value === 'ar'
-              ? { direction: 'rtl' }
-              : { direction: 'ltr' },
-          ]">
+    language.value === 'ar'
+      ? { direction: 'rtl' }
+      : { direction: 'ltr' },
+  ]">
             <div class="col-md-3">
               <div class="position-sticky top-0">
                 <div class="mb-3">
                   <StringInput :field="model.locals[i].title" :style="[
-                    language.value === 'ar'
-                      ? { direction: 'rtl', 'text-align': 'right' }
-                      : { direction: 'ltr', 'text-align': 'left' },
-                  ]"></StringInput>
+    language.value === 'ar'
+      ? { direction: 'rtl', 'text-align': 'right' }
+      : { direction: 'ltr', 'text-align': 'left' },
+  ]"></StringInput>
                 </div>
                 <div class="mb-3">
                   <TextInput :field="model.locals[i].excerpt" :style="[
-                    language.value === 'ar'
-                      ? { direction: 'rtl', 'text-align': 'right' }
-                      : { direction: 'ltr', 'text-align': 'left' },
-                    { height: '300px' },
-                  ]"></TextInput>
+    language.value === 'ar'
+      ? { direction: 'rtl', 'text-align': 'right' }
+      : { direction: 'ltr', 'text-align': 'left' },
+    { height: '300px' },
+  ]"></TextInput>
                 </div>
                 <AttrsInput :model="model.locals[i].attrs" />
               </div>

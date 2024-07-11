@@ -5,8 +5,8 @@ import SelectInput from '@/modules/form/components/SelectInput.vue';
 import Button from '@/modules/bootstrap/components/Button.vue';
 import { ContactForm } from '@/forms/contact-form';
 import { api } from '@/lib/api';
-import { ref } from 'vue';
-import { successToast } from '@/modules/bootstrap/lib/toast';
+import { nextTick, ref } from 'vue';
+import { dangerToast, successToast } from '@/modules/bootstrap/lib/toast';
 import TextInput from '@/modules/form/components/TextInput.vue';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 
@@ -40,13 +40,23 @@ const activeDropDown = ref<any>(null)
 const activeLanguage = ref<any>(languages[0].label)
 
 const send = () => {
-    const data: any = model.value?.data
-    buttonElt.value.start()
-    api().track().post("/contact-form", { 'data': data, 'subject': subject }).then((response: any) => {
-        successToast(
-            `Your form has submitted successfuly`
-        );
-        buttonElt.value.stop()
+    model.value?.validate()?.then((valid: boolean) => {
+        if (valid) {
+            const data: any = model.value?.data
+            buttonElt.value.start()
+            api().track().post("/contact-form", { 'data': data, 'subject': subject }).then((response: any) => {
+                successToast(
+                    `Your form has submitted successfuly`
+                );
+                destroyModel()
+                nextTick(() => {
+                    newModel()
+                })
+                // buttonElt.value.stop()
+            });
+        } else {
+            dangerToast('Missing Required Parameter');
+        }
     });
 }
 
@@ -85,12 +95,18 @@ newModel()
                             </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
+                            <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'">
+                            </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
                             <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'"
                                 defaultCountry="AE" defaultCallingCode="971">
                             </PhoneInput>
+                        </div>
+
+                        <div class="field col-12">
+                            <TextInput noLabel :field="model?.message" :placeholder="model.message.label + '*'">
+                            </TextInput>
                         </div>
                         <div class="field col-12">
                             <div v-if="languages.length > 0" class="filter"
@@ -109,10 +125,6 @@ newModel()
                             <!--<SelectInput noLabel :field="model?.language" :options="languages"
                                 :placeholder="model.language.label + '*'">
                             </SelectInput>-->
-                        </div>
-                        <div class="field col-12">
-                            <TextInput noLabel :field="model?.message" :placeholder="model.message.label + '*'">
-                            </TextInput>
                         </div>
                     </div>
                     <div class="feet">

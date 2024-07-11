@@ -3,8 +3,12 @@
 namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
+use app\models\EmailSent;
 use app\models\ListingRequest;
+use app\models\Newsletter;
 use app\models\Request;
+use app\models\Subscriber;
+use yii\db\Query;
 
 class FormController extends Controller
 {
@@ -28,11 +32,11 @@ class FormController extends Controller
     public function actionCareer()
     {
         $data = post('data');
+
         $subject = 'AMR | Job Application';
         $message = mailer()->compose([
             'html' => '@resources/mail/career-form/html.php',
         ], ['data' => $data])
-
             ->setTo([param('receiverEmail') => param('receiverName')])
             ->setFrom([param('senderEmail') => $data['fullName']])
             ->setSubject($subject);
@@ -47,6 +51,7 @@ class FormController extends Controller
     public function actionListProperty()
     {
         $data = post('data');
+
 
         $request = new Request();
         $request->first_name = $data['first_name'];
@@ -134,6 +139,57 @@ class FormController extends Controller
             return 'Done';
         } else {
             error('Error while saving the Request 321');
+        }
+    }
+
+    public function actionSubscribe()
+    {
+        $data = post('data');
+
+
+        $oldemail = Subscriber::find()->where(['like', 'email', $data['email']])->all();
+
+        if (!$oldemail) {
+            $news = new Subscriber();
+            $news->email = $data['email'];
+            $news->status = 'activated';
+            $news->save();
+            $uid = \Yii::$app->db->getLastInsertID();
+
+            $query = (new Query())
+                ->select(['email_sent.*', 'newsletter.*'])
+                ->from('email_sent')
+                ->innerJoin('newsletter', 'email_sent.newsletter_id = newsletter.id')
+                ->andWhere(['like', 'newsletter.status', 'activated']);
+            $sunscribe = $query->one();
+
+            //send newsletter to new user subscriber
+            if ($sunscribe) {
+
+
+                $subject = $sunscribe['subject'];
+                $message = mailer()->compose([
+                    'html' => '@resources/mail/newsletter/email.php',
+                ], ['data' => $sunscribe])
+
+                    ->setTo([$data['email']])
+                    ->setFrom([param('sch_senderEmail') => param('sch_senderFromName')])
+                    ->setSubject($subject);
+                $message->send();
+
+                // save email sent records
+                $sent = new EmailSent;
+                $sent->newsletter_id = $sunscribe['id'];
+                $sent->subscriber_id = $uid;
+                $sent->title = $subject;
+                $sent->email = $data['email'];
+                $sent->date_sent = date('Y/m/d');
+                $sent->save();
+            }
+
+            return 0;
+        } else {
+            return 1;
         }
     }
 }

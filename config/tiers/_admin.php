@@ -10,6 +10,9 @@ return [
             ['mdiFormatListGroupPlus', 'Listing Requests', Url::to(['/panel/listing-requests'], true), route() == "panel/listing-requests"],
             ['mdiCalendarSearch', 'Assessments Requests', Url::to(['/panel/requests'], true), route() == "panel/requests"],
             ['mdiCalendarSearch', 'Type List', Url::to(['/panel/type-list'], true), route() == "panel/type-list"],
+            ['mdiAccountPlus', 'Subscribers', Url::to(['/panel/subscriber'], true), route() == "panel/subscriber"],
+            ['mdiEmailNewsletter', 'Newsletter', Url::to(['/panel/newsletter'], true), route() == "panel/newsletter"],
+            ['mdiEmailFastOutline', 'Email Sent', Url::to(['/panel/email-sent'], true), route() == "panel/email-sent"],
 
             [
                 'title' => ['mdiShapeOutline', 'CMS'],

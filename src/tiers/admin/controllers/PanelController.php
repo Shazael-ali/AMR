@@ -21,6 +21,18 @@ class PanelController extends SController
         return $this->render('listing-requests.twig');
     }
 
+    public function actionSubscriber()
+    {
+        return $this->render('subscriber.twig');
+    }
+    public function actionNewsletter()
+    {
+        return $this->render('newsletter.twig');
+    }
+    public function actionEmailSent()
+    {
+        return $this->render('emailsent.twig');
+    }
     public function actionTypeList()
     {
         return $this->render('type-list.twig');

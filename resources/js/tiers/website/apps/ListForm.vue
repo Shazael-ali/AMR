@@ -5,7 +5,7 @@ import StringInput from '@/modules/form/components/StringInput.vue';
 import Button from '@/modules/bootstrap/components/Button.vue';
 import { ListForm } from '@/forms/list-form';
 import { api } from '@/lib/api';
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import { dangerToast, successToast } from '@/modules/bootstrap/lib/toast';
 import { Item } from '@/modules/form/components/checkInput.vue';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
@@ -42,7 +42,13 @@ const save = () => {
         successToast(
           `Request Sended Successfully`
         );
-        buttonElt.value.stop()
+
+        destroyModel()
+        nextTick(() => {
+          newModel()
+        })
+
+        // buttonElt.value.stop()
       });
     } else {
       dangerToast('Missing Required Parameter');
