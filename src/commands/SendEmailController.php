@@ -8,17 +8,33 @@ use app\models\Newsletter;
 use app\models\Subscriber;
 use yii\console\Controller;
 use yii\db\Expression;
+use yii\db\Query;
 use yii\helpers\Console;
 
 class SendEmailController extends Controller
 {
     public function actionSend()
     {
-        $date = date('Y-m-d');
-        $newsletter = Newsletter::find()->where(['like', 'schedule_date', $date])->andWhere(['like', 'status', 'activated'])->one();
+        $newsletter = Newsletter::find()->Where(['like', 'status', 'activated'])->one();
+
+        $query = (new Query())
+            ->select(['email_sent.subscriber_id as uid'])
+            ->from('email_sent')
+            ->innerJoin('newsletter', 'email_sent.newsletter_id = newsletter.id')
+            ->where(['like', 'newsletter.status', 'activated']);
+        $olduser = $query->all();
+        $userIds = [];
+        foreach ($olduser as $uid) {
+            $userIds[] = $uid['uid'];
+        }
+
+
+
+        $count = 0;
         if ($newsletter) {
-            $users = Subscriber::find()->where(['like', 'status', 'activated'])->all();
+            $users = Subscriber::find()->where(['like', 'status', 'activated'])->andWhere(['not in', 'id', $userIds])->all();
             if ($users) {
+                $count = Subscriber::find()->where(['like', 'status', 'activated'])->andWhere(['not in', 'id', $userIds])->count();
                 foreach ($users as $user) {
 
 
@@ -28,7 +44,7 @@ class SendEmailController extends Controller
                     ], ['data' => $newsletter])
 
                         ->setTo([$user['email']])
-                        ->setFrom([param('sch_senderEmail') => param('sch_senderFromName')])
+                        ->setFrom([param('sch_senderEmail') => 'AMR Newsletter : ' . $newsletter['title']])
                         ->setSubject($subject);
                     $message->send();
 
@@ -43,6 +59,6 @@ class SendEmailController extends Controller
                 }
             }
         }
-        echo Console::ansiFormat("Email's sent !") . "\n";
+        echo Console::ansiFormat("Email's sent to " . $count . " subscribers !") . "\n";
     }
 }

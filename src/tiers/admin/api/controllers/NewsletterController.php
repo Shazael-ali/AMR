@@ -9,7 +9,7 @@ use app\models\Subscriber;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
 use yii\data\ActiveDataProvider;
-
+use yii\db\Query;
 
 class NewsletterController extends ActiveController
 {
@@ -47,10 +47,20 @@ class NewsletterController extends ActiveController
     public function actionSendNewsletter()
     {
         $model = post('data');
-        $subscribers = Subscriber::find()->where(['like', 'status', 'activated'])->all();
+        $query = (new Query())
+            ->select(['email_sent.subscriber_id as uid'])
+            ->from('email_sent')
+            ->innerJoin('newsletter', 'email_sent.newsletter_id = newsletter.id')
+            ->where(['like', 'newsletter.status', 'activated']);
+        $olduser = $query->all();
+        $userIds = [];
+        foreach ($olduser as $uid) {
+            $userIds[] = $uid['uid'];
+        }
+        $count = 0;
+        $subscribers = Subscriber::find()->where(['like', 'status', 'activated'])->andWhere(['not in', 'id', $userIds])->all();
+        $count = Subscriber::find()->where(['like', 'status', 'activated'])->andWhere(['not in', 'id', $userIds])->count();
         if ($subscribers) {
-
-
             foreach ($subscribers as $item) {
                 $subject = $model['subject'];
                 $message = mailer()->compose([
@@ -58,7 +68,7 @@ class NewsletterController extends ActiveController
                 ], ['data' => $model])
 
                     ->setTo([$item->email])
-                    ->setFrom([param('sch_senderEmail') => param('sch_senderFromName')])
+                    ->setFrom([param('sch_senderEmail') => 'AMR Newsletter : ' . $model['title']])
                     ->setSubject($subject);
                 $message->send();
 
@@ -71,9 +81,10 @@ class NewsletterController extends ActiveController
                 $sent->save();
             }
         }
-        $newslleter = Newsletter::findOne($model['id']);
-        $newslleter->status = "sent";
-        $newslleter->save();
+        return $count;
+        // $newslleter = Newsletter::findOne($model['id']);
+        // $newslleter->status = "sent";
+        // $newslleter->save();
     }
 
     public function actionUpdateNewsletter()

@@ -109,14 +109,7 @@ const fields = createFields(
         searchable: true,
     },
 
-    {
-        type: FieldType.String,
-        name: "schedule_date",
-        label: "Schedule Date",
-        fitable: false,
-        sortable: true,
-        searchable: true,
-    },
+
     {
         type: FieldType.String,
         name: "status",
@@ -154,8 +147,9 @@ const sendemail = (data: any) => {
             if (confirmed) {
                 if (confirmed) {
                     api().track().post("/sendnewsletter", { 'data': data }).then((response: any) => {
+                        const cn = response.data;
                         successToast(
-                            `Your form has submitted successfuly`
+                            'Your newsletter has been sent to ' + cn + ' subscribers'
                         );
                         crud.value?.refresh();
                     });
@@ -179,7 +173,7 @@ const save = (model: TypeListModel, done: () => void) => {
     }
 
     request.then(() => {
-        successToast(`Booking Saved Successfully`);
+        successToast(`Newsletter Saved Successfully`);
         crud.value?.refresh();
         done();
     });
@@ -224,11 +218,7 @@ const save = (model: TypeListModel, done: () => void) => {
                     <StringInput :field="model.subject" />
                 </div>
             </div>
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <DateInput :field="model.schedule_date" />
-                </div>
-            </div>
+
             <div class="row mb-12">
                 <div class="col-md-12">
                     <TextInput :field="model.message" :style="[{ height: '350px' }]" />

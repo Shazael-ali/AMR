@@ -156,30 +156,29 @@ class FormController extends Controller
             $news->save();
             $uid = \Yii::$app->db->getLastInsertID();
 
-            $query = (new Query())
-                ->select(['email_sent.*', 'newsletter.*'])
-                ->from('email_sent')
-                ->innerJoin('newsletter', 'email_sent.newsletter_id = newsletter.id')
-                ->andWhere(['like', 'newsletter.status', 'activated']);
-            $sunscribe = $query->one();
+            // $query = (new Query())
+            //     ->select(['email_sent.*', 'newsletter.*'])
+            //     ->from('email_sent')
+            //     ->innerJoin('newsletter', 'email_sent.newsletter_id = newsletter.id')
+            //     ->Where(['like', 'newsletter.status', 'activated']);
+            // $sunscribe = $query->one();
+            $newsub = Newsletter::find()->where(['like', 'status', 'activated'])->one();
 
             //send newsletter to new user subscriber
-            if ($sunscribe) {
-
-
-                $subject = $sunscribe['subject'];
+            if ($newsub) {
+                $subject = $newsub['subject'];
                 $message = mailer()->compose([
                     'html' => '@resources/mail/newsletter/email.php',
-                ], ['data' => $sunscribe])
+                ], ['data' => $newsub])
 
                     ->setTo([$data['email']])
-                    ->setFrom([param('sch_senderEmail') => param('sch_senderFromName')])
+                    ->setFrom([param('sch_senderEmail') => 'AMR Newsletter : ' . $newsub['title']])
                     ->setSubject($subject);
                 $message->send();
 
                 // save email sent records
                 $sent = new EmailSent;
-                $sent->newsletter_id = $sunscribe['id'];
+                $sent->newsletter_id = $newsub['id'];
                 $sent->subscriber_id = $uid;
                 $sent->title = $subject;
                 $sent->email = $data['email'];

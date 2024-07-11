@@ -153,7 +153,7 @@ const save = (model: TypeListModel, done: () => void) => {
         request = api().put(`/type-list/${model.id.value}`, model.data);
     }
     request.then(() => {
-        successToast(`Booking Saved Successfully`);
+        successToast(`Type List Item Saved Successfully`);
         crud.value?.refresh();
         done();
     });
