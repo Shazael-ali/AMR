@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Props } from "@/components/Icon.vue";
-import * as Icons from "@mdi/js";
+import * as Icons from "@/lib/icons";
 import Icon from "@/components/Icon.vue";
 import { computed, onMounted } from 'vue';
 
@@ -18,7 +18,7 @@ const style = computed(() => ({
   <Icon v-bind="{ ...props, ...$attrs, path, style }" />
 </template>
 <style>
-:host{
+:host {
   height: var(--size);
 }
 </style>
