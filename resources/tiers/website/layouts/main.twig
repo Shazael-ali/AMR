@@ -78,22 +78,36 @@
 								<img src="{{ "general.footer_logo" | setting | at('url') }}" alt="">
 							</div>
 							<div class="social-medias">
+                               {% if  ('social.facebook' | setting) != "#"  and ('social.facebook' | setting) is not empty  %}
+	                              <a href ="{{ 'social.facebook' |setting('#') }}">
+                                     <web-icon path="mdiFacebook"></web-icon>
+                                  </a>
+	                           {% endif %}
 
-							<a href ="{{ 'social.facebook' |setting('#') }}">
-                               <web-icon path="mdiFacebook"></web-icon>
-                              </a>
-                               <a href ="{{ 'social.instagram' |setting('#') }}">
-                               <web-icon path="mdiInstagram"></web-icon>
-                              </a>
-                                <a href= "{{ 'social.linkedin' |setting('#') }}">
+							   {% if  ('social.instagram' | setting) != "#"  and ('social.instagram' | setting) is not empty  %}
+	                              <a href ="{{ 'social.instagram' |setting('#') }}">
+                                    <web-icon path="mdiInstagram"></web-icon>
+                                  </a>
+	                           {% endif %}
+
+							  {% if  ('social.linkedin' | setting) != "#"  and ('social.linkedin' | setting) is not empty  %}
+	                             <a href= "{{ 'social.linkedin' |setting('#') }}">
                                   <web-icon path="mdiLinkedin"></web-icon>
                                 </a>
-                                  <a href="{{ 'social.tiktok' |setting('#') }}">
+	                           {% endif %}
+							   
+						      {% if  ('social.tiktok' | setting) != "#"  and ('social.tiktok' | setting) is not empty  %}
+	                             <a href="{{ 'social.tiktok' |setting('#') }}">
                                   <web-icon path="mdiTiktok"></web-icon>
                                 </a>
-                                 <a href ="{{ 'social.twitter' |setting('#') }}">
+	                           {% endif %}
+
+                               {% if  ('social.twitter' | setting) != "#"  and ('social.twitter' | setting) is not empty  %}
+	                             <a href="{{ 'social.tiktok' |setting('#') }}">
                                   <web-icon path="mdiTwitterX"></web-icon>
                                 </a>
+	                           {% endif %}
+                               
 							</div>
 						</div>
 					</div>

@@ -73,6 +73,8 @@ ul {
 }
 
 .social-medias {
+
+
     .facebook {
         &::before {
             content: "";
@@ -135,12 +137,12 @@ ul {
                     <li class="menu-item" :class="{ 'menu-item-active': item.active }">
                         <template v-if="click">
                             <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }" :href="item.url">{{
-                                item.label }}
+        item.label }}
                             </a>
                         </template>
                         <template v-else>
-                            <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)" :class="{ 'active': item.active }"
-                                :href="item.url">{{ item.label }}
+                            <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)"
+                                :class="{ 'active': item.active }" :href="item.url">{{ item.label }}
                             </a>
                         </template>
 
