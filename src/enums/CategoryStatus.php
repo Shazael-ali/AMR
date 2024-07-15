@@ -4,7 +4,7 @@ namespace app\enums;
 
 enum CategoryStatus: string
 {
-    case ACTIVE = 'activated';
+    case ACTIVE = 'active';
     case PENDING = 'pending';
     case DELETED = 'deleted';
 

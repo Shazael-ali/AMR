@@ -12,7 +12,9 @@ use app\models\Content;
 use app\models\ContentCategory;
 use app\models\Setting;
 use app\models\TypeList;
+use FFI\Exception as FFIException;
 use Yii;
+use yii\db\Exception;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 
