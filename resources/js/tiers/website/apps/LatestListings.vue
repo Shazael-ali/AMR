@@ -144,7 +144,6 @@ const create = () => {
                             <p class="area" v-else-if="numberWithCommas(apartment.attrs.plotsize) !== ''">
                                 {{ numberWithCommas(apartment.attrs.plotsize) }} sq.ft</p>
 
-
                         </div>
                         <div class="cont">
                             <h3>{{ apartment.local.title }}</h3>
