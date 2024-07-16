@@ -11,7 +11,7 @@ use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\Console;
 
-class SendEmailController extends Controller
+class NewsLetterController extends Controller
 {
     public function actionSend()
     {
