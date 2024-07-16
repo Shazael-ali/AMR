@@ -138,9 +138,11 @@ const create = () => {
                         <div class="white-area">
                             <p class="type">{{ apartment.propertyType.toLowerCase() }}</p>
 
-                            <p class="area" v-if="apartment.attrs.plotsize !== '' || apartment.attrs.plotsize === ''">
-                                {{ apartment.attrs.size !== '' ? apartment.attrs.size : apartment.attrs.plotsize }}sq.ft
-                            </p>
+                            <p class="area" v-if="numberWithCommas(apartment.attrs.size) !== ''">
+                                {{ numberWithCommas(apartment.attrs.size) }}
+                                sq.ft</p>
+                            <p class="area" v-else-if="numberWithCommas(apartment.attrs.plotsize) !== ''">
+                                {{ numberWithCommas(apartment.attrs.plotsize) }} sq.ft</p>
 
 
                         </div>
