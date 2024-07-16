@@ -190,7 +190,7 @@ const save = (model: TypeListModel, done: () => void) => {
 
         <template #topActions>
             <Button color="primary" @click="add">
-                <Icon :path="mdiPlusThick" color="light" /> Add New Type
+                <Icon :path="mdiPlusThick" color="light" /> Add New News Letter
             </Button>
         </template>
         <template #actions="{ item }">
@@ -205,7 +205,7 @@ const save = (model: TypeListModel, done: () => void) => {
     </Crud>
 
 
-    <ModalForm name="TypeListModel" :model-class="TypeListModel" size="lg" ref="modal" @save="save">
+    <ModalForm name="News Letter" :model-class="TypeListModel" size="lg" ref="modal" @save="save">
         <template #="{ model }">
             <div class="row mb-4">
                 <div class="col-md-6">
