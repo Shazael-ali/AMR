@@ -4,6 +4,10 @@ import { EmailRule } from "@/modules/form/rules/email";
 import { RequiredRule } from "@/modules/form/rules/required";
 
 export class CareerForm extends Model {
+  get title(): Field {
+    return this.field("title", "Career", this.initData?.title ?? "");
+  }
+
   get fullName(): Field {
     return this.field("fullName", "Full Name", this.initData?.fullName ?? "");
   }

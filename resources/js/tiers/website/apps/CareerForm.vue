@@ -19,6 +19,7 @@ type Props = {
 };
 const { position } = defineProps<Props>();
 
+
 const buttonElt = ref<any>(null)
 
 interface Item {
@@ -74,7 +75,9 @@ const setFieldValue = (field: string, value: any) => {
     }
 }
 
-newModel()
+newModel({
+    title: position
+})
 </script>
 <template>
     <section class="career-form-section">

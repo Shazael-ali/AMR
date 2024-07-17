@@ -40,7 +40,7 @@ const save = () => {
       buttonElt.value.start()
       api().track().post("/list-with-us", { 'data': data }).then((response: any) => {
         successToast(
-          `Request Sended Successfully`
+          `Request sent Successfully`
         );
 
         destroyModel()

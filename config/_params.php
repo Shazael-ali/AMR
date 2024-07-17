@@ -20,5 +20,8 @@ return function () {
         'book_senderEmail' => env('EMAIL_SENDER_EMAIL_BOOKING'),
         'book_senderName' => env('EMAIL_SENDER_NAME_BOOKING'),
         'book_senderFromName' => env('EMAIL_SENDER_FROM_NAME_BOOKING'),
+        'career_senderEmail' => env('EMAIL_SENDER_EMAIL_CAREER'),
+        'career_senderName' => env('EMAIL_SENDER_NAME_CAREER'),
+        'career_senderFromName' => env('EMAIL_SENDER_FROM_NAME_CAREER'),
     ];
 };

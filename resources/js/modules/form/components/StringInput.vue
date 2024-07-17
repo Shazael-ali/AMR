@@ -13,10 +13,11 @@ type Props = {
   field: Field;
   noLabel?: boolean;
   placeholder?: string;
+  value?: string;
 };
 const props = defineProps<Props>();
 
-const { field, noLabel = false, placeholder = props.field.label } = props;
+const { field, noLabel = false, placeholder = props.field.label, value = props.field.value } = props;
 
 const input = ref<any>(null);
 
