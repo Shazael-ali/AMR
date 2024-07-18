@@ -140,12 +140,12 @@
 
                 .social-medias {
                     display: flex;
-                    align-self: center;
-                    justify-content: space-between;
                     width: 70%;
+                    margin: auto;
 
                     a {
                         display: block;
+                        margin-right: 14px;
 
                         &::before {
                             content: "";
