@@ -23,20 +23,36 @@
                 <a class="apply-button">Apply for Job</a>
                 <p>Share job with others</p>
                 <div class="social-medias">
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2F{{currentUrl}}" class="facebook"
-                        target="_blank"></a>
+                       {% if  ('social.facebook' | setting) != "#"  and ('social.facebook' | setting) is not empty  %}
+	                              <a href ="{{ 'social.facebook' |setting('#') }}">
+                                     <web-icon path="mdiFacebook"></web-icon>
+                                  </a>
+	                           {% endif %}
 
-                    <a href="https://www.instagram.com/share?url={{currentUrl}}" class="insta" target="_blank"></a>
+							   {% if  ('social.instagram' | setting) != "#"  and ('social.instagram' | setting) is not empty  %}
+	                              <a href ="{{ 'social.instagram' |setting('#') }}">
+                                    <web-icon path="mdiInstagram"></web-icon>
+                                  </a>
+	                           {% endif %}
 
-                    <a href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2F{{currentUrl}}" class="li"
-                        target="_blank"></a>
+							  {% if  ('social.linkedin' | setting) != "#"  and ('social.linkedin' | setting) is not empty  %}
+	                             <a href= "{{ 'social.linkedin' |setting('#') }}">
+                                  <web-icon path="mdiLinkedin"></web-icon>
+                                </a>
+	                           {% endif %}
+							   
+						      {% if  ('social.tiktok' | setting) != "#"  and ('social.tiktok' | setting) is not empty  %}
+	                             <a href="{{ 'social.tiktok' |setting('#') }}">
+                                  <web-icon path="mdiTiktok"></web-icon>
+                                </a>
+	                           {% endif %}
 
-                    <a href="https://www.tiktok.com/share?url=https%3A%2F%2F{{currentUrl}}" class="tiktok"
-                        target="_blank"></a>
-
-                    <a href="https://twitter.com/share?url=https%3A%2F%2F{{currentUrl}}" class="twitter"
-                        target="_blank"></a>
-
+                               {% if  ('social.twitter' | setting) != "#"  and ('social.twitter' | setting) is not empty  %}
+	                             <a href="{{ 'social.tiktok' |setting('#') }}">
+                                  <web-icon path="mdiTwitterX"></web-icon>
+                                </a>
+	                           {% endif %}
+                       
                 </div>
             </div>
         </div>
