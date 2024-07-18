@@ -10,6 +10,7 @@ use app\models\Content;
 use app\models\Client;
 use app\models\ContentCategory;
 use app\models\Setting;
+use Exception;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;

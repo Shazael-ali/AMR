@@ -42,6 +42,7 @@ const selectDay = (day: Day, active: number) => {
 
         api().get(`/available-times?day=${selectedDay.value}`).then(({ data }: any) => {
             if (!data || data.length == 0) {
+
                 availableTimes.value = []
                 warningToast('No times Available')
             } else {

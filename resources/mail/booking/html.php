@@ -6,7 +6,7 @@ $new_to =  date("H:i", strtotime('+4 hours', strtotime($data['to'])));
 <p>We are pleased to confirm that you have successfully scheduled an appointment to view our apartment.</p>
 <p>Appointment Details:</p>
 <ul>
-    <li>Date: 2024-05-28</li>
+    <li>Date: <?= $data['day'] ?></li>
     <li>Time: from <?= $new_from ?> to <?= $new_to  ?></li>
     <li>The view type is : <?= $data['type'] ?></li>
 </ul>
