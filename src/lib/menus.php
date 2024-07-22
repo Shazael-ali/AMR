@@ -1,10 +1,7 @@
 <?php
 
-use app\enums\CategoryStatus;
 use app\enums\ContentStatus;
-use app\models\Category;
 use app\models\Content;
-use app\models\Setting;
 use yii\helpers\Url;
 
 function navMenu()
@@ -157,7 +154,6 @@ function footer4()
         $array[] = ['label' => $office->local->title, 'url' => $office->attrs['map_link'], 'target' => '_blank', 'sub' => []];
     }
     $menu = $array;
-
 
     return $menu;
 }
