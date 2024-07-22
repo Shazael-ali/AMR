@@ -151,7 +151,7 @@ function footer4()
     $array = [];
     foreach ($offices as $office) {
 
-        $array[] = ['label' => $office->local->title, 'url' => $office->attrs['map_link'], 'target' => '_blank', 'sub' => []];
+        $array[] = ['label' => $office->local->title, 'url' => $office->attrs['location_link'], 'target' => '_blank', 'sub' => []];
     }
     $menu = $array;
 
