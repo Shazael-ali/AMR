@@ -13,6 +13,7 @@ import { onMounted, ref } from 'vue';
 interface Item {
     label: string;
     url: string;
+    target: string;
     sub: Item[];
     active?: boolean;
 }
@@ -141,8 +142,10 @@ ul {
                             </a>
                         </template>
                         <template v-else>
+
                             <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)"
-                                :class="{ 'active': item.active }" :href="item.url">{{ item.label }}
+                                :class="{ 'active': item.active }" :href="item.url" :target="item.target">{{
+        item.label }}
                             </a>
                         </template>
 

@@ -22,7 +22,7 @@
         {% for content in contents %}
         <div class="item"  data-aos="fade-up">
             <div class="img">
-                <img src="{{content.attrs.image.url}}" alt="">
+                <img src="{{content.attrs.image.url}}"  alt="">
                 <a href="{{content.attrs.linkedin}}" class="li" target="_blank">
                     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_711_251)">
@@ -40,6 +40,7 @@
             </div>
             <h2>{{content.local.title}}</h2>
             <p>{{content.local.attrs.position}}</p>
+            <p class="text-justify">{{content.local.excerpt}}</p>
         </div>
         {% endfor %}
         {% endcontents %}
