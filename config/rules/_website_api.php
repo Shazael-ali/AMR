@@ -25,12 +25,13 @@ return [
     'POST similar-offplans' => '/cms/similar-offplans',
     'GET available-times' => '/cms/available-times',
     'POST schedule-view' => '/cms/schedule-view',
-    //form 
+    //form
     'POST contact-form/' => '/form/contact',
     'POST career-form/' => '/form/career',
     'POST list-property/' => '/form/list-property',
     'POST list-with-us/' => '/form/list-with-us',
     'POST subscribe/' => '/form/subscribe',
+    'POST interest-form/' => '/form/interest-form',
 
     // media
     'POST media/image' => '/media/upload-image',

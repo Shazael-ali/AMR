@@ -23,5 +23,9 @@ return function () {
         'career_senderEmail' => env('EMAIL_SENDER_EMAIL_CAREER'),
         'career_senderName' => env('EMAIL_SENDER_NAME_CAREER'),
         'career_senderFromName' => env('EMAIL_SENDER_FROM_NAME_CAREER'),
+        'register_senderName'=>env('EMAIL_SENDER_NAME_REG'),
+        'register_senderEmail'=>env('EMAIL_SENDER_EMAIL_REG'),
+
+
     ];
 };

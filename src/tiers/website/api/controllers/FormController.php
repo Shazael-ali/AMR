@@ -191,4 +191,23 @@ class FormController extends Controller
             return 1;
         }
     }
+
+    public function actionInterestForm(){
+
+        $data = post('data');
+        $offplan = post('offplan');
+        $subject = 'kbsfkb';
+        $message = mailer()->compose([
+        'html' => '@resources/mail/interset-form/html.php',
+
+        ], ['data' => $data,'offplan' => $offplan])
+        ->setFrom([$data['email'] => $data['fullName']])
+        ->setTo([param('register_senderEmail') => param('register_senderName')])
+        ->setSubject($subject);
+
+        $message->send();
+
+
+        return 'Done';
+    }
 }
