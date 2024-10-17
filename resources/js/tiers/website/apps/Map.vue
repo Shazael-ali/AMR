@@ -1,17 +1,10 @@
 <script setup lang="ts">
-
-
-
-
 type Props = {
     location: string
 
 }
-
-
-
 const { location } = defineProps<Props>()
-
+console.log('location', location);
 </script>
 <template>
     <div class="map-container">

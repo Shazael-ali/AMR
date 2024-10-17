@@ -127,7 +127,7 @@
 						<div class="row">
 							<div class="col-6" data-aos="fade-up">
 								<span>Type</span>
-							
+
 								<p>{{types}}</p>
 							</div>
 							<div class="col-6" data-aos="fade-up">
@@ -144,16 +144,18 @@
 							</div>
 							<div class="col-6" data-aos="fade-up">
 								<span>Area</span>
-								<p >
-								{% if ((model.attrs.size))!= '' %}
-                                    {{ (model.attrs.size) }} sqft
-								{% elseif  ((model.attrs.size))!= '' %}
-                            		{{ (model.attrs.plotsize) }} sqft
-								{% else %}
-                                N/A
-							    {% endif %}
-							    
-							</p>
+								<p>
+									{% if ((model.attrs.size))!= '' %}
+										{{ (model.attrs.size) }}
+										sqft
+									{% elseif  ((model.attrs.size))!= '' %}
+										{{ (model.attrs.plotsize) }}
+										sqft
+									{% else %}
+										N/A
+									{% endif %}
+
+								</p>
 							</div>
 							<div class="col-6" data-aos="fade-up">
 								<span>Parking(s):</span>
@@ -237,15 +239,18 @@
 </section>
 <section class="map">
 	<div class="container">
-	{% if (model.attrs.community!='')%}
-		<iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&q={{model.attrs.community}} {{model.attrs.region}}&maptype=satellite&zoom=18"></iframe>
+		{% if (model.attrs.community is not empty and model.attrs.region is not empty)%}
+
+
+			{# <iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&q={{model.attrs.community}},{{model.attrs.region}}&maptype=satellite&zoom=18"></iframe>  #}
+			{# {{ 'Map' | vue({location:model.attrs.community model.attrs.region})}} #}
+		{{ 'Map' | vue({ location: model.attrs.community  ~' '~ model.attrs.region}) }}
+
+
 	{% endif %}
-		
-	</div>
+
+</div>
 </section>
 {{"website/ContactForm" | vue }}
-<section class="similar-properties">
-	{{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
+	<section class="similar-properties"> {{"website/SimilarListings" | vue({categories:model.categories,wishlistItems:wishlistItems})}}
 </section>
-
-
