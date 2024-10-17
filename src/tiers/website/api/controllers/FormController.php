@@ -196,7 +196,7 @@ class FormController extends Controller
 
         $data = post('data');
         $offplan = post('offplan');
-        $subject = 'kbsfkb';
+        $subject = 'AMR | Form Registration OFF Plan';
         $message = mailer()->compose([
         'html' => '@resources/mail/interset-form/html.php',
 

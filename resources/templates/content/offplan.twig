@@ -172,21 +172,21 @@
 	</div>
 </section>
 <section class="map">
-	<div
-		class="container">
+	<div class="container">
 
 
 		{# <iframe width="100%" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&q={{model.attrs.location}}&zoom=18"></iframe> #}
 
 
-		<iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&q={{model.attrs.location}}&q=Space+Needle,Seattle+WA"></iframe>
+		{# <iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDUPv8Jn5mDY8HhBsrMRnvAwiPp2nZ3fE8&q={{model.attrs.location}}&q=Space+Needle,Seattle+WA"></iframe> #}
+
+	{{ 'Map' | vue({location:model.attrs.location}) }}
 
 
-	</div>
+</div>
 </section>
 
-<section class="similar-developers">
-	<div class="container">
+	<section class="similar-developers"> <div class="container">
 		{{ 'SimilarOffplans' | vue({developer:model.attrs.developer,listing:model.id}) }}
 	</div>
 </section>
