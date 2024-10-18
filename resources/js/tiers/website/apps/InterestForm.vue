@@ -36,40 +36,17 @@ class InterestForm extends Model {
     }
 }
 
-
-
-
 type Props = {
     offplan: object;
 };
 const { offplan } = defineProps<Props>();
-
-// const buttonElt = ref<any>(null)
-
-
-
-// const send = () => {
-//     const data: any = model.value?.data
-//     buttonElt.value.start()
-//     api().track().post("/interest-form", { 'data': data, offplan: offplan }).then((response: any) => {
-
-//         successToast(
-//             `Your interest has registered successfuly`
-//         );
-//         buttonElt.value.stop()
-//     });
-// }
-
-
-
-// newModel()
 
 const [model, newModel, destroyModel] = createModel<InterestForm>(InterestForm);
 const send = () => {
     model.value?.validate().then((valid) => {
         if (valid) {
             const data = { ...model.value?.data };
-            api().post('/form/interest-form', { 'data': data, offplan: offplan }).then((res) => {
+            api().post('/form/interest-form', { 'data': data, 'offplan': offplan }).then((res) => {
                 console.log(res)
                 successToast(translate('Registration is Send !!'));
                 destroyModel();
