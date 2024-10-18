@@ -26,6 +26,7 @@ const fetchLatestApartments = () => {
         })
     });
 };
+console.log(apartments);
 
 fetchLatestApartments();
 
