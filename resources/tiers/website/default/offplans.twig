@@ -5,6 +5,7 @@
 	<div class="container">
 		{% for offplan in offplans %}
 			<div class="offplan" data-aos="fade-up" onclick="changeLocation('{{offplan.url}}')">
+
 				<div class="image">
 					{% if offplan.attrs.photos|split(',')|length > 0 and offplan.attrs.photos|split(',')[0] != '' %}
 						<img class="img" src="{{ offplan.attrs.photos|split(',')[0] }}" alt="">
@@ -28,6 +29,8 @@
 						</a>
 					</div>
 				</div>
+
+
 			</div>
 		{% endfor %}
 	</div>
