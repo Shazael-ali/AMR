@@ -149,7 +149,7 @@ const create = () => {
                     :key="i"
                     class="swiper-slide"
                 >
-                    <a :href="offplan.url">
+                    <a :href="offplan?.url">
                         <div
                             class="offplan"
                             data-aos="fade-up"
@@ -165,7 +165,7 @@ const create = () => {
                                 <template v-else>
                                     <img
                                         class="img"
-                                        :src="offplan.attrs.images[0].image.url"
+                                        :src="offplan.attrs.images[0]?.image?.url"
                                         alt=""
                                     >
                                 </template>
@@ -173,7 +173,7 @@ const create = () => {
                             <div class="content">
                                 <div class="white-area">
                                     <img
-                                        :src="offplan.attrs.developerLogo.url"
+                                        :src="offplan.attrs.developerLogo?.url"
                                         alt=""
                                     >
                                 </div>
@@ -184,7 +184,7 @@ const create = () => {
                             </div>
                             <div class="feet">
                                 <div class="price">
-                                    <a :href="offplan.url">Read More
+                                    <a :href="offplan?.url">Read More
                                         <div class="arrow"></div>
                                     </a>
                                 </div>
