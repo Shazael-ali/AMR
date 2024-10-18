@@ -86,6 +86,15 @@ const create = () => {
             .cont {
                 display: flex;
 
+                p {
+                    max-height: 10.5em;
+                    overflow: hidden;
+                    line-height: 1.5;
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 8;
+                    text-overflow: ellipsis;
+                }
 
             }
         }
@@ -139,46 +148,48 @@ const create = () => {
                     :key="i"
                     class="swiper-slide"
                 >
-                    <div
-                        class="offplan"
-                        data-aos="fade-up"
-                    >
-                        <div class="image">
-                            <template v-if="offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] != ''">
-                                <img
-                                    class="img"
-                                    :src="offplan.attrs.photos.split(',')[0]"
-                                    alt=""
-                                >
-                            </template>
-                            <template v-else>
-                                <img
-                                    class="img"
-                                    :src="offplan.attrs.images[0].image.url"
-                                    alt=""
-                                >
-                            </template>
-                        </div>
-                        <div class="content">
-                            <div class="white-area">
-                                <img
-                                    :src="offplan.attrs.developerLogo.url"
-                                    alt=""
-                                >
+                    <a :href="offplan.url">
+                        <div
+                            class="offplan"
+                            data-aos="fade-up"
+                        >
+                            <div class="image">
+                                <template v-if="offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] != ''">
+                                    <img
+                                        class="img"
+                                        :src="offplan.attrs.photos.split(',')[0]"
+                                        alt=""
+                                    >
+                                </template>
+                                <template v-else>
+                                    <img
+                                        class="img"
+                                        :src="offplan.attrs.images[0].image.url"
+                                        alt=""
+                                    >
+                                </template>
                             </div>
-                            <div class="cont">
-                                <h3>{{ offplan.local.title }}</h3>
-                                <p>{{ nl2br(offplan.local.excerpt) }}</p>
+                            <div class="content">
+                                <div class="white-area">
+                                    <img
+                                        :src="offplan.attrs.developerLogo.url"
+                                        alt=""
+                                    >
+                                </div>
+                                <div class="cont">
+                                    <h3>{{ offplan.local.title }}</h3>
+                                    <p>{{ offplan.local.excerpt }}</p>
+                                </div>
+                            </div>
+                            <div class="feet">
+                                <div class="price">
+                                    <a :href="offplan.url">Read More
+                                        <div class="arrow"></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="feet">
-                            <div class="price">
-                                <a :href="offplan.url">Read More
-                                    <div class="arrow"></div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </div>
