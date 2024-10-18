@@ -178,9 +178,9 @@ class DefaultController extends Controller
         }
         $dependency = createObject([
             'class' => 'yii\caching\DbDependency',
-            'sql' => 'SELECT MAX(updated_at) FROM content 
+            'sql' => 'SELECT MAX(updated_at) FROM content
             INNER JOIN content_category ON content_category.content_id = content.id
-            WHERE content.type = "listings" 
+            WHERE content.type = "listings"
             AND content_category.category_id = :listingsType',
             'params' => [':listingsType' => $listingsType->category_id],
         ]);
@@ -266,9 +266,10 @@ class DefaultController extends Controller
 
         $offPlans = Content::find()
             ->joinWith(['contentCategories contentCategories'])
-            ->where(['contentCategories.category_id' => $offplan->id])
+            ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value])
             ->cache(true, $dependency)
             ->all();
+
 
         return $this->render("offplans.twig", ['offplans' => $offPlans]);
     }
