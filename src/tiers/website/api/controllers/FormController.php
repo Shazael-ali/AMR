@@ -207,7 +207,6 @@ class FormController extends Controller
 
         $message->send();
 
-
         return 'Done';
     }
 }

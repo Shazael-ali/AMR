@@ -40,7 +40,6 @@ type Props = {
     offplan: object;
 };
 const { offplan } = defineProps<Props>();
-
 const [model, newModel, destroyModel] = createModel<InterestForm>(InterestForm);
 const send = () => {
     model.value?.validate().then((valid) => {

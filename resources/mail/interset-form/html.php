@@ -1,6 +1,7 @@
 
 <p>Property ID:   <?=$offplan['id'] ?></p>
 <p>Property URL:  <?=$offplan['url']?></p>
+<p>Listing Type: <?=$offplan['attrs']['listingType']?></p>
 <p>Property Name: <?=$offplan['local']['title']?></p>
 <p>Property Type: <?=$offplan['attrs']['propertyType']?></p>
 <p>Property Price: <?=$offplan['attrs']['price']?></p>
