@@ -14,31 +14,48 @@
 					{% endif %}
 				</div>
 				<div class="content">
-					<div class="white-area">
-						<img src="{{offplan.attrs.developerLogo.url}}" alt="">
-					</div>
+
 					<div class="cont">
 						<h3>{{ offplan.local.title }}</h3>
-						<p>{{ offplan.local.excerpt | nl2br }}</p>
-					</div>
-				</div>
-				<div class="feet">
-					<div class="price">
-						<a href="{{ offplan.url }}">Read More
-							<div class="arrow"></div>
-						</a>
-					</div>
-				</div>
+
+						{% if offplan.attrs.region is not empty %}
+							<div class="location">
+								<div class="icon"></div>
+								<div>{{ offplan.attrs.region }}</div>
+							</div>
+						{% endif %}
 
 
+						<div class="details">
+							{% if offplan.attrs.developer is not empty %}
+								<div class="detail">
+									<div class="title">Developer:</div>
+									<div class="result">{{ offplan.attrs.developer }}</div>
+								</div>
+							{% endif %}
+
+							{% if offplan.attrs.price is not empty %}
+								<div class="detail">
+									<div class="title">Price:</div>
+									<div class="result">AED
+										{{ offplan.attrs.price }}
+									</div>
+								</div>
+							{% endif %}
+							{% if offplan.attrs.handoverTime is not empty %}
+								<div class="detail">
+
+									<div class="title">Handover Date:</div>
+									<div class="result">{{ offplan.attrs.handoverTime }}</div>
+								</div>
+							{% endif %}
+						</div>
+
+					</div>
+				</div>
 			</div>
 		{% endfor %}
 	</div>
 </section>
-
 <script>
-	function changeLocation(location) {
-window.location.href = location; // Replace with your desired URL
-
-}
-</script>
+	function changelocation(location) { window.location.href="location;" // replace with your desired url } </script>

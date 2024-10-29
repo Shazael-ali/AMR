@@ -267,6 +267,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/loader-logo.svg",
     "revision": "c1a462d25e22e735dc780c38893eb8ff"
   }, {
+    "url": "images/location.svg",
+    "revision": "9d09bd985cf4550ecca126198c140f59"
+  }, {
     "url": "images/login-bg-min.jpg",
     "revision": "3f554666fe7b480ef38ff202d1a2a328"
   }, {
@@ -290,6 +293,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
   }, {
     "url": "images/map-image.png",
     "revision": "dd4f1e538b3d4cc05486f0efa7b714ef"
+  }, {
+    "url": "images/maps-pin.png",
+    "revision": "d4afc653f01fc432d8224c33f34c9f8d"
   }, {
     "url": "images/media.svg",
     "revision": "725fa4a2ac9640425ba4ea5ce5be7fa9"
