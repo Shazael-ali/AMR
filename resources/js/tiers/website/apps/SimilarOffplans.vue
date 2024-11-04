@@ -175,18 +175,43 @@ const create = () => {
                                         :src="offplan.attrs.developerLogo?.url"
                                         alt=""
                                     >
+
                                 </div>
                                 <div class="cont">
                                     <h3>{{ offplan.local.title }}</h3>
-                                    <p>{{ offplan.local.excerpt }}</p>
+
+
+                                    <div class="location">
+                                        <div class="icon"></div>
+                                        <div>{{ offplan.attrs.region }}</div>
+                                    </div>
+
+
+                                    <div class="details">
+
+                                        <div class="detail">
+                                            <div class="title">Developer:</div>
+                                            <div class="result">{{ offplan.attrs.developer }}</div>
+                                        </div>
+
+                                        <div class="detail">
+                                            <div class="title">Price:</div>
+                                            <div class="result">AED
+                                                {{ offplan.attrs.price }}
+                                            </div>
+                                        </div>
+
+                                        <div class="detail">
+
+                                            <div class="title">Handover Date:</div>
+                                            <div class="result">{{ offplan.attrs.handoverTime }}</div>
+                                        </div>
+
+                                    </div>
+
                                 </div>
-                            </div>
-                            <div class="feet">
-                                <div class="price">
-                                    <a :href="offplan?.url">Read More
-                                        <div class="arrow"></div>
-                                    </a>
-                                </div>
+
+
                             </div>
                         </div>
                     </a>

@@ -39,25 +39,57 @@ onMounted(() => {
 </script>
 <style scoped lang="scss"></style>
 <template>
-    <div class="fit-row" @click="open"></div>
-    <Modal ref="modalElt" noHeader noFooter fullscreen addClose class="clickyOne">
-        <div :id="'modal-swiper'" class="swiper listings-swiper">
-            <div v-if="listing.attrs.photos != null && listing.attrs.photos.split(',').length > 0 || listing.attrs.images && listing.attrs.images.length > 0"
-                class="swiper-wrapper">
-                <template v-for="(photo, i) in listing.attrs.photos.split(',')" :key="i">
-                    <div v-if="photo != ''" class="swiper-slide">
-                        <img :src="photo" alt="img">
+    <div
+        class="fit-row"
+        @click="open"
+    ></div>
+    <Modal
+        ref="modalElt"
+        noHeader
+        noFooter
+        fullscreen
+        addClose
+        class="clickyOne"
+    >
+        <div
+            :id="'modal-swiper'"
+            class="swiper listings-swiper"
+        >
+            <div
+                v-if="listing.attrs.photos != null && listing.attrs.photos.split(',').length > 0 || listing.attrs.images && listing.attrs.images.length > 0"
+                class="swiper-wrapper"
+            >
+                <template
+                    v-for="(photo, i) in listing.attrs.photos.split(',')"
+                    :key="i"
+                >
+                    <div
+                        v-if="photo != ''"
+                        class="swiper-slide"
+                    >
+                        <img
+                            :src="photo"
+                            alt="img"
+                        >
                     </div>
                 </template>
-                <template
-                    v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0">
-                    <div v-for="(row, i) in listing.attrs.images" :key="i + listing.attrs.photos.split(',').length"
-                        class="swiper-slide">
-                        <img :src="row.image.url" alt="img">
+                <template v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0">
+                    <div
+                        v-for="(row, i) in listing.attrs.images"
+                        :key="i + listing.attrs.photos.split(',').length"
+                        class="swiper-slide"
+                    >
+                        <img
+                            :src="row.image.url"
+                            alt="img"
+                        >
                     </div>
                 </template>
             </div>
-            <div :id="'modal-swiper-pagination'" class="swiper-pagination"></div>
+            <div
+                :id="'modal-swiper-pagination'"
+                class="swiper-pagination"
+            ></div>
 
         </div>
         <div class="swiper-button-next"></div>

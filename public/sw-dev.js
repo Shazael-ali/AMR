@@ -108,6 +108,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/arrow-inner.svg",
     "revision": "34140531bb3ea41d7614414656cb14e1"
   }, {
+    "url": "images/arrow-left-icon.svg",
+    "revision": "f3565c30f9c568c89bb79784c5b44ed1"
+  }, {
     "url": "images/arrow-left.svg",
     "revision": "70c0c85be6301e7ec4928c1bd3458842"
   }, {
@@ -120,6 +123,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "url": "images/arrow-plus.svg",
     "revision": "65ccd481d8c485c50759e3ff0d318b0d"
   }, {
+    "url": "images/arrow-right-icon.svg",
+    "revision": "fc4f4e3ead8c3840d0183fe6fde10397"
+  }, {
     "url": "images/arrow-right.svg",
     "revision": "3627dc0a000bb3ea5dc26c052d00cb6b"
   }, {
@@ -128,6 +134,9 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
   }, {
     "url": "images/back.svg",
     "revision": "098565e6a3230d3b1a9f50439ead35b2"
+  }, {
+    "url": "images/background-slider.png",
+    "revision": "c7a10dba0eecdbbfdc07abc68e706759"
   }, {
     "url": "images/bathroom.svg",
     "revision": "be731c99e93ba5b503f566effd639fd5"

@@ -1,0 +1,71 @@
+.amenities {
+	.swiper-slide {
+		margin: 20px 20px;
+
+		padding: 20px;
+		width: 400px !important ;
+
+		.const {
+			font-size: 20px;
+			background-image: url("#{$imagesPath}/background-slider.png");
+			background-size: cover;
+			background-repeat: no-repeat;
+			width: 100%;
+			height: 160px;
+
+			div {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				p {
+					width: 70%;
+					height: 45%;
+				}
+			}
+		}
+	}
+
+	.arrows {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin: 40px auto;
+
+		.swiper-button-next,
+		.swiper-button-prev {
+			position: relative !important;
+			&::before {
+				content: "" !important;
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+			&::after {
+				content: " " !important;
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+		}
+		.swiper-button-next {
+			background-image: url("#{$imagesPath}/arrow-left-icon.svg");
+			background-size: contain;
+			background-repeat: no-repeat;
+			width: 50px !important;
+			height: 50px !important;
+			right: 10px;
+		}
+
+		.swiper-button-prev {
+			background-image: url("#{$imagesPath}/arrow-right-icon.svg");
+			background-size: contain;
+			background-repeat: no-repeat;
+			width: 50px !important;
+			height: 50px !important;
+			left: 10px;
+		}
+	}
+}

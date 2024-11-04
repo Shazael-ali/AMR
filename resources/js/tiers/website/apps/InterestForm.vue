@@ -71,25 +71,36 @@ onUnmounted(() => {
                 @submit.prevent="send"
                 v-if="model"
             >
-                <StringInput
-                    noLabel
-                    :field="model?.fullName"
-                    :placeholder="model.fullName.label + '*'"
-                >
-                </StringInput>
-                <StringInput
-                    noLabel
-                    :field="model?.email"
-                    :placeholder="model.email.label + '*'"
-                ></StringInput>
-                <PhoneInput
-                    noLabel
-                    :field="model?.phoneNumber"
-                    :placeholder="model.phoneNumber.label + '*'"
-                    defaultCountry="AE"
-                    defaultCallingCode="971"
-                >
-                </PhoneInput>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <StringInput
+                            noLabel
+                            :field="model?.fullName"
+                            :placeholder="model.fullName.label + '*'"
+                        >
+                        </StringInput>
+                    </div>
+                    <div class="col-lg-4">
+                        <StringInput
+                            noLabel
+                            :field="model?.email"
+                            :placeholder="model.email.label + '*'"
+                        ></StringInput>
+                    </div>
+                    <div class="col-lg-4">
+                        <PhoneInput
+                            noLabel
+                            :field="model?.phoneNumber"
+                            :placeholder="model.phoneNumber.label + '*'"
+                            defaultCountry="AE"
+                            defaultCallingCode="971"
+                        >
+                        </PhoneInput>
+                    </div>
+                </div>
+
+
+
                 <div class="feet">
                     <Button
                         type="submit"

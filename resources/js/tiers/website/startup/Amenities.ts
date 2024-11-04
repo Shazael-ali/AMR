@@ -1,0 +1,17 @@
+/**
+ * Amenities.vue Startup File
+ *
+ * @project AMR
+ * @company Codendot <https://codendot.com>
+ * @author Jawdat Sobh <jawdat@codendot.com>
+ * @since Monday, November 4, 2024 at 10:35 AM GMT+2
+ *
+ */
+
+import { createApp } from "@/lib/app"
+import AppComponent from "../apps/Amenities.vue"
+import bootstrap from "../bootstrap/Amenities"
+
+const app = createApp("amenities", AppComponent)
+bootstrap(app)
+app.mount()

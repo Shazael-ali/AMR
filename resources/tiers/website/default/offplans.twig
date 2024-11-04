@@ -4,58 +4,58 @@
 <section class="offplans-section">
 	<div class="container">
 		{% for offplan in offplans %}
-			<div class="offplan" data-aos="fade-up" onclick="changeLocation('{{offplan.url}}')">
-
-				<div class="image">
-					{% if offplan.attrs.photos|split(',')|length > 0 and offplan.attrs.photos|split(',')[0] != '' %}
-						<img class="img" src="{{ offplan.attrs.photos|split(',')[0] }}" alt="">
-					{% else %}
-						<img class="img" src="{{ offplan.attrs.images[0].image.url }}" alt="">
-					{% endif %}
-				</div>
-				<div class="content">
-
-					<div class="cont">
-						<h3>{{ offplan.local.title }}</h3>
-
-						{% if offplan.attrs.region is not empty %}
-							<div class="location">
-								<div class="icon"></div>
-								<div>{{ offplan.attrs.region }}</div>
-							</div>
+			<div class="offplan" data-aos="fade-up">
+				<a href="{{offplan.url}}">
+					<div class="image">
+						{% if offplan.attrs.photos|split(',')|length > 0 and offplan.attrs.photos|split(',')[0] != '' %}
+							<img class="img" src="{{ offplan.attrs.photos|split(',')[0] }}" alt="">
+						{% else %}
+							<img class="img" src="{{ offplan.attrs.images[0].image.url }}" alt="">
 						{% endif %}
-
-
-						<div class="details">
-							{% if offplan.attrs.developer is not empty %}
-								<div class="detail">
-									<div class="title">Developer:</div>
-									<div class="result">{{ offplan.attrs.developer }}</div>
-								</div>
-							{% endif %}
-
-							{% if offplan.attrs.price is not empty %}
-								<div class="detail">
-									<div class="title">Price:</div>
-									<div class="result">AED
-										{{ offplan.attrs.price }}
-									</div>
-								</div>
-							{% endif %}
-							{% if offplan.attrs.handoverTime is not empty %}
-								<div class="detail">
-
-									<div class="title">Handover Date:</div>
-									<div class="result">{{ offplan.attrs.handoverTime }}</div>
-								</div>
-							{% endif %}
-						</div>
-
 					</div>
-				</div>
+					<div class="content">
+						<div class="white-area">
+							<img src="{{offplan.attrs.developerLogo.url}}" alt="">
+						</div>
+						<div class="cont">
+							<h3>{{ offplan.local.title }}</h3>
+
+							{% if offplan.attrs.region is not empty %}
+								<div class="location">
+									<div class="icon"></div>
+									<div>{{ offplan.attrs.region }}</div>
+								</div>
+							{% endif %}
+
+							<div class="details">
+								{% if offplan.attrs.developer is not empty %}
+									<div class="detail">
+										<div class="title">Developer:</div>
+										<div class="result">{{ offplan.attrs.developer }}</div>
+									</div>
+								{% endif %}
+
+								{% if offplan.attrs.price is not empty %}
+									<div class="detail">
+										<div class="title">Price:</div>
+										<div class="result">AED
+											{{ offplan.attrs.price }}
+										</div>
+									</div>
+								{% endif %}
+								{% if offplan.attrs.handoverTime is not empty %}
+									<div class="detail">
+
+										<div class="title">Handover Date:</div>
+										<div class="result">{{ offplan.attrs.handoverTime }}</div>
+									</div>
+								{% endif %}
+							</div>
+
+						</div>
+					</div>
+				</a>
 			</div>
 		{% endfor %}
 	</div>
 </section>
-<script>
-	function changelocation(location) { window.location.href="location;" // replace with your desired url } </script>
