@@ -190,7 +190,6 @@ const slideRight = () => {
         width: 57% !important;
     }
 
-
 }
 
 .edge {
@@ -210,7 +209,6 @@ const slideRight = () => {
         font-size: 15px;
     }
 
-
     .title {
         display: flex;
         justify-content: center;
@@ -218,8 +216,6 @@ const slideRight = () => {
         text-align: center;
 
     }
-
-
 }
 
 .container-arrow {
@@ -265,125 +261,4 @@ const slideRight = () => {
         }
     }
 }
-
-// .splide-conatiner {
-//     display: flex;
-
-//     @include max-screen(750px) {
-//         flex-direction: column;
-//     }
-
-//     .width-splide {
-//         width: 85%;
-
-//         @include xs {
-//             width: 100%;
-//         }
-
-//         .imageSlide {
-
-//             padding: 10px 5px;
-
-//             @include max-screen(750px) {
-//                 width: 80% !important;
-//             }
-
-//             @include max-screen(900px) {
-//                 width: 50% !important;
-//             }
-
-//             .people {
-
-//                 transition: transform .3s ease-in-out, filter .3s ease-in-out;
-//                 filter: brightness(70%);
-
-//             }
-
-//             .people:hover {
-
-
-//                 filter: brightness(100%);
-
-//             }
-//         }
-
-
-
-//         a {
-//             text-decoration: none !important;
-//             transition: 1s;
-
-//             .jobposition {
-
-//                 font-size: 12px;
-//                 font-weight: 300 !important;
-//             }
-//         }
-
-
-//     }
-
-//     .container-arrow {
-//         width: 20%;
-//         display: flex;
-//         flex-direction: column;
-//         justify-content: space-around;
-//         margin-top: 10px;
-
-//         .arrow {
-//             display: flex;
-//             flex-direction: column;
-
-//             @include max-screen(750px) {
-//                 display: none;
-//             }
-
-//             .pagination {
-//                 display: flex;
-//                 flex-direction: column;
-//                 justify-content: center;
-//                 margin: auto;
-
-//                 .arrow-left {
-//                     background: url("#{$imagesPath}/arrow-left-icon.svg") no-repeat left center;
-//                     width: 40px;
-//                     margin-bottom: 15px;
-//                     height: 40px;
-//                     background-size: cover;
-
-//                 }
-
-//                 .arrow-right {
-//                     background: url("#{$imagesPath}/arrow-right-icon.svg") no-repeat left center;
-//                     width: 40px;
-//                     margin-bottom: 15px;
-//                     height: 40px;
-//                     background-size: cover;
-
-//                 }
-//             }
-//         }
-
-//         .custom_button {
-//             padding: 10px;
-//             margin: 0 auto;
-
-
-//             @include max-screen(750px) {
-//                 padding: 0px;
-//                 margin: 10px;
-//                 width: 100%;
-//             }
-
-//         }
-
-
-//         @include max-screen(750px) {
-//             width: 50%;
-//             margin-top: 0;
-
-//         }
-//     }
-
-// }
 </style>
