@@ -9,7 +9,6 @@ type Props = {
 }
 
 const { listing } = defineProps<Props>();
-console.log('listing model', listing);
 
 const modalElt = ref<any>(null);
 const open = () => {

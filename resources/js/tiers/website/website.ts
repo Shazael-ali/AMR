@@ -65,10 +65,9 @@ import { successToast } from "@/modules/bootstrap/lib/toast"
 		}
 		if (body?.classList.contains("single-offplan")) {
 			const galleryBtn = document.getElementById("layout-button") as HTMLElement
-			console.log(galleryBtn)
 
 			const Clicklayout = document.getElementById("layout") as HTMLElement
-			console.log(Clicklayout)
+
 			galleryBtn.addEventListener("click", () => {
 				Clicklayout.click()
 			})

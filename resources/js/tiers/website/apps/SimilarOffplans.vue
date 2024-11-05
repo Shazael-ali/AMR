@@ -154,14 +154,15 @@ const create = () => {
                             data-aos="fade-up"
                         >
                             <div class="image">
-                                <template v-if="offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] != ''">
+                                <!-- Image Handling with Fallback -->
+                                <template v-if="offplan.attrs.photos && offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] !== ''">
                                     <img
                                         class="img"
                                         :src="offplan.attrs.photos.split(',')[0]"
                                         alt=""
                                     >
                                 </template>
-                                <template v-else>
+                                <template v-else-if="Array.isArray(offplan.attrs.images) && offplan.attrs.images.length > 0">
                                     <img
                                         class="img"
                                         :src="offplan.attrs.images[0]?.image?.url"
@@ -171,47 +172,33 @@ const create = () => {
                             </div>
                             <div class="content">
                                 <div class="white-area">
+                                    <!-- Developer Logo with Fallback -->
                                     <img
-                                        :src="offplan.attrs.developerLogo?.url"
+                                        :src="offplan.attrs.developerLogo?.url || '/path/to/default-logo.png'"
                                         alt=""
                                     >
-
                                 </div>
                                 <div class="cont">
                                     <h3>{{ offplan.local.title }}</h3>
-
-
                                     <div class="location">
                                         <div class="icon"></div>
                                         <div>{{ offplan.attrs.region }}</div>
                                     </div>
-
-
                                     <div class="details">
-
                                         <div class="detail">
                                             <div class="title">Developer:</div>
                                             <div class="result">{{ offplan.attrs.developer }}</div>
                                         </div>
-
                                         <div class="detail">
                                             <div class="title">Price:</div>
-                                            <div class="result">AED
-                                                {{ offplan.attrs.price }}
-                                            </div>
+                                            <div class="result">AED {{ offplan.attrs.price }}</div>
                                         </div>
-
                                         <div class="detail">
-
                                             <div class="title">Handover Date:</div>
                                             <div class="result">{{ offplan.attrs.handoverTime }}</div>
                                         </div>
-
                                     </div>
-
                                 </div>
-
-
                             </div>
                         </div>
                     </a>
@@ -220,3 +207,4 @@ const create = () => {
         </div>
     </div>
 </template>
+>

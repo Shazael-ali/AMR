@@ -56,33 +56,39 @@ onMounted(() => {
         fullscreen
         addClose
         class="clickyOne"
+        v-if="listing.attrs.photos || (listing.attrs.images && listing.attrs.images.length > 0)"
     >
         <div
             :id="'modal-swiper'"
             class="swiper listings-swiper"
         >
             <div
-                v-if="listing.attrs.photos != null && listing.attrs.photos.split(',').length > 0 || listing.attrs.images && listing.attrs.images.length > 0"
+                v-if="(listing.attrs.photos && listing.attrs.photos.split(',').length > 0) || (listing.attrs.images && listing.attrs.images.length > 0)"
                 class="swiper-wrapper"
             >
-                <template
-                    v-for="(photo, i) in listing.attrs.photos.split(',')"
-                    :key="i"
-                >
-                    <div
-                        v-if="photo != ''"
-                        class="swiper-slide"
+
+                <template v-if="listing.attrs.photos">
+                    <template
+                        v-for="(photo, i) in listing.attrs.photos.split(',')"
+                        :key="i"
                     >
-                        <img
-                            :src="photo"
-                            alt="img"
+                        <div
+                            v-if="photo.trim() !== ''"
+                            class="swiper-slide"
                         >
-                    </div>
+                            <img
+                                :src="photo.trim()"
+                                alt="img"
+                            >
+                        </div>
+                    </template>
                 </template>
-                <template v-if="listing.attrs.images && listing.attrs.images[0].image.url && listing.attrs.images.length > 0">
+
+
+                <template v-if="listing.attrs.images && listing.attrs.images.length > 0">
                     <div
                         v-for="(row, i) in listing.attrs.images"
-                        :key="i + listing.attrs.photos.split(',').length"
+                        :key="i + (listing.attrs.photos ? listing.attrs.photos.split(',').length : 0)"
                         class="swiper-slide"
                     >
                         <img
@@ -96,7 +102,6 @@ onMounted(() => {
                 :id="'modal-swiper-pagination'"
                 class="swiper-pagination"
             ></div>
-
         </div>
         <div class="swiper-button-next"></div>
         <div class="swiper-button-prev"></div>
