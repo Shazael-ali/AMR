@@ -13,9 +13,15 @@ const {
 
 const modalElt = ref<any>(null)
 
+
 const open = () => {
-    modalElt.value?.open()
-}
+    if ((listing.attrs.photos && listing.attrs.photos.length > 0)) {
+        modalElt.value?.open();
+    } else {
+        console.log('No valid images found to display');
+    }
+};
+
 
 onMounted(() => {
     new Swiper('#modal-swiper', {

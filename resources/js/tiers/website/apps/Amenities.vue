@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<!-- <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import Swiper, { Navigation, Pagination, Autoplay } from 'swiper';
 import 'swiper/swiper-bundle.css'; // Make sure to import Swiper styles
@@ -79,5 +79,10 @@ swiper.value = new Swiper(swiperElt.value, {
   <div class="swiper-button-prev custom-prev"></div>
 </div>
 </div>
+
+</template> -->
+<script setup lang="ts">
+</script>
+<template>
 
 </template>

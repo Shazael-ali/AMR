@@ -13,8 +13,15 @@ console.log('listing model', listing);
 
 const modalElt = ref<any>(null);
 const open = () => {
-    //if i have value open
-    modalElt.value?.open()
+
+    if (
+        listing.attrs.floorPlans &&
+        listing.attrs.floorPlans.some((photo: any) => photo.planImages && photo.planImages !== '')
+    ) {
+        modalElt.value?.open();
+    } else {
+        console.log('No valid images found to display');
+    }
 }
 
 onMounted(() => {
