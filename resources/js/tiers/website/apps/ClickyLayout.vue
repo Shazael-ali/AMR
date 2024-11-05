@@ -42,9 +42,7 @@ onMounted(() => {
     });
 })
 
-
 </script>
-
 <template>
     <div
         class="fit-layout-row"
