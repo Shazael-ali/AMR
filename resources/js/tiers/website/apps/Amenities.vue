@@ -123,7 +123,6 @@ const slideRight = () => {
 }
 
 .container-arrow {
-
     display: flex;
     justify-content: space-around;
     margin-top: 30px;
@@ -131,14 +130,12 @@ const slideRight = () => {
     .arrow {
         display: flex;
 
-
         @include max-screen(750px) {
             display: none;
         }
 
         .pagination {
             display: flex;
-
             justify-content: center;
             margin: 20px auto;
 
