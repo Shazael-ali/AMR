@@ -61,7 +61,6 @@ const create = () => {
         }
     });
 }
-
 </script>
 <style scoped lang="scss">
 .swiper {

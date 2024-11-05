@@ -249,11 +249,13 @@
 		{{ 'Map' | vue({location:model.attrs.location}) }}
 	</div>
 </section>
+
 <section class="form">
 	<div class="container">
 		{{ 'website/InterestForm' | vue({offplan:model}) }}
 	</div>
 </section>
+
 <section class="similar-developers">
 	<div class="container">
 		{{ 'SimilarOffplans' | vue({developer:model.attrs.developer,listing:model.id}) }}
