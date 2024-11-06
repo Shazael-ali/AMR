@@ -42,7 +42,7 @@ const slideRight = () => {
     <div class="splide-conatiner">
         <Splide
             ref="splide"
-            data-splide='{"type":"loop","perPage":3
+            data-splide='{"perPage":3
             ,"arrows": false ,
              "pauseOnHover": false,
              "disableOnInteraction": false ,
@@ -99,15 +99,14 @@ const slideRight = () => {
 .edge {
     font-size: 20px;
     background-image: url("#{$imagesPath}/background-slider.png");
-    background-size: contain;
     background-repeat: no-repeat;
     width: 100%;
-    height: 160px;
+    height: 190px;
     font-weight: 600;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-right: 30%;
+    padding-right: 10%;
 
     @include max-screen(990px) {
         font-size: 15px;
