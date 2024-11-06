@@ -153,7 +153,7 @@ const create = () => {
                             data-aos="fade-up"
                         >
                             <div class="image">
-                                <template v-if="offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] != ''">
+                                <template v-if="offplan.attrs?.photos && offplan.attrs.photos.split(',').length > 0 && offplan.attrs.photos.split(',')[0] != ''">
                                     <img
                                         class="img"
                                         :src="offplan.attrs.photos.split(',')[0]"
@@ -171,23 +171,19 @@ const create = () => {
                             <div class="content">
                                 <div class="white-area">
                                     <img
-                                        :src="offplan.attrs.developerLogo?.url"
+                                        :src="offplan.attrs.developerLogo.url ? offplan.attrs.developerLogo.url : offplan.attrs.developerLogo"
                                         alt=""
                                     >
-
                                 </div>
                                 <div class="cont">
+
                                     <h3>{{ offplan.local.title }}</h3>
-
-
                                     <div class="location">
                                         <div class="icon"></div>
                                         <div>{{ offplan.attrs.region }}</div>
                                     </div>
 
-
                                     <div class="details">
-
                                         <div class="detail">
                                             <div class="title">Developer:</div>
                                             <div class="result">{{ offplan.attrs.developer }}</div>
@@ -201,7 +197,6 @@ const create = () => {
                                         </div>
 
                                         <div class="detail">
-
                                             <div class="title">Handover Date:</div>
                                             <div class="result">{{ offplan.attrs.handoverTime }}</div>
                                         </div>

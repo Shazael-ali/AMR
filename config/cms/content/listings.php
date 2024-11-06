@@ -53,7 +53,7 @@ $content->col3()->field('location')->label('Location (Latitude, Longitude for Ma
 $content->col3()->field('lat')->label('Lat)')->type('string');
 $content->col3()->field('lng')->label('Lng)')->type('string');
 
-$content->col1()->field('video')->label('Video')->type('file')->prop("accept",  ['video/mp4', 'video/webm']);
+//$content->col1()->field('video')->label('Video')->type('file')->prop("accept",  ['video/mp4', 'video/webm']);
 $images = $setting->repeater("images");
 $content->col2()->field("images")->label("Images")->type("repeater")->defaultValue([])->prop("layout", [
     [

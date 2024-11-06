@@ -124,6 +124,7 @@ class Pixxi extends Component
                 $community = $property['community'];
                 $region = $property['region'];
                 $developer = $property['developer'];
+                $developerLogo = $property['developerLogo'];
                 $listingType = $property['listingType'];
                 $price = $property['price'];
                 $size = $property['size'];
@@ -163,7 +164,8 @@ class Pixxi extends Component
                         'agentAvatar' => [
                             'url' => $agent['avatar']
                         ],
-                        'developer' => $developer
+                        'developer' => $developer,
+                        'developerLogo' => $developerLogo
                     ];
 
                     if ($photos) {
@@ -309,6 +311,7 @@ class Pixxi extends Component
                         $attrs['amenities'] = null;
                     }
                     $attrs['developer'] = $developer;
+                    $attrs['developerLogo'] = $developerLogo;
 
                     // Add specific options foreach of sell and rent listings
                     if ($listingType == 'SELL') {

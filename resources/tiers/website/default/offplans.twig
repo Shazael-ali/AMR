@@ -15,7 +15,11 @@
 					</div>
 					<div class="content">
 						<div class="white-area">
-							<img src="{{offplan.attrs.developerLogo.url}}" alt="">
+							{% if offplan.attrs.developerLogo.url  %}
+								<img src="{{offplan.attrs.developerLogo.url}}" alt="">
+							{% else %}
+								<img src="{{offplan.attrs.developerLogo}}" alt="">
+							{% endif %}
 						</div>
 						<div class="cont">
 							<h3>{{ offplan.local.title }}</h3>

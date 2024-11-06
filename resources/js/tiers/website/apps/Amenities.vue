@@ -117,7 +117,7 @@ const slideRight = () => {
         height: 160px;
     }
 
-    @include xs {
+    @include max-screen(578px) {
         height: 85px;
         font-size: 11px;
     }
@@ -154,6 +154,7 @@ const slideRight = () => {
                 height: 40px;
                 background-size: contain;
                 margin: 0 5px;
+                cursor: pointer;
             }
 
             .arrow-right {
@@ -163,6 +164,7 @@ const slideRight = () => {
                 height: 40px;
                 background-size: contain;
                 margin: 0 5px;
+                cursor: pointer;
 
             }
         }

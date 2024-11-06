@@ -54,12 +54,16 @@ const { field } = props;
 
 const container = ref<any>(null);
 const recaptcha = ref<any>(null);
+const update = (token: string) => {
+    field.update(token);
+};
 
 onMounted(() => {
     window.grecaptcha?.ready?.(() => {
         recaptcha.value = window.grecaptcha?.render?.(container.value, {
             sitekey: metadata()?.recaptchaSiteKey,
             theme: isDark() ? 'dark' : 'light',
+            callback: (token: string) => update(token),
         });
         const rule = RecaptchaRule.assign(field);
         field.parent.validationRules.push(rule);
@@ -69,12 +73,24 @@ onMounted(() => {
 
 </script>
 <template>
-    <FieldWrapper :field="field" no-label>
-        <template v-for="(_, slot) in $slots" v-slot:[slot]="scope">
-            <slot :name="slot" v-bind="{ ...scope }" />
+    <FieldWrapper
+        :field="field"
+        no-label
+    >
+        <template
+            v-for="(_, slot) in $slots"
+            v-slot:[slot]="scope"
+        >
+            <slot
+                :name="slot"
+                v-bind="{ ...scope }"
+            />
         </template>
         <template #="{ id }">
-            <div :id="id" ref="container"></div>
+            <div
+                :id="id"
+                ref="container"
+            ></div>
         </template>
     </FieldWrapper>
 </template>

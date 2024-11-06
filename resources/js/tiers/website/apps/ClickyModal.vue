@@ -23,6 +23,7 @@ const open = () => {
 };
 
 
+
 onMounted(() => {
     new Swiper('#modal-swiper', {
         modules: [Pagination, Navigation],
@@ -89,9 +90,9 @@ onMounted(() => {
                     <div
                         v-for="(row, i) in listing.attrs.images"
                         :key="i + (listing.attrs.photos ? listing.attrs.photos.split(',').length : 0)"
-                        class="swiper-slide"
                     >
                         <img
+                            v-if="row && row.image.url != ''"
                             :src="row.image.url"
                             alt="img"
                         >
