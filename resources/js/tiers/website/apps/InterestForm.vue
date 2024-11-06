@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createModel } from '@/modules/form/hooks/model';
-import { translate } from "@/lib/metadata";
+import { metadata, translate } from "@/lib/metadata";
 import StringInput from '@/modules/form/components/StringInput.vue';
 import SelectInput from '@/modules/form/components/SelectInput.vue';
 import Button from '@/modules/bootstrap/components/Button.vue';
@@ -13,6 +13,8 @@ import { api } from '@/lib/api';
 import { successToast } from '@/modules/bootstrap/lib/toast';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 import { nextTick, onMounted, onUnmounted } from "vue";
+import RecaptchaInput from '@/modules/form/components/RecaptchaInput.vue';
+
 class InterestForm extends Model {
 
     get fullName (): Field {
@@ -25,6 +27,10 @@ class InterestForm extends Model {
 
     get phoneNumber (): Field {
         return this.field("phoneNumber", 'Phone Number', this.initData?.phoneNumber ?? '')
+    }
+    get recap (): Field {
+        return this.field("recap", translate("Recap"), this.initData.recap ?? "")
+        //  return this.field("recap", translate("Recap"), this.initData?.recap ?? "");
     }
 
     get rules (): any[] {
@@ -99,6 +105,8 @@ onUnmounted(() => {
                     </div>
                 </div>
 
+                <RecaptchaInput :field="model.recap">
+                </RecaptchaInput>
 
 
                 <div class="feet">

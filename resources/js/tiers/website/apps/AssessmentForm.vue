@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { nextTick, ref } from 'vue';
 import { dangerToast, successToast } from '@/modules/bootstrap/lib/toast';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
+import RecaptchaInput from '@/modules/form/components/RecaptchaInput.vue';
 
 const [model, newModel, destroyModel] = createModel(AssessmentForm)
 
@@ -68,32 +69,67 @@ newModel()
 </script>
 <template>
     <div class="form-body">
-        <form @submit.prevent="send" v-if="model">
+        <form
+            @submit.prevent="send"
+            v-if="model"
+        >
             <div class="row">
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.first_name" :placeholder="model.first_name.label + '*'">
+                    <StringInput
+                        noLabel
+                        :field="model?.first_name"
+                        :placeholder="model.first_name.label + '*'"
+                    >
                     </StringInput>
                 </div>
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.last_name" :placeholder="model.last_name.label + '*'">
+                    <StringInput
+                        noLabel
+                        :field="model?.last_name"
+                        :placeholder="model.last_name.label + '*'"
+                    >
                     </StringInput>
                 </div>
                 <div class="field col-6">
-                    <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'"></StringInput>
+                    <StringInput
+                        noLabel
+                        :field="model?.email"
+                        :placeholder="model.email.label + '*'"
+                    ></StringInput>
                 </div>
                 <div class="field col-6">
-                    <PhoneInput noLabel :field="model?.phone" :placeholder="model.phone.label + '*'" defaultCountry="AE"
-                        defaultCallingCode="971">
+                    <PhoneInput
+                        noLabel
+                        :field="model?.phone"
+                        :placeholder="model.phone.label + '*'"
+                        defaultCountry="AE"
+                        defaultCallingCode="971"
+                    >
                     </PhoneInput>
                 </div>
                 <div class="field col-12">
-                    <div v-if="types.length > 0" class="filter" :class="{ 'active': activeDropDown == 'type' }">
-                        <div class="select" @click="setActive('type')">
+                    <div
+                        v-if="types.length > 0"
+                        class="filter"
+                        :class="{ 'active': activeDropDown == 'type' }"
+                    >
+                        <div
+                            class="select"
+                            @click="setActive('type')"
+                        >
                             <p>{{ activeType }}</p>
                         </div>
-                        <div class="dropdown" :class="{ 'active': activeDropDown == 'type' }">
-                            <div v-for="(item, i) in types" :key="i" class="dropdown-item"
-                                :class="{ 'active': activeType == item.label }" @click="setFieldValue('type', item)">
+                        <div
+                            class="dropdown"
+                            :class="{ 'active': activeDropDown == 'type' }"
+                        >
+                            <div
+                                v-for="(item, i) in types"
+                                :key="i"
+                                class="dropdown-item"
+                                :class="{ 'active': activeType == item.label }"
+                                @click="setFieldValue('type', item)"
+                            >
                                 <span>{{ item.label }}</span>
                             </div>
                         </div>
@@ -102,13 +138,24 @@ newModel()
                     </SelectInput>-->
                 </div>
                 <div class="field col-12">
-                    <StringInput noLabel :field="model?.property_address"
-                        :placeholder="model.property_address.label + '*'">
+                    <StringInput
+                        noLabel
+                        :field="model?.property_address"
+                        :placeholder="model.property_address.label + '*'"
+                    >
                     </StringInput>
                 </div>
             </div>
+            <RecaptchaInput :field="model.recap">
+            </RecaptchaInput>
+
             <div class="feet">
-                <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Submit</Button>
+                <Button
+                    type="submit"
+                    ref="buttonElt"
+                    :text="''"
+                    :loading-text="'SENDING...'"
+                >Submit</Button>
                 <span class="txt">By clicking Submit, you agree to our Terms & Privacy Policy.</span>
             </div>
         </form>

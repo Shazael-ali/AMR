@@ -11,6 +11,7 @@ import TextInput from '@/modules/form/components/TextInput.vue';
 import PhoneInput from '@/modules/form/components/PhoneInput.vue';
 import FileInput from '@/modules/upload/components/form/FileInput.vue';
 import { metadata } from '@/lib/metadata';
+import RecaptchaInput from '@/modules/form/components/RecaptchaInput.vue';
 
 const [model, newModel, destroyModel] = createModel(CareerForm)
 
@@ -84,31 +85,60 @@ newModel({
         <div class="container">
             <p><b>Interested in our job?</b> Apply Now</p>
             <div class="form-body">
-                <form @submit.prevent="send" v-if="model">
+                <form
+                    @submit.prevent="send"
+                    v-if="model"
+                >
                     <div class="row">
                         <div class="field col-12 col-md-4">
-                            <StringInput noLabel :field="model?.fullName" :placeholder="model.fullName.label + '*'">
+                            <StringInput
+                                noLabel
+                                :field="model?.fullName"
+                                :placeholder="model.fullName.label + '*'"
+                            >
                             </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <StringInput noLabel :field="model?.email" :placeholder="model.email.label + '*'">
+                            <StringInput
+                                noLabel
+                                :field="model?.email"
+                                :placeholder="model.email.label + '*'"
+                            >
                             </StringInput>
                         </div>
                         <div class="field col-12 col-md-4">
-                            <PhoneInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label + '*'"
-                                defaultCountry="AE" defaultCallingCode="971">
+                            <PhoneInput
+                                noLabel
+                                :field="model?.phoneNumber"
+                                :placeholder="model.phoneNumber.label + '*'"
+                                defaultCountry="AE"
+                                defaultCallingCode="971"
+                            >
                             </PhoneInput>
                         </div>
                         <div class="field col-12">
-                            <div v-if="languages.length > 0" class="filter"
-                                :class="{ 'active': activeDropDown == 'language' }">
-                                <div class="select" @click="setActive('type')">
+                            <div
+                                v-if="languages.length > 0"
+                                class="filter"
+                                :class="{ 'active': activeDropDown == 'language' }"
+                            >
+                                <div
+                                    class="select"
+                                    @click="setActive('type')"
+                                >
                                     <p>{{ activeLanguage }}</p>
                                 </div>
-                                <div class="dropdown" :class="{ 'active': activeDropDown == 'type' }">
-                                    <div v-for="(item, i) in languages" :key="i" class="dropdown-item"
+                                <div
+                                    class="dropdown"
+                                    :class="{ 'active': activeDropDown == 'type' }"
+                                >
+                                    <div
+                                        v-for="(item, i) in languages"
+                                        :key="i"
+                                        class="dropdown-item"
                                         :class="{ 'active': activeLanguage == item.label }"
-                                        @click="setFieldValue('language', item)">
+                                        @click="setFieldValue('language', item)"
+                                    >
                                         <span>{{ item.label }}</span>
                                     </div>
                                 </div>
@@ -118,12 +148,24 @@ newModel({
                             </SelectInput>-->
                         </div>
                         <div class="field col-12 col-md-4">
-                            <FileInput noLabel :field="model?.cv" :placeholder="model.cv.label + '*'">
+                            <FileInput
+                                noLabel
+                                :field="model?.cv"
+                                :placeholder="model.cv.label + '*'"
+                            >
                             </FileInput>
                         </div>
                     </div>
+
+                    <RecaptchaInput :field="model.recap"></RecaptchaInput>
+
                     <div class="feet">
-                        <Button type="submit" ref="buttonElt" :text="''" :loading-text="'SENDING...'">Send</Button>
+                        <Button
+                            type="submit"
+                            ref="buttonElt"
+                            :text="''"
+                            :loading-text="'SENDING...'"
+                        >Send</Button>
                     </div>
                 </form>
             </div>
