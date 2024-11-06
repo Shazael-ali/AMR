@@ -32,7 +32,11 @@
 					<div class="col col-12 col-md-4">
 						<div class="cont">
 
-							<img src="{{model.attrs.developerLogo}}" alt="">
+							{% if model.attrs.developerLogo.url %}
+								<img src="{{model.attrs.developerLogo.url}}" alt="">
+							{% else %}
+								<img src="{{model.attrs.developerLogo}}" alt="">
+							{% endif %}
 
 							<div class="handover">
 								<h3>Handover Date</h3>
