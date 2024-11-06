@@ -1,0 +1,2 @@
+import{c as o}from"../chunk/app.js";import{_ as t}from"../chunk/_plugin-vue_export-helper.js";import{b as r,i as e}from"../chunk/m61ceae0cdb8e6df7.js";import"../chunk/mb6f507e4d5e19ce4.js";import"../chunk/m5eedc84f1d9cf4a5.js";import"../chunk/mab48980fd978ea77.js";import"../chunk/mf3266369c559e50d.js";import"../chunk/m63717f2845942ddd.js";import"../chunk/m3cc5601133966516.js";const i={},p={id:"layout"};function c(_,a){return r(),e("div",p," hii ")}const m=t(i,[["render",c],["__file","layout.vue"]]),n=o("layout",m);n.mount();
+//# sourceMappingURL=layout.js.map
