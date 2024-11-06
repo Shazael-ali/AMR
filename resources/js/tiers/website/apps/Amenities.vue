@@ -112,6 +112,16 @@ const slideRight = () => {
         font-size: 15px;
     }
 
+    @include max-screen(1600px) {
+        background-size: contain;
+        height: 160px;
+    }
+
+    @include xs {
+        height: 85px;
+        font-size: 11px;
+    }
+
     .title {
         display: flex;
         justify-content: center;
