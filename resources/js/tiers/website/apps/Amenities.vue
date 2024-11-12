@@ -101,20 +101,25 @@ const slideRight = () => {
     background-image: url("#{$imagesPath}/background-slider.png");
     background-repeat: no-repeat;
     width: 100%;
-    height: 190px;
+    padding-right: 30%;
+    background-size: contain;
+    height: 160px;
     font-weight: 600;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-right: 10%;
 
-    @include max-screen(990px) {
-        font-size: 15px;
-    }
+
 
     @include max-screen(1600px) {
         background-size: contain;
-        height: 160px;
+        height: 142px;
+        font-size: 17px;
+        padding-right: 10%;
+    }
+
+    @include max-screen(990px) {
+        font-size: 15px;
     }
 
     @include max-screen(578px) {

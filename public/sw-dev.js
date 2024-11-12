@@ -136,7 +136,7 @@ define(['./workbox-f814c1de'], (function (workbox) { 'use strict';
     "revision": "098565e6a3230d3b1a9f50439ead35b2"
   }, {
     "url": "images/background-slider.png",
-    "revision": "c7a10dba0eecdbbfdc07abc68e706759"
+    "revision": "9641a01422d2bf59bb08a9146a8f38d8"
   }, {
     "url": "images/bathroom.svg",
     "revision": "be731c99e93ba5b503f566effd639fd5"

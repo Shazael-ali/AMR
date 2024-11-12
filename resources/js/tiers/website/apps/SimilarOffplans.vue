@@ -190,7 +190,7 @@ const create = () => {
                                         </div>
 
                                         <div class="detail">
-                                            <div class="title">Price:</div>
+                                            <div class="title">Starting Price:</div>
                                             <div class="result">AED
                                                 {{ offplan.attrs.price }}
                                             </div>
