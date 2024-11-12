@@ -1,5 +1,5 @@
 <p>Dear Admin,</p>
-<p>You have received a request from <?= $data['first_name'] . " " . $data['last_name']; ?> to assess their appointment. They have requested an AMR (Automated Media Review) to review their booking.</p>
+<p>You have received a request from <?= $data['first_name'] . " " . $data['last_name']; ?> to assess their appointment. They have requested a AMR to review their booking.</p>
 <p>Customer Details:</p>
 <ul>
     <li>Customer Name: <?= $data['first_name'] . " " . $data['last_name']; ?></li>
