@@ -1,2 +1,0 @@
-import{a as t}from"./model.js";class i extends t{get defaultMessage(){return"{attribute} is invalid email"}validate(){return new Promise(e=>{e(!this.field.value||this.regExp.test(String(this.field.value).toLowerCase()))})}get regExp(){return/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/}}export{i as E};
-//# sourceMappingURL=email.js.map

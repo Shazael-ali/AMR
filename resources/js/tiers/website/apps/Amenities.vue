@@ -57,11 +57,16 @@ const slideRight = () => {
                 :key="item.id"
                 class="amenities-slide"
             >
-                <div class="edge">
-                    <div class="title">
-                        <p>{{ item }} </p>
+
+
+                <div class="container-edge">
+                    <div class="edge">
+                        <div class="title">
+                            <p>{{ item }} </p>
+                        </div>
                     </div>
                 </div>
+
             </SplideSlide>
 
         </Splide>
@@ -90,50 +95,58 @@ const slideRight = () => {
 
 
 .splide__slide {
+    width: 37% !important;
+
+
+
     @include max-screen(990px) {
-        width: 57% !important;
+        width: 67% !important;
+    }
+
+    @include min-screen(1600px) {
+        width: 26% !important;
+    }
+
+    @include xs {
+        width: 90% !important;
+    }
+
+    .container-edge {
+        width: 360px;
+        height: 170px;
+
+        .edge {
+            font-size: 20px;
+            background-image: url("#{$imagesPath}/backgroud_slider.png");
+            background-repeat: no-repeat;
+            width: 100%;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background-size: contain;
+
+            @include max-screen(1600px) {
+                font-size: 17px;
+            }
+
+            @include max-screen(990px) {
+                font-size: 15px;
+            }
+
+            .title {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+        }
     }
 
 }
 
-.edge {
-    font-size: 20px;
-    background-image: url("#{$imagesPath}/background-slider.png");
-    background-repeat: no-repeat;
-    width: 100%;
-    padding-right: 30%;
-    background-size: contain;
-    height: 160px;
-    font-weight: 600;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
-
-
-    @include max-screen(1600px) {
-        background-size: contain;
-        height: 142px;
-        font-size: 17px;
-        padding-right: 10%;
-    }
-
-    @include max-screen(990px) {
-        font-size: 15px;
-    }
-
-    @include max-screen(578px) {
-        height: 85px;
-        font-size: 11px;
-    }
-
-    .title {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-}
 
 .container-arrow {
     display: flex;
