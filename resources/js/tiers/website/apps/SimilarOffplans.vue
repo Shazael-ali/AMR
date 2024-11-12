@@ -84,17 +84,6 @@ const create = () => {
 
             .cont {
                 display: flex;
-
-                p {
-                    max-height: 10.5em;
-                    overflow: hidden;
-                    line-height: 1.5;
-                    display: -webkit-box;
-                    -webkit-box-orient: vertical;
-                    -webkit-line-clamp: 8;
-                    text-overflow: ellipsis;
-                }
-
             }
         }
     }
