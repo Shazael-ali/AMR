@@ -97,8 +97,6 @@ const slideRight = () => {
 .splide__slide {
     width: 37% !important;
 
-
-
     @include max-screen(990px) {
         width: 67% !important;
     }
