@@ -76,7 +76,6 @@ class DefaultController extends Controller
                 return $this->redirect(Yii::$app->user->returnUrl ?: Yii::$app->homeUrl);
             }
 
-            //    return $this->redirect(['/default/index']);
         }
 
         if (isPost()) {
@@ -237,6 +236,12 @@ class DefaultController extends Controller
         }, Category::findOne($listingTypesRef->value)->children);
 
         $residentials = TypeList::find()->where(['type' => 'residentials', 'status' => 'accepted'])->all();
+
+        // foreach ($residentials as $residential){
+        //     print_r($residential->label);
+        //     echo '<br>';
+        // }
+        // exit;
         $commertials = TypeList::find()->where(['type' => 'commercials', 'status' => 'accepted'])->all();
 
 
@@ -269,6 +274,7 @@ class DefaultController extends Controller
             ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value])
             ->cache(true, $dependency)
             ->all();
+
 
 
         return $this->render("offplans.twig", ['offplans' => $offPlans]);

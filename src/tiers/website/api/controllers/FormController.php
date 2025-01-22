@@ -22,7 +22,6 @@ class FormController extends Controller
         error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_DEPRECATED);
         }
 
-        // return parent::beforeAction($action);
         try {
             $url = 'https://www.google.com/recaptcha/api/siteverify';
             $data = [

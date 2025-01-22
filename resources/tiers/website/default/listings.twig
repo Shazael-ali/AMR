@@ -1,11 +1,13 @@
 {{ "Listings" | title }}
 {{ seo('listings-' ~ activeCategory.title, this.title, "", [], true) }}
 {% if isAuth() %}
-{% set wishlistItems = getWishlistItems(identity().id) %}
+	{% set wishlistItems = getWishlistItems(identity().id) %}
 {% else %}
-{% set wishlistItems = [] %}
+	{% set wishlistItems = [] %}
 {% endif %}
 <section class="AMR-LISTINGS">
-    {{"website/Listings" |
+	{{"website/Listings" |
     vue({wishlistItems:wishlistItems,listings:listings,listingsCount:listingsCount,isThereMore:isThereMore,countries:countries,propertyTypes:propertyTypes,listingTypes:listingTypes,activeCategory:activeCategory,residentials:residentials,commertials:commertials})}}
 </section>
+
+{{ listingsCount }}

@@ -135,6 +135,7 @@ const setActive = (active: string) => {
             ToggleButtonElt.value.closed()
         }
     }
+    console.log('activeDropDown', active);
     activeDropDown.value = activeDropDown.value === active ? null : active;
 };
 
@@ -309,6 +310,7 @@ onMounted(() => {
 })
 
 newModel({ listingType: props.activeCategory.category_id })
+console.log(props.activeCategory.category_id)
 </script>
 <style scoped lang="scss">
 #map {
@@ -319,6 +321,7 @@ newModel({ listingType: props.activeCategory.category_id })
 <template>
     <div class="container">
         <div class="head">
+
             <h1>Properties for {{ activeCategoryTitle.toLowerCase() }}</h1>
             <p> {{ numberWithCommas(listingsCount) }} Properties found in</p>
         </div>

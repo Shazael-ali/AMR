@@ -1,1 +1,1 @@
-import{_ as t}from"./_plugin-vue_export-helper.js";import{b as o,i as r,D as s}from"./m61ceae0cdb8e6df7.js";const n={};function a(e,c){return o(),r("button",s({type:"button",class:"btn-close","aria-label":"Close"},e.$attrs),null,16)}const m=t(n,[["render",a]]);export{m as C};
+import{_ as t}from"./_plugin-vue_export-helper.js";import{b as o,i as r,E as s}from"./m61ceae0cdb8e6df7.js";const n={};function a(e,c){return o(),r("button",s({type:"button",class:"btn-close","aria-label":"Close"},e.$attrs),null,16)}const m=t(n,[["render",a]]);export{m as C};

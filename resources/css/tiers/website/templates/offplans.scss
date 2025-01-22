@@ -1,9 +1,11 @@
 .route-default-off-plan {
 	.body-wrapper {
 		.offplans-section {
-			padding: 10rem 0;
-
-			.container {
+			padding: 2rem 0;
+			.message {
+				margin-bottom: 20rem;
+			}
+			.off-plan-container {
 				display: grid;
 				grid-template-columns: 24% 24% 24% 24%;
 				justify-content: space-between;
