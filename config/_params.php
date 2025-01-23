@@ -26,6 +26,7 @@ return function () {
         'register_senderName'=>env('EMAIL_SENDER_NAME_REG'),
         'register_senderEmail'=>env('EMAIL_SENDER_EMAIL_REG'),
         'captchaSecretKey' => env('RECAPTCHA_SECRETE_KEY'),
+        'amr_access_token' => env('AMR_ACCESS_TOKEN')
 
 
     ];

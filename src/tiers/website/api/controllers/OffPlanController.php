@@ -3,13 +3,14 @@
 namespace app\tiers\website\api\controllers;
 
 use app\components\Api;
-use app\components\inherits\rest\controller;
+use app\components\inherits\rest\Controller;
 use app\models\Category;
 use app\models\Content;
 use app\models\Setting;
 use app\enums\ContentStatus;
 use app\models\TypeList;
 use Dotenv\Parser\Value;
+use Exception;
 use yii\caching\Dependency;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
@@ -18,21 +19,29 @@ use yii\helpers\Console;
 class OffPlanController extends Controller
 {
 
-    public function actionGetDeveloper()
+    public function actionGetDeveloper($size = 10000)
     {
-
         $header = [
             'Content-type' => 'application/json',
-            "X-PIXXI-TOKEN" => "jp68X9QuZBi5y-VFa1zU9PRs4ifajQwH"
-            // 'X-PIXXI_TOKEN'=> 'jp68X9QuZBi5y-VFa1zU9PRs4ifajQwH'
+            "X-PIXXI-TOKEN" => param('amr_access_token')
         ];
 
-        $response = Api::post('https://dataapi.pixxicrm.ae/pixxiapi/v1/developer/list', $header, ['size' => 10000]);
+        $url = 'https://dataapi.pixxicrm.ae/pixxiapi/v1/developer/list';
+        $payload = ['size' => $size];
 
-        // echo Console::ansiFormat("Request developers Results:", [Console::FG_YELLOW]) . "\n";
-        //   //  print_r( $response->data['data']);
-        //     print_r($response->data['data']['list']);
-        //     // exit;
+
+        $response = Api::post('https://dataapi.pixxicrm.ae/pixxiapi/v1/developer/list', $header, ['size' => $size]);
+        try {
+            $response = Api::post($url, $header, $payload);
+            if (isset($response->data['data']['list'])) {
+                return $response->data['data']['list'];
+            } else {
+                throw new Exception('Invalid response ');
+            }
+        } catch (Exception $e) {
+            error_log('API request failed:' / $e->getMessage());
+            return [];
+        }
         return $response->data['data']['list'];
     }
 
@@ -52,8 +61,6 @@ class OffPlanController extends Controller
                 WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
             'params' => [':offplan' => $offplan->id],
         ]);
-
-
 
         $offPlans = Content::find()
             ->joinWith(['contentCategories contentCategories'])
@@ -86,13 +93,13 @@ class OffPlanController extends Controller
     }
 
 
-    public function actionGetResidentials(){
-       return  TypeList::find()->where(['type'=> 'residentials','status'=>'accepted'])->all();
-
+    public function actionGetResidentials()
+    {
+        return  TypeList::find()->where(['type' => 'residentials', 'status' => 'accepted'])->all();
     }
 
-    public function actionGetCommertials(){
+    public function actionGetCommertials()
+    {
         return  TypeList::find()->where(['type' => 'commercials', 'status' => 'accepted'])->all();
-
     }
 }
