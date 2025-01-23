@@ -2,12 +2,11 @@ import { api } from "@/lib/api"
 import { defineStore } from "pinia"
 import { ref, shallowRef } from "vue"
 import { rooms } from "@/lib/helper/property"
-import { useRouter } from "vue-router"
 import { areas } from "@/lib/vars"
 
 export const useOffPlaneStore = defineStore("offPlan", () => {
 	const page = ref<number>(1)
-	const perPage = ref<number>(8)
+	const perPage = ref<number>(4)
 	const pages = ref<number>(0)
 	const total = ref<number>(0)
 	const contents = shallowRef<any[]>([])
@@ -41,25 +40,25 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 
 	const setFieldValue = (type: string, data: any | null) => {
 		if (type === "developer") {
-			selectedDeveloper.value = data.name
+			selectedDeveloper.value = data?.name || "" // Reset to empty string if data is null
 		}
 		if (type === "handHover") {
-			selectedYear.value = data
+			selectedYear.value = data || ""
 		}
 		if (type === "PosthandHover") {
-			selectedPaymentPlan.value = data
+			selectedPaymentPlan.value = data || ""
 		}
 		if (type === "room") {
-			selectedRoom.value = data
+			selectedRoom.value = data || ""
 		}
 		if (type === "area") {
-			selectedArea.value = data
+			selectedArea.value = data || ""
 		}
 		if (type === "property") {
-			selectedPropertyType.value = data
+			selectedPropertyType.value = data || ""
 		}
 		if (type === "price") {
-			selectedPrice.value = data
+			selectedPrice.value = data || ""
 		}
 
 		// Call filter with all selected values
@@ -78,6 +77,21 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	const reset = () => {
 		contents.value = []
 		page.value = 1
+	}
+
+	const loadMore = () => {
+		if (page.value < pages.value) {
+			page.value++ // Increment the page number
+			filter(
+				selectedDeveloper.value,
+				selectedYear.value,
+				selectedPaymentPlan.value,
+				selectedRoom.value,
+				selectedArea.value,
+				selectedPropertyType.value,
+				selectedPrice.value,
+			)
+		}
 	}
 
 	const getYearRange = () => {
@@ -149,6 +163,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 				perPage.value = parseInt(header("x-pagination-per-page")) ?? 1
 				pages.value = parseInt(header("x-pagination-page-count")) ?? 0
 				contents.value = [...contents.value, ...data]
+				//btnElt.value.stop()
 			})
 			.catch((error) => {
 				console.error("API request error:", error)
@@ -210,5 +225,8 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		getCommercials,
 		commertialList,
 		residentialList,
+		loadMore,
+		page,
+		pages,
 	}
 })

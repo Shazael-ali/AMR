@@ -11,7 +11,7 @@ onMounted(() => {
 
 <template>
     <div
-        class="container off-plan-container message"
+        class="container off-plan-container "
         v-if="useOFFPlan.contents.length > 0"
     >
         <div v-for='offPlan in useOFFPlan.contents'>
@@ -89,12 +89,23 @@ onMounted(() => {
 
         </div>
     </div>
+
     <div
         v-else
         class="text-center message"
     >
         <h1> Can't find your property?<b>Please contact us</b></h1>
 
+    </div>
+    <!--Button Load More -->
+    <div class="container-loadMore">
+        <button
+            class="btn-loadMore"
+            v-if="useOFFPlan.page < useOFFPlan.pages"
+            @click="useOFFPlan.loadMore"
+        >
+            Load More
+        </button>
     </div>
 
 </template>

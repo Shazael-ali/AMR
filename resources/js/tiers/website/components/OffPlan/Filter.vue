@@ -5,6 +5,14 @@ import { onUnmounted, onMounted, ref } from 'vue';
 const offPlanStore = useOffPlaneStore();
 const activeDropdown = ref('');
 const activePropertyType = ref<string>('Property Type');
+const selectedDeveloper = ref<string>('Developer');
+const selectedHandoverYear = ref<string>('Hand Hover');
+const selectedPaymentPlan = ref<string>('Payment Plan');
+const selectedPriceRange = ref<string>('select price ');
+
+const selectedRooms = ref<string>('Room');
+const selectedArea = ref<string>('Area');
+const selectedPrice = ref<string>('Price');
 
 onMounted(() => {
     offPlanStore.getDevelopers();
@@ -39,13 +47,72 @@ onUnmounted(() => {
     document.removeEventListener('click', handleClickOutside);
 });
 
-// Define the missing functions
+// Set active dropdown
 const setActive = (dropdownName: string) => {
     activeDropdown.value = dropdownName;
 };
 
+// Set field value and update active property type
 const setFieldValue = (field: string, value: any) => {
+    switch (field) {
+        case 'propertyType':
+            activePropertyType.value = value || 'Property Type';
+            break;
+        case 'developer':
+            selectedDeveloper.value = value?.name || 'Developer';
+            break;
+        case 'handHover':
+            selectedHandoverYear.value = value || 'Hand Hover';
+            break;
+        case 'PosthandHover':
+            selectedPaymentPlan.value = value || 'Payment Plan';
+            break;
+        case 'room':
+            selectedRooms.value = value || 'Room';
+            break;
+        case 'area':
+            selectedArea.value = value || 'Area';
+            break;
+        case 'price':
+            selectedPrice.value = value || 'Price';
+            break;
+    }
     offPlanStore.setFieldValue(field, value);
+    activeDropdown.value = ''; // Close dropdown after selection
+};
+
+// Reset specific dropdown value
+const resetDropdown = (field: string) => {
+    switch (field) {
+        case 'developer':
+            selectedDeveloper.value = 'Developer';
+            offPlanStore.setFieldValue('developer', null);
+            break;
+        case 'handHover':
+            selectedHandoverYear.value = 'Hand Hover';
+            offPlanStore.setFieldValue('handHover', null);
+            break;
+        case 'PosthandHover':
+            selectedPaymentPlan.value = 'Payment Plan';
+            offPlanStore.setFieldValue('PosthandHover', null);
+            break;
+        case 'room':
+            selectedRooms.value = 'Room';
+            offPlanStore.setFieldValue('room', null);
+            break;
+        case 'area':
+            selectedArea.value = 'Area';
+            offPlanStore.setFieldValue('area', null);
+            break;
+        case 'price':
+            selectedPrice.value = 'Price';
+            offPlanStore.setFieldValue('price', null);
+            break;
+        case 'propertyType':
+            activePropertyType.value = 'Property Type';
+            offPlanStore.setFieldValue('propertyType', null);
+            break;
+    }
 };
 </script>
 
@@ -58,8 +125,7 @@ const setFieldValue = (field: string, value: any) => {
                 :class="{ 'active': activeDropdown === 'developers' }"
                 @click.stop="toggleDropdown('developers')"
             >
-                <p v-if="offPlanStore.selectedDeveloper">{{ offPlanStore.selectedDeveloper }}</p>
-                <p v-else>Developers</p>
+                <p>{{ selectedDeveloper }}</p>
             </div>
             <div
                 class="dropdown"
@@ -75,13 +141,18 @@ const setFieldValue = (field: string, value: any) => {
                         />
                     </div>
 
+                    <button
+                        class="reset-button"
+                        @click.stop="resetDropdown('developer')"
+                    >Reset</button>
+
                     <template v-if="offPlanStore.filteredDevelopers.length > 0">
                         <div
                             class="item"
                             v-for="developer in offPlanStore.filteredDevelopers"
                             :key="developer.id"
                         >
-                            <div @click.stop="offPlanStore.setFieldValue('developer', developer)">
+                            <div @click.stop="setFieldValue('developer', developer)">
                                 {{ developer.name }}
                             </div>
                         </div>
@@ -90,6 +161,7 @@ const setFieldValue = (field: string, value: any) => {
                         <div class="item">No developers found</div>
                     </template>
                 </template>
+
             </div>
         </div>
 
@@ -100,12 +172,16 @@ const setFieldValue = (field: string, value: any) => {
                 :class="{ 'active': activeDropdown === 'handover' }"
                 @click.stop="toggleDropdown('handover')"
             >
-                <p>Handover Year</p>
+                <p>{{ selectedHandoverYear }}</p>
             </div>
             <div
                 class="dropdown"
                 :class="{ 'visible': activeDropdown === 'handover' }"
             >
+                <button
+                    class="reset-button"
+                    @click.stop="resetDropdown('handHover')"
+                >Reset</button>
                 <template v-if="offPlanStore.getYearRange().length > 0">
                     <div
                         class="items"
@@ -114,12 +190,13 @@ const setFieldValue = (field: string, value: any) => {
                     >
                         <div
                             class="item"
-                            @click.stop="offPlanStore.setFieldValue('handHover', year)"
+                            @click.stop="setFieldValue('handHover', year)"
                         >
                             {{ year }}
                         </div>
                     </div>
                 </template>
+
             </div>
         </div>
 
@@ -130,20 +207,25 @@ const setFieldValue = (field: string, value: any) => {
                 :class="{ 'active': activeDropdown === 'payments' }"
                 @click.stop="toggleDropdown('payments')"
             >
-                <p>All Payments</p>
+                <p>{{ selectedPaymentPlan }}</p>
             </div>
             <div
                 class="dropdown"
                 :class="{ 'visible': activeDropdown === 'payments' }"
             >
+                <button
+                    class="reset-button"
+                    @click.stop="resetDropdown('PosthandHover')"
+                >Reset</button>
                 <div class="items">
                     <div
                         class="item"
-                        @click.stop="offPlanStore.setFieldValue('PosthandHover', 'havePaymentPlan')"
+                        @click.stop="setFieldValue('PosthandHover', 'havePaymentPlan')"
                     >
                         Post HandOver
                     </div>
                 </div>
+
             </div>
         </div>
 
@@ -154,21 +236,26 @@ const setFieldValue = (field: string, value: any) => {
                 :class="{ 'active': activeDropdown === 'rooms' }"
                 @click.stop="toggleDropdown('rooms')"
             >
-                <p>Rooms</p>
+                <p>{{ selectedRooms }}</p>
             </div>
             <div
                 class="dropdown"
                 :class="{ 'visible': activeDropdown === 'rooms' }"
             >
+                <button
+                    class="reset-button"
+                    @click.stop="resetDropdown('room')"
+                >Reset</button>
                 <div
                     v-for="room in offPlanStore.roomList"
                     :key="room.label"
                     class="item"
                 >
-                    <div @click.stop="offPlanStore.setFieldValue('room', room.label)">
+                    <div @click.stop="setFieldValue('room', room.label)">
                         {{ room.value }}
                     </div>
                 </div>
+
             </div>
         </div>
 
@@ -179,7 +266,7 @@ const setFieldValue = (field: string, value: any) => {
                 :class="{ 'active': activeDropdown === 'area' }"
                 @click.stop="toggleDropdown('area')"
             >
-                <p>Areas</p>
+                <p>{{ selectedArea }}</p>
             </div>
             <div
                 class="dropdown"
@@ -193,14 +280,19 @@ const setFieldValue = (field: string, value: any) => {
                         @click.stop
                     />
                 </div>
+                <button
+                    class="reset-button"
+                    @click.stop="resetDropdown('area')"
+                >Reset</button>
                 <div
                     v-for="area in offPlanStore.filterAreas"
                     class="item"
                 >
-                    <div @click.stop="offPlanStore.setFieldValue('area', area)">
+                    <div @click.stop="setFieldValue('area', area)">
                         {{ area }}
                     </div>
                 </div>
+
             </div>
         </div>
 
@@ -214,12 +306,7 @@ const setFieldValue = (field: string, value: any) => {
                 @click.stop="toggleDropdown('propertyTypeSplit')"
                 @click="setActive('propertyTypeSplit')"
             >
-                <template v-if="activePropertyType">
-                    <p>{{ activePropertyType }}</p>
-                </template>
-                <template v-else>
-                    <p>{{ activePropertyType }}</p>
-                </template>
+                <p>{{ activePropertyType }}</p>
             </div>
             <div
                 class="dropdown"
@@ -287,7 +374,7 @@ const setFieldValue = (field: string, value: any) => {
                     <div class="col-12">
                         <button
                             class="reset-button"
-                            @click="setFieldValue('propertyType', null)"
+                            @click="resetDropdown('propertyType')"
                         >Reset</button>
                     </div>
                 </div>
@@ -295,27 +382,61 @@ const setFieldValue = (field: string, value: any) => {
         </div>
 
         <!-- Price Filter -->
-        <div class="filter">
+        <!--<div class="filter">
             <div
                 class="select"
                 :class="{ 'active': activeDropdown === 'price' }"
                 @click.stop="toggleDropdown('price')"
             >
-                <p>Select Price</p>
+                <p>{{ selectedPrice }}</p>
             </div>
             <div
                 class="dropdown"
                 :class="{ 'visible': activeDropdown === 'price' }"
             >
+                <button
+                    class="reset-button"
+                    @click.stop="resetDropdown('price')"
+                >Reset</button>
                 <div
                     v-for="room in offPlanStore.roomList"
                     :key="room.label"
                     class="item"
                 >
-                    <div @click.stop="offPlanStore.setFieldValue('price', room.label)">
+                    <div @click.stop="setFieldValue('price', room.label)">
                         {{ room.value }}
                     </div>
                 </div>
+
+            </div>
+        </div>-->
+        <div class="filter">
+            <div
+                class="select"
+                :class="{ 'active': activeDropdown === 'priceRange' }"
+                @click.stop="toggleDropdown('priceRange')"
+            >
+                <p>{{ selectedPriceRange }}</p>
+            </div>
+            <div
+                class="dropdown"
+                :class="{ 'visible': activeDropdown === 'priceRange' }"
+            >
+                <div class="price-range">
+                    <input
+                        type="number"
+                        placeholder="Min Price"
+                    />
+                    <span>-</span>
+                    <input
+                        type="number"
+                        placeholder="Max Price"
+                    />
+                </div>
+                <button
+                    class="reset-button"
+                    @click.stop="resetDropdown('priceRange')"
+                >Reset</button>
             </div>
         </div>
     </div>
