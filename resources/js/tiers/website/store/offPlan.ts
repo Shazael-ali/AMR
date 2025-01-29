@@ -1,12 +1,12 @@
 import { api } from "@/lib/api"
 import { defineStore } from "pinia"
-import { ref, shallowRef } from "vue"
-import { rooms } from "@/lib/helper/property"
+import { onMounted, ref, shallowRef } from "vue"
+import { price, rooms } from "@/lib/helper/property"
 import { areas } from "@/lib/vars"
 
 export const useOffPlaneStore = defineStore("offPlan", () => {
 	const page = ref<number>(1)
-	const perPage = ref<number>(4)
+	const perPage = ref<number>(8)
 	const pages = ref<number>(0)
 	const total = ref<number>(0)
 	const contents = shallowRef<any[]>([])
@@ -21,9 +21,12 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	const selectedRoom = ref<string>("")
 	const selectedArea = ref<string>("")
 	const selectedPropertyType = ref<string>("")
-	const selectedPrice = ref<string>("")
+	const selectedMinPrice = ref<string>("")
+	const selectedMaxPrice = ref<string>("")
+
 	const roomList = ref<any[]>(rooms)
 	const areaList = ref<string[]>(areas)
+	const priceList = ref<any[]>(price)
 
 	const filterDeveloper = (event: Event) => {
 		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
@@ -31,6 +34,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 			developer.name.toLowerCase().includes(searchKeyword),
 		)
 	}
+
 	const filterByArea = (event: Event) => {
 		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
 		filterAreas.value = areaList.value.filter((area) =>
@@ -39,38 +43,34 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	}
 
 	const setFieldValue = (type: string, data: any | null) => {
-		if (type === "developer") {
-			selectedDeveloper.value = data?.name || "" // Reset to empty string if data is null
-		}
-		if (type === "handHover") {
-			selectedYear.value = data || ""
-		}
-		if (type === "PosthandHover") {
-			selectedPaymentPlan.value = data || ""
-		}
-		if (type === "room") {
-			selectedRoom.value = data || ""
-		}
-		if (type === "area") {
-			selectedArea.value = data || ""
-		}
-		if (type === "property") {
-			selectedPropertyType.value = data || ""
-		}
-		if (type === "price") {
-			selectedPrice.value = data || ""
+		switch (type) {
+			case "developer":
+				selectedDeveloper.value = data?.name || ""
+				break
+			case "handHover":
+				selectedYear.value = data || ""
+				break
+			case "PosthandHover":
+				selectedPaymentPlan.value = data || ""
+				break
+			case "room":
+				selectedRoom.value = data || ""
+				break
+			case "area":
+				selectedArea.value = data || ""
+				break
+			case "propertyType":
+				selectedPropertyType.value = data || ""
+				break
+			case "minPrice":
+				selectedMinPrice.value = data || ""
+				break
+			case "maxPrice":
+				selectedMaxPrice.value = data || ""
+				break
 		}
 
-		// Call filter with all selected values
-		filter(
-			selectedDeveloper.value,
-			selectedYear.value,
-			selectedPaymentPlan.value,
-			selectedRoom.value,
-			selectedArea.value,
-			selectedPropertyType.value,
-			selectedPrice.value,
-		)
+		applyFilters()
 		reset()
 	}
 
@@ -81,16 +81,8 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 
 	const loadMore = () => {
 		if (page.value < pages.value) {
-			page.value++ // Increment the page number
-			filter(
-				selectedDeveloper.value,
-				selectedYear.value,
-				selectedPaymentPlan.value,
-				selectedRoom.value,
-				selectedArea.value,
-				selectedPropertyType.value,
-				selectedPrice.value,
-			)
+			page.value++
+			applyFilters()
 		}
 	}
 
@@ -104,66 +96,62 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		return yearRange
 	}
 
+	onMounted(() => {
+		applyFilters()
+	})
 	let xhr: any = null
-	const filter = (
-		developerKeyword: string | null,
-		year: string | null,
-		paymentPlan: string | null,
-		room: string | null,
-		area: string | null,
-		propertyType: string | null,
-		price: string | null,
-	) => {
+	const applyFilters = () => {
+		console.log(xhr)
 		if (xhr) {
 			xhr.abort()
 		}
-
+		console.log("page", page)
+		console.log("pages", pages)
 		const params: string[] = [
 			"expand=local",
 			`page=${page.value}`,
 			`per-page=${perPage.value}`,
 		]
 
-		if (developerKeyword) {
-			params.push(`keyword=${developerKeyword.trim()}`)
+		if (selectedDeveloper.value) {
+			params.push(`developer=${selectedDeveloper.value}`)
 		}
-		if (year) {
-			params.push(`handover=${year}`)
+		if (selectedYear.value) {
+			params.push(`handover=${selectedYear.value}`)
 		}
-		if (paymentPlan) {
-			params.push(`posthandover=${paymentPlan.trim()}`)
+		if (selectedPaymentPlan.value) {
+			params.push(`posthandover=${selectedPaymentPlan.value.trim()}`)
 		}
-		if (room) {
-			params.push(`room=${room}`)
+		if (selectedRoom.value) {
+			params.push(`room=${selectedRoom.value}`)
 		}
-		if (area) {
-			params.push(`area=${area}`)
+		if (selectedArea.value) {
+			params.push(`area=${selectedArea.value}`)
 		}
-		if (propertyType) {
-			params.push(`propertyType=${propertyType}`)
+		if (selectedPropertyType.value) {
+			params.push(`propertyType=${selectedPropertyType.value}`)
 		}
-		if (price) {
-			params.push(`price=${price}`)
+		if (selectedMinPrice.value) {
+			params.push(`minPrice=${selectedMinPrice.value}`)
+		}
+		if (selectedMaxPrice.value) {
+			params.push(`maxPrice=${selectedMaxPrice.value}`)
 		}
 
-		// Construct the URL with all the parameters
 		const url = `/off-plan/filter?${params.join("&")}`
 
-		// Update the browser URL using Vue Router
-		// router.push({
-		// 	path: "/off-plan",
-		// 	query: Object.fromEntries(params.map((param) => param.split("="))),
-		// })
-
-		api()
+		xhr = api()
 			.get(url, {})
 			.then(({ data, header }: any) => {
+				console.log("per page", perPage.value)
+				console.log("pages", pages)
 				total.value = parseInt(header("x-pagination-total-count")) ?? 0
 				page.value = parseInt(header("x-pagination-current-page")) ?? 1
 				perPage.value = parseInt(header("x-pagination-per-page")) ?? 1
 				pages.value = parseInt(header("x-pagination-page-count")) ?? 0
+				console.log("per page", perPage.value)
+				console.log("pages", pages.value)
 				contents.value = [...contents.value, ...data]
-				//btnElt.value.stop()
 			})
 			.catch((error) => {
 				console.error("API request error:", error)
@@ -172,6 +160,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 				xhr = null
 			})
 	}
+
 	const getResidentials = () => {
 		api()
 			.get("off-plan/get-residentials")
@@ -187,7 +176,6 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		api()
 			.get("off-plan/get-commertials")
 			.then((res: any) => {
-				console.log(res)
 				commertialList.value = res.data
 			})
 			.catch((error) => {
@@ -209,7 +197,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 
 	return {
 		getDevelopers,
-		filter,
+		applyFilters,
 		contents,
 		developersContent,
 		filterDeveloper,
@@ -219,6 +207,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		getYearRange,
 		roomList,
 		areaList,
+		priceList,
 		filterAreas,
 		filterByArea,
 		getResidentials,

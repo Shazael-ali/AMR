@@ -68,7 +68,7 @@ $content->col3()->field('developerLogo')->label('Developer Logo')->type('image')
 $floorPlans = $setting->repeater("floorPlans");
 $content->col1()->field("floorPlans")->label("Floor Plans ( OFF-PLAN )")->type("repeater")->defaultValue([])->prop("layout", [
     [
-        $floorPlans->field("name")->label("Name")->type("string")->toArray()
+        $floorPlans->field("rooms")->label("Room")->type("string")->toArray()
     ],
     [
         $floorPlans->field("planImages")->label("Plan Images")->type("string")->toArray()
@@ -76,12 +76,11 @@ $content->col1()->field("floorPlans")->label("Floor Plans ( OFF-PLAN )")->type("
 ]);
 
 
-$floorPlans = $setting->repeater("floorPlans");
-$content->col2()->field("paymentPlans")->label("Payment Plans (OFF_PLAN)")->type("repeater")->defaultValue([])->prop("layout", [
-    [
-        $floorPlans->field("payment")->label("Payment")->type("string")->toArray()
-    ]
-]);
+$content->col2()->field('firstInstallment')->label('First Installment in % (OFF_PLAN)')->type('string');
+$content->col2()->field('underConstruction')->label('Under Construction in % (OFF_PLAN)')->type('string');
+$content->col2()->field('OnHandOver')->label('On Hand Over in % (OFF_PLAN)')->type('string');
+$content->col2()->field('PostHandOver')->label('Post Hand Hover in % (OFF_PLAN)')->type('string');
+
 $content->col3()->field('handoverTime')->label('Handover Time (OFF_PLAN)')->type('string');
 $content->col3()->field('totalUnits')->label('Total Units (OFF_PLAN)')->type('string');
 

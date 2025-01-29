@@ -1,10 +1,10 @@
 /**
  * TypeList.vue Startup File
  *
- * @project AMR
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, July 11, 2024 at 02:40 PM GMT+3
+ * @since Tuesday, January 28, 2025 at 10:50 AM GMT+2
  *
  */
 

@@ -196,38 +196,46 @@ class Pixxi extends Component
                         $attrs['serviceCharge'] = $options['serviceCharge'];
                         $floorPlans = [];
                         foreach ($options['floorPlan'] as $floorPlan) {
+                            if ($floorPlan['name'] === 'Studio') {
+                                $room = 'studio';
+                            } else {
+                                $room = $floorPlan['name'][0];
+                            }
                             $floorPlans[] = [
-                                'name' => $floorPlan['name'],
+
+                                //'name' => $floorPlan['name'],
+                                'rooms'=>$room,
                                 'planImages' => implode(',', $floorPlan['imgUrl'])
                             ];
                         }
                         $attrs['floorPlans'] = $floorPlans;
                         $paymentPlan = Json::decode($options['paymentPlan']);
-                        $paymentPlans = [];
+
+
                         foreach ($paymentPlan as $key => $value) {
                             switch ($key) {
                                 case 'one':
-                                    $payment = 'First Installment ' . $value;
+                                   // $payment = 'First Installment ' . $value;
+                                    $attrs['firstInstallment']= $value ;
                                     break;
                                 case 'two':
-                                    $payment = 'Under Construction ' . $value;
+                                   // $payment = 'Under Construction ' . $value;
+                                    $attrs['underConstruction'] = $value;
                                     break;
                                 case 'three':
-                                    $payment = 'On Handover ' . $value;
+                                   // $payment = 'On Handover ' . $value;
+                                    $attrs['OnHandOver'] = $value;
                                     break;
                                 case 'four':
-                                    $payment = 'Post Handover ' . $value;
+                                    // $payment = 'Post Handover ' . $value;
+                                    $attrs['PostHandOver'] = $value;
                                     break;
-                                default:
-                                    $payment = false;
+
                             }
-                            if ($payment) {
-                                $paymentPlans[] = [
-                                    'payment' => $payment . '%'
-                                ];
-                            }
-                            $attrs['paymentPlans'] = $paymentPlans;
+
                         }
+
+
                     }
 
                     $attrs['totalFloor'] = $options['totalFloor'];
@@ -328,39 +336,40 @@ class Pixxi extends Component
                         $attrs['bedroomMax'] = $options['bedroomMax'];
                         $attrs['bedroomMin'] = $options['bedroomMin'];
                         $attrs['serviceCharge'] = $options['serviceCharge'];
+
+
                         $floorPlans = [];
                         foreach ($options['floorPlan'] as $floorPlan) {
+                            if($floorPlan['name'] === 'Studio'){
+                                  $room = 'studio';
+                            }else{
+                                $room = $floorPlan['name'][0];
+                            }
                             $floorPlans[] = [
-                                'name' => $floorPlan['name'],
+                                'rooms' => $room,
                                 'planImages' => implode(',', $floorPlan['imgUrl'])
                             ];
                         }
                         $attrs['floorPlans'] = $floorPlans;
                         $paymentPlan = Json::decode($options['paymentPlan']);
-                        $paymentPlans = [];
                         foreach ($paymentPlan as $key => $value) {
                             switch ($key) {
                                 case 'one':
-                                    $payment = 'First Installment ' . $value;
+
+                                    $attrs['firstInstallment'] = $value;
                                     break;
                                 case 'two':
-                                    $payment = 'Under Construction ' . $value;
+
+                                    $attrs['underConstruction'] = $value;
                                     break;
                                 case 'three':
-                                    $payment = 'On Handover ' . $value;
+
+                                    $attrs['OnHandOver'] = $value;
                                     break;
                                 case 'four':
-                                    $payment = 'Post Handover ' . $value;
+                                    $attrs['PostHandOver'] = $value;
                                     break;
-                                default:
-                                    $payment = false;
                             }
-                            if ($payment) {
-                                $paymentPlans[] = [
-                                    'payment' => $payment . '%'
-                                ];
-                            }
-                            $attrs['paymentPlans'] = $paymentPlans;
                         }
                     }
                     //add mutual options

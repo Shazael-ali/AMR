@@ -4,8 +4,7 @@ import { useOffPlaneStore } from '../../store/offPlan';
 const useOFFPlan = useOffPlaneStore()
 
 onMounted(() => {
-    useOFFPlan.filter(null, null, null, null, null, null, null);
-
+    // useOFFPlan.applyFilters();
 })
 </script>
 
@@ -107,5 +106,8 @@ onMounted(() => {
             Load More
         </button>
     </div>
+
+    {{ useOFFPlan.page }}
+    {{ useOFFPlan.pages }}
 
 </template>

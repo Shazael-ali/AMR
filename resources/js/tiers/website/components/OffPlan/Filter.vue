@@ -8,11 +8,13 @@ const activePropertyType = ref<string>('Property Type');
 const selectedDeveloper = ref<string>('Developer');
 const selectedHandoverYear = ref<string>('Hand Hover');
 const selectedPaymentPlan = ref<string>('Payment Plan');
-const selectedPriceRange = ref<string>('select price ');
+
 
 const selectedRooms = ref<string>('Room');
 const selectedArea = ref<string>('Area');
-const selectedPrice = ref<string>('Price');
+const selectedPrice = ref<string>('Select price');
+const selectMinPrice = ref<string>('')
+const selectMaxPrice = ref<string>('')
 
 onMounted(() => {
     offPlanStore.getDevelopers();
@@ -52,6 +54,7 @@ const setActive = (dropdownName: string) => {
     activeDropdown.value = dropdownName;
 };
 
+
 // Set field value and update active property type
 const setFieldValue = (field: string, value: any) => {
     switch (field) {
@@ -73,9 +76,15 @@ const setFieldValue = (field: string, value: any) => {
         case 'area':
             selectedArea.value = value || 'Area';
             break;
-        case 'price':
-            selectedPrice.value = value || 'Price';
+        case 'minPrice':
+
+            selectMinPrice.value = value || 'Select Price';
             break;
+        case 'maxPrice':
+            selectMaxPrice.value = value || 'Select Price';
+            break;
+
+
     }
     offPlanStore.setFieldValue(field, value);
     activeDropdown.value = ''; // Close dropdown after selection
@@ -105,8 +114,11 @@ const resetDropdown = (field: string) => {
             offPlanStore.setFieldValue('area', null);
             break;
         case 'price':
-            selectedPrice.value = 'Price';
-            offPlanStore.setFieldValue('price', null);
+            selectedPrice.value = 'Select Price';
+            selectMinPrice.value = '';
+            selectMaxPrice.value = '';
+            offPlanStore.setFieldValue('minPrice', null);
+            offPlanStore.setFieldValue('maxPrice', null);
             break;
         case 'propertyType':
             activePropertyType.value = 'Property Type';
@@ -220,7 +232,7 @@ const resetDropdown = (field: string) => {
                 <div class="items">
                     <div
                         class="item"
-                        @click.stop="setFieldValue('PosthandHover', 'havePaymentPlan')"
+                        @click.stop="setFieldValue('PosthandHover', 'PostHandHover')"
                     >
                         Post HandOver
                     </div>
@@ -381,62 +393,97 @@ const resetDropdown = (field: string) => {
             </div>
         </div>
 
-        <!-- Price Filter -->
-        <!--<div class="filter">
+        <!-- Price Split Filter -->
+        <div
+            class="filter property-type-split"
+            :class="{ 'active': activeDropdown === 'priceSplit' || activeDropdown === 'minPrice' || activeDropdown === 'maxPrice' }"
+        >
             <div
                 class="select"
-                :class="{ 'active': activeDropdown === 'price' }"
-                @click.stop="toggleDropdown('price')"
+                @click.stop="toggleDropdown('priceSplit')"
+                @click="setActive('priceSplit')"
             >
-                <p>{{ selectedPrice }}</p>
+                <p v-if="selectMinPrice && selectMaxPrice">
+                    {{ parseInt(selectMinPrice).toLocaleString() }} - {{ parseInt(selectMaxPrice).toLocaleString() }}
+                </p>
+                <p v-else-if="selectMinPrice">
+                    Up to {{ parseInt(selectMinPrice).toLocaleString() }}
+                </p>
+                <p v-else-if='selectMaxPrice'>
+                    From To {{ parseInt(selectMaxPrice).toLocaleString() }}
+                </p>
+                <p v-else>{{ selectedPrice }}</p>
             </div>
             <div
                 class="dropdown"
-                :class="{ 'visible': activeDropdown === 'price' }"
+                style="min-width: 350px;"
+                :class="{ 'active': activeDropdown === 'priceSplit' || activeDropdown === 'minPrice' || activeDropdown === 'maxPrice' }"
             >
-                <button
-                    class="reset-button"
-                    @click.stop="resetDropdown('price')"
-                >Reset</button>
                 <div
-                    v-for="room in offPlanStore.roomList"
-                    :key="room.label"
-                    class="item"
+                    class="row"
+                    style="margin-top: 0"
                 >
-                    <div @click.stop="setFieldValue('price', room.label)">
-                        {{ room.value }}
+                    <div class="split">
+                        <div
+                            class="filter"
+                            :class="{ 'active': activeDropdown === 'minPrice' }"
+                        >
+                            <div
+                                class="select"
+                                @click="setActive('minPrice')"
+                            >
+                                <p>Min Price</p>
+                            </div>
+                            <div
+                                class="dropdown"
+                                :class="{ 'active': activeDropdown === 'minPrice' }"
+                            >
+                                <div
+                                    v-for="(item, i) in offPlanStore.priceList"
+                                    :key="i"
+                                    class="dropdown-item"
+                                    :class="{ 'active': activePropertyType === item.value }"
+                                    @click="setFieldValue('minPrice', item.label)"
+                                >
+                                    <span>{{ item.value }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="filter"
+                            :class="{ 'active': activeDropdown === 'maxPrice' }"
+                        >
+                            <div
+                                class="select"
+                                @click="setActive('maxPrice')"
+                            >
+                                <p>Max Price</p>
+                            </div>
+                            <div
+                                class="dropdown"
+                                :class="{ 'active': activeDropdown === 'maxPrice' }"
+                            >
+                                <div
+                                    v-for="(item, i) in offPlanStore.priceList"
+                                    :key="i"
+                                    class="dropdown-item"
+                                    :class="{ 'active': activePropertyType === item.value }"
+                                    @click="setFieldValue('maxPrice', item.label)"
+                                >
+                                    <span>{{ item.value }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <button
+                            class="reset-button"
+                            @click="resetDropdown('price')"
+                        >Reset</button>
                     </div>
                 </div>
-
-            </div>
-        </div>-->
-        <div class="filter">
-            <div
-                class="select"
-                :class="{ 'active': activeDropdown === 'priceRange' }"
-                @click.stop="toggleDropdown('priceRange')"
-            >
-                <p>{{ selectedPriceRange }}</p>
-            </div>
-            <div
-                class="dropdown"
-                :class="{ 'visible': activeDropdown === 'priceRange' }"
-            >
-                <div class="price-range">
-                    <input
-                        type="number"
-                        placeholder="Min Price"
-                    />
-                    <span>-</span>
-                    <input
-                        type="number"
-                        placeholder="Max Price"
-                    />
-                </div>
-                <button
-                    class="reset-button"
-                    @click.stop="resetDropdown('priceRange')"
-                >Reset</button>
             </div>
         </div>
     </div>
@@ -455,9 +502,16 @@ const resetDropdown = (field: string) => {
     padding: 20px 14px;
     border-radius: 10px;
 
+    .split {
+        display: flex;
+        gap: 10px;
+    }
+
     .filter {
         color: $black;
         position: relative;
+
+
 
         .select {
             border-radius: 10px;
@@ -722,6 +776,12 @@ const resetDropdown = (field: string) => {
         &.property-type-split {
             >.dropdown.active {
                 overflow-y: visible;
+
+                .select {
+                    &.active::after {
+                        transform: rotate(180deg);
+                    }
+                }
             }
 
             .reset-button {

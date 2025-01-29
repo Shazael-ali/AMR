@@ -124,7 +124,26 @@ export const rooms: Item[] = [
 	{ label: "20", value: "20" },
 	{ label: "20+", value: "20+" },
 ]
-
+export const price: Item[] = [
+	{ label: "300000", value: "300,000" },
+	{ label: "500000", value: "500,000" },
+	{ label: "1000000", value: "1,000,000" },
+	{ label: "2000000", value: "2,000,000" },
+	{ label: "3000000", value: "3,000,000" },
+	{ label: "4000000", value: "4,000,000" },
+	{ label: "5000000", value: "5,000,000" },
+	{ label: "6000000", value: "6,000,000" },
+	{ label: "7000000", value: "7,000,000" },
+	{ label: "8000000", value: "8,000,000" },
+	{ label: "9000000", value: "9,000,000" },
+	{ label: "10000000", value: "10,000,000" },
+	{ label: "20000000", value: "20,000,000" },
+	{ label: "25000000", value: "25,000,000" },
+	{ label: "30000000", value: "30,000,000" },
+	{ label: "40000000", value: "40,000,000" },
+	{ label: "50000000", value: "50,000,000" },
+	{ label: "15000000", value: "15,000,000" },
+]
 export const addToWishlist = (id: number, event) => {
 	api()
 		.post("/add-to-wishlist", { id: id })
