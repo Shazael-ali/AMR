@@ -101,8 +101,8 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	})
 	let xhr: any = null
 	const applyFilters = () => {
-		console.log(xhr)
 		if (xhr) {
+			console.log(xhr.statusText)
 			xhr.abort()
 		}
 		console.log("page", page)
@@ -140,9 +140,10 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 
 		const url = `/off-plan/filter?${params.join("&")}`
 
-		xhr = api()
+		api()
 			.get(url, {})
 			.then(({ data, header }: any) => {
+				console.log(data)
 				console.log("per page", perPage.value)
 				console.log("pages", pages)
 				total.value = parseInt(header("x-pagination-total-count")) ?? 0

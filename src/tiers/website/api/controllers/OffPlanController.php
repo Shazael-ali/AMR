@@ -65,12 +65,9 @@ class OffPlanController extends Controller
             'params' => [':offplan' => $offplan->id],
         ]);
 
-
-
         $offPlans = Content::find()
             ->joinWith(['contentCategories contentCategories'])
-            ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value])
-            ->cache(true, $dependency);
+            ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value]);
 
         if ($developer) {
             $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(attrs), \'$.developer\') like :developer', [':developer' => "%$developer%"]));
@@ -109,12 +106,11 @@ class OffPlanController extends Controller
             ]));
         }
 
-        $offPlans->cache(true, $dependency);
+         $offPlans->cache(true, $dependency);
 
         return \createObject([
             'class' => ActiveDataProvider::class,
-            'query' => $offPlans
-
+            'query' => $offPlans,
         ]);
     }
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Filter from '../components/OffPlan/Filter.vue';
+
 import View from '../components/OffPlan/View.vue';
 
 
@@ -14,6 +15,7 @@ import View from '../components/OffPlan/View.vue';
             <div class="col-md-12">
                 <View />
             </div>
+
         </div>
     </div>
 
