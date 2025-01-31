@@ -495,12 +495,15 @@ const resetDropdown = (field: string) => {
 .filters {
     margin: 6rem 0;
     display: flex;
+    justify-content: space-between;
     background-color: $gray;
     width: 100%;
     height: 85px;
-    gap: 20px;
+    gap: 5px;
     padding: 20px 14px;
     border-radius: 10px;
+    $gap: 20px;
+    $columns: 5;
 
     .split {
         display: flex;
@@ -511,9 +514,8 @@ const resetDropdown = (field: string) => {
         color: $black;
         position: relative;
 
-
-
         .select {
+            min-width: flexGapWidth($columns, $gap);
             border-radius: 10px;
             background-color: $white;
             padding: 1rem 2rem;
