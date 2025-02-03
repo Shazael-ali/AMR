@@ -1,7 +1,7 @@
 /**
  * ContactPagination.vue Startup File
  *
- * @project Startup
+ * @project AMR
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Tuesday, January 28, 2025 at 10:50 AM GMT+2

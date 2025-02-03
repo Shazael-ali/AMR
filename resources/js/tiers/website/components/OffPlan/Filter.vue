@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { useOffPlaneStore } from '@apps/website/store/offPlan';
 import { onUnmounted, onMounted, ref } from 'vue';
-
 const offPlanStore = useOffPlaneStore();
 const activeDropdown = ref('');
 const activePropertyType = ref<string>('Property Type');
 const selectedDeveloper = ref<string>('Developer');
 const selectedHandoverYear = ref<string>('Hand Hover');
 const selectedPaymentPlan = ref<string>('Payment Plan');
-
-
 const selectedRooms = ref<string>('Room');
 const selectedArea = ref<string>('Area');
 const selectedPrice = ref<string>('Select price');
@@ -22,7 +19,6 @@ onMounted(() => {
     offPlanStore.getCommercials();
 });
 
-// Function to toggle dropdown visibility
 const toggleDropdown = (dropdownName: string) => {
     if (activeDropdown.value === dropdownName) {
         activeDropdown.value = '';
@@ -31,7 +27,6 @@ const toggleDropdown = (dropdownName: string) => {
     }
 };
 
-// Close dropdown when clicking outside
 const handleClickOutside = (event: MouseEvent) => {
     const target = event.target as HTMLElement;
     if (!target.closest('.filter')) {
@@ -39,27 +34,26 @@ const handleClickOutside = (event: MouseEvent) => {
     }
 };
 
-// Add click outside listener
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
 });
 
-// Clean up listener
 onUnmounted(() => {
     document.removeEventListener('click', handleClickOutside);
 });
 
-// Set active dropdown
 const setActive = (dropdownName: string) => {
-    activeDropdown.value = dropdownName;
+    if (activeDropdown.value === dropdownName) {
+        activeDropdown.value = '';
+    } else {
+        activeDropdown.value = dropdownName;
+    }
 };
 
-
-// Set field value and update active property type
 const setFieldValue = (field: string, value: any) => {
     switch (field) {
         case 'propertyType':
-            activePropertyType.value = value || 'Property Type';
+            activePropertyType.value = value || 'propertyTypeSplit';
             break;
         case 'developer':
             selectedDeveloper.value = value?.name || 'Developer';
@@ -77,20 +71,16 @@ const setFieldValue = (field: string, value: any) => {
             selectedArea.value = value || 'Area';
             break;
         case 'minPrice':
-
-            selectMinPrice.value = value || 'Select Price';
+            selectMinPrice.value = value || 'minPrice';
             break;
         case 'maxPrice':
-            selectMaxPrice.value = value || 'Select Price';
+            selectMaxPrice.value = value || 'maxPrice';
             break;
-
-
     }
     offPlanStore.setFieldValue(field, value);
-    activeDropdown.value = ''; // Close dropdown after selection
+    activeDropdown.value = '';
 };
 
-// Reset specific dropdown value
 const resetDropdown = (field: string) => {
     switch (field) {
         case 'developer':
@@ -125,6 +115,7 @@ const resetDropdown = (field: string) => {
             offPlanStore.setFieldValue('propertyType', null);
             break;
     }
+    activeDropdown.value = '';
 };
 </script>
 
@@ -152,12 +143,10 @@ const resetDropdown = (field: string) => {
                             @click.stop
                         />
                     </div>
-
                     <button
                         class="reset-button"
                         @click.stop="resetDropdown('developer')"
                     >Reset</button>
-
                     <template v-if="offPlanStore.filteredDevelopers.length > 0">
                         <div
                             class="item"
@@ -165,7 +154,7 @@ const resetDropdown = (field: string) => {
                             :key="developer.id"
                         >
                             <div @click.stop="setFieldValue('developer', developer)">
-                                {{ developer.name }}
+                                <span>{{ developer.name }}</span>
                             </div>
                         </div>
                     </template>
@@ -173,7 +162,6 @@ const resetDropdown = (field: string) => {
                         <div class="item">No developers found</div>
                     </template>
                 </template>
-
             </div>
         </div>
 
@@ -204,11 +192,10 @@ const resetDropdown = (field: string) => {
                             class="item"
                             @click.stop="setFieldValue('handHover', year)"
                         >
-                            {{ year }}
+                            <span>{{ year }}</span>
                         </div>
                     </div>
                 </template>
-
             </div>
         </div>
 
@@ -234,10 +221,9 @@ const resetDropdown = (field: string) => {
                         class="item"
                         @click.stop="setFieldValue('PosthandHover', 'PostHandHover')"
                     >
-                        Post HandOver
+                        <span>Post HandOver</span>
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -264,10 +250,10 @@ const resetDropdown = (field: string) => {
                     class="item"
                 >
                     <div @click.stop="setFieldValue('room', room.label)">
-                        {{ room.value }}
+                        <span> {{ room.value }}</span>
+
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -301,10 +287,9 @@ const resetDropdown = (field: string) => {
                     class="item"
                 >
                     <div @click.stop="setFieldValue('area', area)">
-                        {{ area }}
+                        <span>{{ area }}</span>
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -316,27 +301,25 @@ const resetDropdown = (field: string) => {
             <div
                 class="select"
                 @click.stop="toggleDropdown('propertyTypeSplit')"
-                @click="setActive('propertyTypeSplit')"
+                :class="{ 'active': activeDropdown === 'propertyTypeSplit' || activeDropdown === 'propertyTypeResidential' || activeDropdown === 'propertyTypeCommercial' }"
             >
                 <p>{{ activePropertyType }}</p>
             </div>
             <div
                 class="dropdown"
-                style="min-width: 350px;"
+                style="min-width: 385px;"
                 :class="{ 'active': activeDropdown === 'propertyTypeSplit' || activeDropdown === 'propertyTypeResidential' || activeDropdown === 'propertyTypeCommercial' }"
             >
                 <div
                     class="row"
                     style="margin-top: 0"
                 >
-                    <div class="col-6">
-                        <div
-                            class="filter"
-                            :class="{ 'active': activeDropdown === 'propertyTypeResidential' }"
-                        >
+                    <div class="split">
+                        <div class="filter">
                             <div
                                 class="select"
-                                @click="setActive('propertyTypeResidential')"
+                                @click.stop="setActive('propertyTypeResidential')"
+                                :class="{ 'active': activeDropdown === 'propertyTypeResidential' }"
                             >
                                 <p>Residential</p>
                             </div>
@@ -347,23 +330,20 @@ const resetDropdown = (field: string) => {
                                 <div
                                     v-for="(item, i) in offPlanStore.residentialList"
                                     :key="i"
-                                    class="dropdown-item"
+                                    class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
-                                    @click="setFieldValue('propertyType', item.label)"
+                                    @click.stop="setFieldValue('propertyType', item.label)"
                                 >
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div
-                            class="filter"
-                            :class="{ 'active': activeDropdown === 'propertyTypeCommercial' }"
-                        >
+
+                        <div class="filter">
                             <div
                                 class="select"
-                                @click="setActive('propertyTypeCommercial')"
+                                @click.stop="setActive('propertyTypeCommercial')"
+                                :class="{ 'active': activeDropdown === 'propertyTypeCommercial' }"
                             >
                                 <p>Commercial</p>
                             </div>
@@ -374,19 +354,20 @@ const resetDropdown = (field: string) => {
                                 <div
                                     v-for="(item, i) in offPlanStore.commertialList"
                                     :key="i"
-                                    class="dropdown-item"
+                                    class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
-                                    @click="setFieldValue('propertyType', item.label)"
+                                    @click.stop="setFieldValue('propertyType', item.label)"
                                 >
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
+
                     <div class="col-12">
                         <button
                             class="reset-button"
-                            @click="resetDropdown('propertyType')"
+                            @click.stop="resetDropdown('propertyType')"
                         >Reset</button>
                     </div>
                 </div>
@@ -401,16 +382,16 @@ const resetDropdown = (field: string) => {
             <div
                 class="select"
                 @click.stop="toggleDropdown('priceSplit')"
-                @click="setActive('priceSplit')"
+                :class="{ 'active': activeDropdown === 'priceSplit' || activeDropdown === 'minPrice' || activeDropdown === 'maxPrice' }"
             >
                 <p v-if="selectMinPrice && selectMaxPrice">
                     {{ parseInt(selectMinPrice).toLocaleString() }} - {{ parseInt(selectMaxPrice).toLocaleString() }}
                 </p>
                 <p v-else-if="selectMinPrice">
-                    Up to {{ parseInt(selectMinPrice).toLocaleString() }}
+                    From To {{ parseInt(selectMinPrice).toLocaleString() }}
                 </p>
                 <p v-else-if='selectMaxPrice'>
-                    From To {{ parseInt(selectMaxPrice).toLocaleString() }}
+                    Up to {{ parseInt(selectMaxPrice).toLocaleString() }}
                 </p>
                 <p v-else>{{ selectedPrice }}</p>
             </div>
@@ -424,13 +405,11 @@ const resetDropdown = (field: string) => {
                     style="margin-top: 0"
                 >
                     <div class="split">
-                        <div
-                            class="filter"
-                            :class="{ 'active': activeDropdown === 'minPrice' }"
-                        >
+                        <div class="filter">
                             <div
                                 class="select"
-                                @click="setActive('minPrice')"
+                                @click.stop="setActive('minPrice')"
+                                :class="{ 'active': activeDropdown === 'minPrice' }"
                             >
                                 <p>Min Price</p>
                             </div>
@@ -441,23 +420,20 @@ const resetDropdown = (field: string) => {
                                 <div
                                     v-for="(item, i) in offPlanStore.priceList"
                                     :key="i"
-                                    class="dropdown-item"
+                                    class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
-                                    @click="setFieldValue('minPrice', item.label)"
+                                    @click.stop="setFieldValue('minPrice', item.label)"
                                 >
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
                         </div>
 
-
-                        <div
-                            class="filter"
-                            :class="{ 'active': activeDropdown === 'maxPrice' }"
-                        >
+                        <div class="filter">
                             <div
                                 class="select"
-                                @click="setActive('maxPrice')"
+                                @click.stop="setActive('maxPrice')"
+                                :class="{ 'active': activeDropdown === 'maxPrice' }"
                             >
                                 <p>Max Price</p>
                             </div>
@@ -468,9 +444,9 @@ const resetDropdown = (field: string) => {
                                 <div
                                     v-for="(item, i) in offPlanStore.priceList"
                                     :key="i"
-                                    class="dropdown-item"
+                                    class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
-                                    @click="setFieldValue('maxPrice', item.label)"
+                                    @click.stop="setFieldValue('maxPrice', item.label)"
                                 >
                                     <span>{{ item.value }}</span>
                                 </div>
@@ -480,7 +456,7 @@ const resetDropdown = (field: string) => {
                     <div class="col-12">
                         <button
                             class="reset-button"
-                            @click="resetDropdown('price')"
+                            @click.stop="resetDropdown('price')"
                         >Reset</button>
                     </div>
                 </div>
@@ -498,24 +474,54 @@ const resetDropdown = (field: string) => {
     justify-content: space-between;
     background-color: $gray;
     width: 100%;
-    height: 85px;
-    gap: 5px;
+    gap: 26px;
     padding: 20px 14px;
     border-radius: 10px;
-    $gap: 20px;
-    $columns: 5;
+
+    @include max-screen(1600px) {
+        margin: 0rem 0;
+        flex-direction: column;
+    }
 
     .split {
         display: flex;
         gap: 10px;
+
+        .filter {
+            &.active::after {
+                transform: rotate(180deg);
+            }
+
+            .item {
+                font-size: 2rem;
+                padding: 1.2rem 2rem;
+                border-radius: 10px;
+                transition: 0.3s;
+                cursor: pointer;
+
+                span {
+                    font-size: 2rem;
+                    font-weight: 500;
+                    color: $light-black;
+                }
+
+                &.active {
+                    background-color: $gray;
+                }
+
+                &:hover {
+                    background-color: $gray;
+                }
+            }
+        }
     }
 
     .filter {
+        max-width: 100%;
         color: $black;
         position: relative;
 
         .select {
-            min-width: flexGapWidth($columns, $gap);
             border-radius: 10px;
             background-color: $white;
             padding: 1rem 2rem;
@@ -584,20 +590,26 @@ const resetDropdown = (field: string) => {
             background-color: $white;
             padding: 1rem;
             border: none;
-            box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
+            box-shadow: rgba(120, 126, 132, 0.2) 0px 3px 10px;
             display: none;
             flex-direction: column;
             gap: 1rem;
             border-radius: 10px;
             z-index: 1;
 
-            &.visible {
+            @include max-screen(1600px) {
+                width: 100%;
+
+            }
+
+            &.visible,
+            &.active {
                 opacity: 1;
                 display: flex;
             }
 
             .item {
-                font-size: 1.5rem;
+                font-size: 2rem;
                 padding: 1.2rem 2rem;
                 border-radius: 10px;
                 transition: 0.3s;
@@ -661,131 +673,6 @@ const resetDropdown = (field: string) => {
                 }
             }
 
-            .beds,
-            .baths {
-                padding: 1rem 0.7rem;
-                display: flex;
-                flex-direction: column;
-
-                h3 {
-                    font-size: 2rem;
-                    font-weight: 500;
-                    color: $light-black;
-                    padding-bottom: 1rem;
-                    width: 100%;
-                    border-bottom: 1px solid $gray;
-                }
-
-                .options {
-                    margin-top: 1rem;
-
-                    .option {
-                        margin-top: 1rem;
-                        padding: 1rem 1.8rem;
-                        border: 1px solid $gray;
-                        background-color: $white;
-                        cursor: pointer;
-                        width: fit-content;
-                        border-radius: 50px;
-                        display: inline-block;
-
-                        span {
-                            font-size: 1.7rem;
-                            font-weight: 300;
-                            color: $light-black;
-                            width: fit-content;
-                        }
-
-                        &.active {
-                            background-color: $gray;
-                        }
-
-                        &:not(:first-child) {
-                            margin-left: 1rem;
-                        }
-                    }
-                }
-            }
-
-            &.active {
-                display: flex;
-                opacity: 1;
-            }
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
-
-            &.propertyTypes {
-                width: 425px;
-
-                .row {
-                    margin-top: unset;
-
-                    .col-6 {
-                        display: flex;
-                        flex-direction: column;
-
-                        h3 {
-                            padding: 1.2rem 2rem;
-                            font-size: 2.2rem;
-                            font-weight: 700;
-                            color: #3c3c3c;
-                            border-bottom: 1px solid #e4d3d3;
-                            margin-bottom: 1rem;
-                            text-align: center;
-                        }
-
-                        .dropdown-item {
-                            border: 1px solid $light-black;
-                            margin-bottom: .5rem;
-                            width: 96%;
-                            text-align: center;
-
-                            span {
-                                font-size: 1.8rem;
-                            }
-                        }
-
-                        &:last-child {
-                            .dropdown-item {
-                                margin-left: auto;
-                            }
-                        }
-                    }
-
-                    button {
-                        width: 100%;
-                        height: fit-content;
-                        background-color: $black;
-                        color: $white;
-                        border-radius: 10px;
-                        margin-top: 1rem;
-                        font-size: 2rem;
-                        font-weight: 500;
-                        text-transform: uppercase;
-                        padding: 1.4rem 3rem;
-                        transition: .5s;
-                    }
-                }
-
-                @include xs() {
-                    width: 300px;
-                }
-            }
-        }
-
-        &.property-type-split {
-            >.dropdown.active {
-                overflow-y: visible;
-
-                .select {
-                    &.active::after {
-                        transform: rotate(180deg);
-                    }
-                }
-            }
-
             .reset-button {
                 width: 100%;
                 height: fit-content;
@@ -798,6 +685,16 @@ const resetDropdown = (field: string) => {
                 text-transform: uppercase;
                 padding: 1.4rem 3rem;
                 transition: .5s;
+            }
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        &.property-type-split {
+            >.dropdown.active {
+                overflow-y: visible;
             }
         }
     }

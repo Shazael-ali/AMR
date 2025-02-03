@@ -14,7 +14,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	const residentialList = ref<any[]>([])
 	const commertialList = ref<any[]>([])
 	const filteredDevelopers = shallowRef<any[]>([])
-	const filterAreas = shallowRef<string[]>(areas)
+
 	const selectedDeveloper = ref<string>("")
 	const selectedYear = ref<string>("")
 	const selectedPaymentPlan = ref<string>("")
@@ -23,7 +23,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	const selectedPropertyType = ref<string>("")
 	const selectedMinPrice = ref<string>("")
 	const selectedMaxPrice = ref<string>("")
-
+	const filterAreas = shallowRef<string[]>(areas)
 	const roomList = ref<any[]>(rooms)
 	const areaList = ref<string[]>(areas)
 	const priceList = ref<any[]>(price)
