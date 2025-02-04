@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { numberWithCommas } from '@/lib/helper/numbers';
 import { useOffPlaneStore } from '@apps/website/store/offPlan';
 import { onUnmounted, onMounted, ref } from 'vue';
 const offPlanStore = useOffPlaneStore();
@@ -12,6 +13,7 @@ const selectedArea = ref<string>('Area');
 const selectedPrice = ref<string>('Select price');
 const selectMinPrice = ref<string>('')
 const selectMaxPrice = ref<string>('')
+const displayFlex = ref<boolean>(false)
 
 onMounted(() => {
     offPlanStore.getDevelopers();
@@ -117,9 +119,21 @@ const resetDropdown = (field: string) => {
     }
     activeDropdown.value = '';
 };
+
+const displayAsRows = () => {
+    displayFlex.value = false
+}
+const displayAsGrid = () => {
+    displayFlex.value = true
+}
 </script>
 
 <template>
+    <div class="head">
+        <h1>Properties for Offplan</h1>
+        <p> {{ numberWithCommas(offPlanStore.total) }} Properties found in</p>
+    </div>
+
     <div class="filters offPlan">
         <!-- Developers Filter -->
         <div class="filter">
@@ -327,13 +341,22 @@ const resetDropdown = (field: string) => {
                                 class="dropdown"
                                 :class="{ 'active': activeDropdown === 'propertyTypeResidential' }"
                             >
+                                <div class="search">
+                                    <input
+                                        type="text"
+                                        placeholder="Search"
+                                        @input="offPlanStore.filterResidential($event)"
+                                        @click.stop
+                                    />
+                                </div>
                                 <div
-                                    v-for="(item, i) in offPlanStore.residentialList"
+                                    v-for="(item, i) in offPlanStore.filterResidenstial"
                                     :key="i"
                                     class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
                                     @click.stop="setFieldValue('propertyType', item.label)"
                                 >
+
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
@@ -351,13 +374,22 @@ const resetDropdown = (field: string) => {
                                 class="dropdown"
                                 :class="{ 'active': activeDropdown === 'propertyTypeCommercial' }"
                             >
+                                <div class="search">
+                                    <input
+                                        type="text"
+                                        placeholder="Search"
+                                        @input="offPlanStore.filterCommercial($event)"
+                                        @click.stop
+                                    />
+                                </div>
                                 <div
-                                    v-for="(item, i) in offPlanStore.commertialList"
+                                    v-for="(item, i) in offPlanStore.filterCommertial"
                                     :key="i"
                                     class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
                                     @click.stop="setFieldValue('propertyType', item.label)"
                                 >
+
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
@@ -417,13 +449,24 @@ const resetDropdown = (field: string) => {
                                 class="dropdown"
                                 :class="{ 'active': activeDropdown === 'minPrice' }"
                             >
+                                <div class="search">
+                                    <input
+                                        type="text"
+                                        placeholder="Search"
+                                        @input="offPlanStore.filterMinPrice($event)"
+                                        @click.stop
+                                    />
+                                </div>
+                                ,
+
                                 <div
-                                    v-for="(item, i) in offPlanStore.priceList"
+                                    v-for="(item, i) in offPlanStore.filterminPrice"
                                     :key="i"
                                     class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
                                     @click.stop="setFieldValue('minPrice', item.label)"
                                 >
+
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
@@ -441,13 +484,22 @@ const resetDropdown = (field: string) => {
                                 class="dropdown"
                                 :class="{ 'active': activeDropdown === 'maxPrice' }"
                             >
+                                <div class="search">
+                                    <input
+                                        type="text"
+                                        placeholder="Search"
+                                        @input="offPlanStore.filterMaxPrice($event)"
+                                        @click.stop
+                                    />
+                                </div>
                                 <div
-                                    v-for="(item, i) in offPlanStore.priceList"
+                                    v-for="(item, i) in offPlanStore.filtermaxPrice"
                                     :key="i"
                                     class="item"
                                     :class="{ 'active': activePropertyType === item.value }"
                                     @click.stop="setFieldValue('maxPrice', item.label)"
                                 >
+
                                     <span>{{ item.value }}</span>
                                 </div>
                             </div>
@@ -463,13 +515,45 @@ const resetDropdown = (field: string) => {
             </div>
         </div>
     </div>
+
 </template>
 
 <style lang="scss">
 @import '@scss/bootstrap';
 
+.head {
+    margin: 3rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h1 {
+        font-size: 3.5rem;
+        font-weight: 500;
+        color: $black;
+        text-transform: capitalize;
+        width: fit-content;
+    }
+
+    p {
+        color: $gray-font;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    @include sm() {
+        align-items: unset;
+        justify-content: unset;
+        flex-direction: column;
+
+        p {
+            margin-top: 2rem;
+        }
+    }
+}
+
 .filters {
-    margin: 6rem 0;
+    margin: 3rem 0;
     display: flex;
     justify-content: space-between;
     background-color: $gray;
@@ -700,6 +784,43 @@ const resetDropdown = (field: string) => {
                 overflow-y: visible;
             }
         }
+    }
+}
+
+.display-options {
+    display: flex;
+
+    .option {
+        width: 22px;
+        height: 22px;
+        position: relative;
+        border-radius: 10px;
+        cursor: pointer;
+        background-color: $light-black;
+
+        svg {
+            width: 100%;
+            object-fit: contain;
+
+            path {
+                fill: $gray;
+                transition: 0.4s;
+            }
+        }
+
+        &.active {
+            background-color: $gray;
+
+            svg {
+                path {
+                    fill: $light-black;
+                }
+            }
+        }
+    }
+
+    .rows {
+        margin-left: 1rem;
     }
 }
 </style>

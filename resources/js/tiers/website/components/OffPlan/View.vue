@@ -3,9 +3,7 @@ import { onMounted } from 'vue';
 import { useOffPlaneStore } from '../../store/offPlan';
 const useOFFPlan = useOffPlaneStore()
 
-onMounted(() => {
-    // useOFFPlan.applyFilters();
-})
+
 </script>
 
 <template>
@@ -106,8 +104,4 @@ onMounted(() => {
             Load More
         </button>
     </div>
-
-    {{ useOFFPlan.page }}
-    {{ useOFFPlan.pages }}
-
 </template>

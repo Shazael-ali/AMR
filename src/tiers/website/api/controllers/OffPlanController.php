@@ -107,10 +107,12 @@ class OffPlanController extends Controller
         }
 
          $offPlans->cache(true, $dependency);
+         $count = $offPlans->count();
 
         return \createObject([
             'class' => ActiveDataProvider::class,
             'query' => $offPlans,
+
         ]);
     }
 

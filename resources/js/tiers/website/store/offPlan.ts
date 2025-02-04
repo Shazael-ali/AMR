@@ -3,6 +3,7 @@ import { defineStore } from "pinia"
 import { onMounted, ref, shallowRef } from "vue"
 import { price, rooms } from "@/lib/helper/property"
 import { areas } from "@/lib/vars"
+import { residentials, commertials } from "../../../lib/vars"
 
 export const useOffPlaneStore = defineStore("offPlan", () => {
 	const page = ref<number>(1)
@@ -12,9 +13,10 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	const contents = shallowRef<any[]>([])
 	const developersContent = shallowRef<any[]>([])
 	const residentialList = ref<any[]>([])
+	const filterResidenstial = ref<any[]>()
 	const commertialList = ref<any[]>([])
+	const filterCommertial = ref<any[]>()
 	const filteredDevelopers = shallowRef<any[]>([])
-
 	const selectedDeveloper = ref<string>("")
 	const selectedYear = ref<string>("")
 	const selectedPaymentPlan = ref<string>("")
@@ -24,8 +26,11 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	const selectedMinPrice = ref<string>("")
 	const selectedMaxPrice = ref<string>("")
 	const filterAreas = shallowRef<string[]>(areas)
-	const roomList = ref<any[]>(rooms)
 	const areaList = ref<string[]>(areas)
+	const roomList = ref<any[]>(rooms)
+
+	const filterminPrice = shallowRef<any[]>(price)
+	const filtermaxPrice = shallowRef<any[]>(price)
 	const priceList = ref<any[]>(price)
 
 	const filterDeveloper = (event: Event) => {
@@ -39,6 +44,31 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
 		filterAreas.value = areaList.value.filter((area) =>
 			area.toLowerCase().includes(searchKeyword),
+		)
+	}
+
+	const filterResidential = (event: Event) => {
+		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
+		filterResidenstial.value = residentialList.value.filter((residential) =>
+			residential.label.toLowerCase().includes(searchKeyword),
+		)
+	}
+	const filterCommercial = (event: Event) => {
+		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
+		filterCommertial.value = commertialList.value.filter((commertial) =>
+			commertial.label.toLowerCase().includes(searchKeyword),
+		)
+	}
+	const filterMinPrice = (event: Event) => {
+		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
+		filterminPrice.value = priceList.value.filter((min) =>
+			min.label.toLowerCase().includes(searchKeyword),
+		)
+	}
+	const filterMaxPrice = (event: Event) => {
+		const searchKeyword = (event.target as HTMLInputElement).value.toLowerCase()
+		filtermaxPrice.value = priceList.value.filter((max) =>
+			max.label.toLowerCase().includes(searchKeyword),
 		)
 	}
 
@@ -102,11 +132,8 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 	let xhr: any = null
 	const applyFilters = () => {
 		if (xhr) {
-			console.log(xhr.statusText)
 			xhr.abort()
 		}
-		console.log("page", page)
-		console.log("pages", pages)
 		const params: string[] = [
 			"expand=local",
 			`page=${page.value}`,
@@ -143,15 +170,10 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		api()
 			.get(url, {})
 			.then(({ data, header }: any) => {
-				console.log(data)
-				console.log("per page", perPage.value)
-				console.log("pages", pages)
 				total.value = parseInt(header("x-pagination-total-count")) ?? 0
 				page.value = parseInt(header("x-pagination-current-page")) ?? 1
 				perPage.value = parseInt(header("x-pagination-per-page")) ?? 1
 				pages.value = parseInt(header("x-pagination-page-count")) ?? 0
-				console.log("per page", perPage.value)
-				console.log("pages", pages.value)
 				contents.value = [...contents.value, ...data]
 			})
 			.catch((error) => {
@@ -167,6 +189,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 			.get("off-plan/get-residentials")
 			.then((res: any) => {
 				residentialList.value = res.data
+				filterResidenstial.value = res.data
 			})
 			.catch((error) => {
 				console.log("API ERROR", error)
@@ -178,6 +201,7 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 			.get("off-plan/get-commertials")
 			.then((res: any) => {
 				commertialList.value = res.data
+				filterCommertial.value = res.data
 			})
 			.catch((error) => {
 				console.log("API ERROR", error)
@@ -218,5 +242,14 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 		loadMore,
 		page,
 		pages,
+		total,
+		filterResidential,
+		filterCommercial,
+		filterMinPrice,
+		filterMaxPrice,
+		filterResidenstial,
+		filterCommertial,
+		filterminPrice,
+		filtermaxPrice,
 	}
 })
