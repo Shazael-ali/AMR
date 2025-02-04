@@ -120,7 +120,7 @@ const resetDropdown = (field: string) => {
 </script>
 
 <template>
-    <div class="filters">
+    <div class="filters offPlan">
         <!-- Developers Filter -->
         <div class="filter">
             <div
@@ -478,10 +478,13 @@ const resetDropdown = (field: string) => {
     padding: 20px 14px;
     border-radius: 10px;
 
-    @include max-screen(1600px) {
-        margin: 0rem 0;
-        flex-direction: column;
+    &.offPlan {
+        @include max-screen(1600px) {
+            margin: 0rem 0;
+            flex-direction: column;
+        }
     }
+
 
     .split {
         display: flex;

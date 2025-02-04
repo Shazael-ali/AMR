@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
-import { mdiFilterMultiple } from '@/lib/icons';
+import { mdiCloseCircle, mdiFilterMultiple } from '@/lib/icons';
 import { ref } from 'vue';
 import Filter from './Filter.vue';
 
@@ -26,6 +26,19 @@ const toggleFilter = () => {
             :class="{ 'active': toggleRef }"
             aria-hidden="!toggleRef"
         >
+            <div class="close">
+                <span>Filters </span>
+                <Icon
+                    :path="mdiCloseCircle"
+                    color="dark"
+                    @click="toggleFilter"
+                    aria-label="Close "
+                >
+                </Icon>
+            </div>
+
+
+
             <Filter />
         </div>
     </div>
@@ -45,7 +58,7 @@ const toggleFilter = () => {
     .sideFilter {
         position: fixed;
         right: 0;
-        top: 18%;
+        top: 10%;
         width: 400px;
         height: 690px;
         overflow-y: auto;
@@ -55,6 +68,19 @@ const toggleFilter = () => {
         box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
         z-index: 1000;
         border-radius: 10px 0 0 10px;
+
+        span {
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .close {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 29px;
+            font-size: 3rem;
+        }
 
         &.active {
             transform: translateX(0);

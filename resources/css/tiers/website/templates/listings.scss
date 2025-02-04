@@ -82,6 +82,66 @@
 						}
 					}
 
+					.mobileFilter {
+						position: relative;
+						display: none;
+						@include max-screen(1500px) {
+							.filters {
+								margin: 0rem 0 !important;
+								flex-direction: column;
+								transform: translate(0%);
+								padding: 20px 12px !important;
+							}
+							display: block;
+						}
+
+						.icon {
+							float: right;
+							cursor: pointer;
+						}
+
+						.sideFilter {
+							position: fixed;
+							right: 0;
+							top: 20%;
+							width: 400px;
+							height: 690px;
+							overflow-y: auto;
+							transform: translateX(100%);
+							transition: transform 0.3s ease;
+							background-color: $gray;
+							box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+							z-index: 1000;
+							border-radius: 10px 0 0 10px;
+							padding: 0 18px;
+							@include max-screen(626px) {
+								top: 18%;
+							}
+
+							span {
+								text-transform: uppercase;
+								font-weight: 900;
+							}
+
+							.close {
+								display: flex;
+								justify-content: space-between;
+								align-items: center;
+								padding: 12px 21px;
+								font-size: 3rem;
+							}
+
+							&.active {
+								transform: translateX(0);
+							}
+						}
+					}
+					.nonemobileFilter {
+						display: block;
+						@include max-screen(1500px) {
+							display: none;
+						}
+					}
 					.filters {
 						display: flex;
 						position: relative;
@@ -91,6 +151,7 @@
 						margin-bottom: 1.5rem;
 						padding: 1rem;
 						z-index: 2;
+						display: block;
 
 						.filter {
 							position: relative;
@@ -102,7 +163,8 @@
 							&.search-icon {
 								.select {
 									&::after {
-										background: url("#{$imagesPath}/black-search.svg") no-repeat center;
+										background: url("#{$imagesPath}/black-search.svg") no-repeat
+											center;
 										width: 20px;
 										height: 20px;
 										transform: none !important;
@@ -137,7 +199,8 @@
 									content: "";
 									display: block;
 									position: relative;
-									background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+									background: url("#{$imagesPath}/arrow-minus.svg") no-repeat
+										center;
 									background-position: center;
 									background-size: contain;
 									width: 2.2rem;
@@ -211,7 +274,6 @@
 										}
 
 										&::placeholder {
-
 											font-size: 2rem;
 											font-weight: 500;
 											color: $light-black;
@@ -219,11 +281,12 @@
 									}
 
 									&::after {
-										content: '';
+										content: "";
 										display: block;
 										width: 20px;
 										height: 20px;
-										background: url("#{$imagesPath}/black-search.svg") no-repeat center;
+										background: url("#{$imagesPath}/black-search.svg") no-repeat
+											center;
 										background-position: center;
 										background-size: contain;
 										position: absolute;
@@ -289,7 +352,6 @@
 									display: none;
 								}
 
-
 								&.propertyTypes {
 									width: 425px;
 
@@ -312,7 +374,7 @@
 
 											.dropdown-item {
 												border: 1px solid $light-black;
-												margin-bottom: .5rem;
+												margin-bottom: 0.5rem;
 												width: 96%;
 												text-align: center;
 
@@ -339,7 +401,7 @@
 											font-weight: 500;
 											text-transform: uppercase;
 											padding: 1.4rem 3rem;
-											transition: .5s;
+											transition: 0.5s;
 										}
 									}
 
@@ -350,7 +412,7 @@
 							}
 
 							&.property-type-split {
-								>.dropdown.active {
+								> .dropdown.active {
 									overflow-y: visible;
 								}
 
@@ -365,16 +427,16 @@
 									font-weight: 500;
 									text-transform: uppercase;
 									padding: 1.4rem 3rem;
-									transition: .5s;
+									transition: 0.5s;
 								}
 							}
 
-							&:not(:nth-child(-n + 3)) {
-								.dropdown {
-									left: unset;
-									right: 0;
-								}
-							}
+							// &:not(:nth-child(-n + 3)) {
+							// 	.dropdown {
+							// 		left: unset;
+							// 		right: 0;
+							// 	}
+							// }
 
 							&::before {
 								content: "";
@@ -389,7 +451,7 @@
 							}
 
 							&.active {
-								>.select {
+								> .select {
 									&::after {
 										transform: rotate(180deg);
 									}
@@ -407,11 +469,11 @@
 								}
 							}
 
-							@include sm() {
-								&:nth-child(-n + 7):not(:nth-child(-n + 3)) {
-									display: none;
-								}
-							}
+							// @include sm() {
+							// 	&:nth-child(-n + 7):not(:nth-child(-n + 3)) {
+							// 		display: none;
+							// 	}
+							// }
 						}
 
 						.field-wrapper {
@@ -428,7 +490,8 @@
 										right: 1.5rem;
 										top: 50%;
 										transform: translateY(-50%);
-										background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+										background: url("#{$imagesPath}/arrow-minus.svg") no-repeat
+											center;
 										background-position: center;
 										background-size: contain;
 										width: 2.2rem;
@@ -463,11 +526,11 @@
 						}
 
 						.parent-filter {
-							@include sm() {
-								&:nth-child(-n + 6):not(:nth-child(-n + 2)) {
-									display: none;
-								}
-							}
+							// @include sm() {
+							// 	&:nth-child(-n + 6):not(:nth-child(-n + 2)) {
+							// 		display: none;
+							// 	}
+							// }
 						}
 
 						.more-filters {
@@ -538,7 +601,8 @@
 												right: 1.5rem;
 												top: 50%;
 												transform: translateY(-50%);
-												background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+												background: url("#{$imagesPath}/arrow-minus.svg")
+													no-repeat center;
 												background-position: center;
 												background-size: contain;
 												width: 2.2rem;
@@ -561,7 +625,8 @@
 											box-shadow: rgba(149, 157, 165, 0.2) 0px 3px 10px;
 											cursor: pointer;
 
-											option {}
+											option {
+											}
 										}
 									}
 								}
@@ -574,7 +639,8 @@
 								right: 1.5rem;
 								top: 50%;
 								transform: translateY(-50%);
-								background: url("#{$imagesPath}/arrow-minus.svg") no-repeat center;
+								background: url("#{$imagesPath}/arrow-minus.svg") no-repeat
+									center;
 								background-position: center;
 								background-size: contain;
 								width: 2.2rem;
@@ -694,7 +760,8 @@
 											right: 5%;
 
 											&::before {
-												background: url("#{$imagesPath}/swiper-next.svg") no-repeat center;
+												background: url("#{$imagesPath}/swiper-next.svg")
+													no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -704,7 +771,8 @@
 											left: 5%;
 
 											&::before {
-												background: url("#{$imagesPath}/swiper-prev.svg") no-repeat center;
+												background: url("#{$imagesPath}/swiper-prev.svg")
+													no-repeat center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -860,7 +928,8 @@
 
 										.bedrooms {
 											&::before {
-												background: url("#{$imagesPath}/bedroom.svg") no-repeat center;
+												background: url("#{$imagesPath}/bedroom.svg") no-repeat
+													center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -868,7 +937,8 @@
 
 										.bathrooms {
 											&::before {
-												background: url("#{$imagesPath}/bathroom.svg") no-repeat center;
+												background: url("#{$imagesPath}/bathroom.svg") no-repeat
+													center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -876,7 +946,8 @@
 
 										.area {
 											&::before {
-												background: url("#{$imagesPath}/area.svg") no-repeat center;
+												background: url("#{$imagesPath}/area.svg") no-repeat
+													center;
 												background-position: center;
 												background-size: contain;
 											}
@@ -972,7 +1043,8 @@
 													margin-right: 2rem;
 
 													&::before {
-														background: url("#{$imagesPath}/whatsapp.svg") no-repeat center;
+														background: url("#{$imagesPath}/whatsapp.svg")
+															no-repeat center;
 														background-position: center;
 														background-size: contain;
 													}
@@ -982,7 +1054,8 @@
 													background-color: $gray-font;
 
 													&::before {
-														background: url("#{$imagesPath}/phone.svg") no-repeat center;
+														background: url("#{$imagesPath}/phone.svg")
+															no-repeat center;
 														background-position: center;
 														background-size: contain;
 													}
@@ -1005,7 +1078,8 @@
 										}
 									}
 
-									.content-area {}
+									.content-area {
+									}
 								}
 
 								@include sm() {
@@ -1118,6 +1192,11 @@
 						border-bottom: 1px solid $light-black;
 						transition: 0.5s;
 					}
+					&.vue {
+						@include max-screen(1500px) {
+							display: none;
+						}
+					}
 				}
 			}
 		}
@@ -1139,7 +1218,6 @@
 						font-weight: 700;
 						color: $black;
 					}
-
 				}
 
 				.modal-body {
@@ -1200,10 +1278,7 @@
 							}
 						}
 					}
-
 				}
-
-
 			}
 		}
 	}
