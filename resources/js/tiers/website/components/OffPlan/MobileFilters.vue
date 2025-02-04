@@ -58,7 +58,7 @@ const toggleFilter = () => {
     .sideFilter {
         position: fixed;
         right: 0;
-        top: 10%;
+        top: 20%;
         width: 400px;
         height: 690px;
         overflow-y: auto;
@@ -69,6 +69,15 @@ const toggleFilter = () => {
         z-index: 1000;
         border-radius: 10px 0 0 10px;
 
+        @include max-screen(1214px) {
+            top: 18%;
+
+        }
+
+        @include xs {
+            top: 14%;
+        }
+
         span {
             text-transform: uppercase;
             font-weight: 900;
@@ -78,7 +87,7 @@ const toggleFilter = () => {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 29px;
+            padding: 10px 23px;
             font-size: 3rem;
         }
 

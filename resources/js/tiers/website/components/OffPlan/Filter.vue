@@ -129,10 +129,7 @@ const displayAsGrid = () => {
 </script>
 
 <template>
-    <div class="head">
-        <h1>Properties for Offplan</h1>
-        <p> {{ numberWithCommas(offPlanStore.total) }} Properties found in</p>
-    </div>
+
 
     <div class="filters offPlan">
         <!-- Developers Filter -->
