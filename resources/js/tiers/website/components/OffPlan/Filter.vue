@@ -569,6 +569,7 @@ const displayAsGrid = () => {
 
     .split {
         display: flex;
+        justify-content: space-evenly;
         gap: 10px;
 
         .filter {
@@ -667,7 +668,7 @@ const displayAsGrid = () => {
             top: 125%;
             left: 0;
             width: 150%;
-            max-height: 200px;
+            max-height: 233px;
             overflow-y: auto;
             opacity: 0;
             transition: 0.5s;
