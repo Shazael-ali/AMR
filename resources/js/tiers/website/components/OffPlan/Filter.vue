@@ -668,7 +668,7 @@ const displayAsGrid = () => {
             top: 125%;
             left: 0;
             width: 150%;
-            max-height: 233px;
+            max-height: 272px;
             overflow-y: auto;
             opacity: 0;
             transition: 0.5s;
