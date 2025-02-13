@@ -59,11 +59,11 @@ class OffPlanController extends Controller
         $maxPrice = \get('maxPrice');
 
 
-        $dependency = new \yii\caching\DbDependency([
-            'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
-                WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
-            'params' => [':offplan' => $offplan->id],
-        ]);
+        // $dependency = new \yii\caching\DbDependency([
+        //     'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
+        //         WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
+        //     'params' => [':offplan' => $offplan->id],
+        // ]);
 
         $offPlans = Content::find()
             ->joinWith(['contentCategories contentCategories'])
@@ -106,8 +106,8 @@ class OffPlanController extends Controller
             ]));
         }
 
-         $offPlans->cache(true, $dependency);
-         $count = $offPlans->count();
+        //  $offPlans->cache(true, $dependency);
+        //  $count = $offPlans->count();
 
         return \createObject([
             'class' => ActiveDataProvider::class,
