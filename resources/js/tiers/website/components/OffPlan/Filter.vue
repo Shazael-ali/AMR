@@ -16,9 +16,7 @@ const selectMaxPrice = ref<string>('')
 const displayFlex = ref<boolean>(false)
 
 onMounted(() => {
-    offPlanStore.getDevelopers();
-    offPlanStore.getResidentials();
-    offPlanStore.getCommercials();
+
 });
 
 const toggleDropdown = (dropdownName: string) => {

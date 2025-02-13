@@ -128,6 +128,9 @@ export const useOffPlaneStore = defineStore("offPlan", () => {
 
 	onMounted(() => {
 		applyFilters()
+		getDevelopers()
+		getResidentials()
+		getCommercials()
 	})
 	let xhr: any = null
 	const applyFilters = () => {
