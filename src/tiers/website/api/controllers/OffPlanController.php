@@ -59,60 +59,59 @@ class OffPlanController extends Controller
         $maxPrice = \get('maxPrice');
 
 
-        // $dependency = new \yii\caching\DbDependency([
-        //     'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
-        //         WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
-        //     'params' => [':offplan' => $offplan->id],
-        // ]);
+        $dependency = new \yii\caching\DbDependency([
+            'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
+                WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
+            'params' => [':offplan' => $offplan->id],
+        ]);
 
-        $offPlans = Content::find()
+        $offPlans = Content::find()->alias('c')
             ->joinWith(['contentCategories contentCategories'])
-            ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value]);
+            ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value])->groupBy(['c.id']);
 
         if ($developer) {
-            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(attrs), \'$.developer\') like :developer', [':developer' => "%$developer%"]));
+            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(c.attrs), \'$.developer\') like :developer', [':developer' => "%$developer%"]));
         }
         if ($handover) {
-            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(attrs),\'$.handoverTime\') like :handoverTime', [':handoverTime' => "%$handover%"]));
+            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(c.attrs),\'$.handoverTime\') like :handoverTime', [':handoverTime' => "%$handover%"]));
         }
         if ($paymentPlan === 'PostHandHover') {
-             $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(attrs),\'$.PostHandOver\') AS DECIMAL) > 0'));
+             $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(c.attrs),\'$.PostHandOver\') AS DECIMAL) > 0'));
            // $offPlans->andWhere(new Expression('json_Extract(json_unquote(attrs),\'$.PostHandOver\') as decimal > 0 '));
         }
         if ($area) {
-            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(attrs),\'$.region\') like :area', [':area' => "%$area%"]));
+            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(c.attrs),\'$.region\') like :area', [':area' => "%$area%"]));
         }
         if ($bedroomFilter) {
-            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(attrs),\'$.floorPlans[*].rooms\') like :bedroomFilter', [':bedroomFilter' => "%$bedroomFilter%"]));
+            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(c.attrs),\'$.floorPlans[*].rooms\') like :bedroomFilter', [':bedroomFilter' => "%$bedroomFilter%"]));
         }
         if ($popertyType) {
-            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(attrs),\'$.propertyType\') like :propertyType', [':propertyType' => "%$popertyType%"]));
+            $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(c.attrs),\'$.propertyType\') like :propertyType', [':propertyType' => "%$popertyType%"]));
         }
         if ($minPrice && $maxPrice) {
 
-            $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(attrs),\'$.price\') AS DECIMAL) BETWEEN :minPrice AND :maxPrice', [
+            $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(c.attrs),\'$.price\') AS DECIMAL) BETWEEN :minPrice AND :maxPrice', [
                 ':minPrice' => $minPrice,
                 ':maxPrice' => $maxPrice,
             ]));
         } elseif ($minPrice) {
 
-            $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(attrs),\'$.price\') AS DECIMAL) >= :minPrice', [
+            $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(c.attrs),\'$.price\') AS DECIMAL) >= :minPrice', [
                 ':minPrice' => $minPrice,
             ]));
         } elseif ($maxPrice) {
 
-            $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(attrs),\'$.price\') AS DECIMAL) <= :maxPrice', [
+            $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(c.attrs),\'$.price\') AS DECIMAL) <= :maxPrice', [
                 ':maxPrice' => $maxPrice,
             ]));
         }
 
-        //  $offPlans->cache(true, $dependency);
+         // $offPlans->cache(true, $dependency);
         //  $count = $offPlans->count();
 
         return \createObject([
             'class' => ActiveDataProvider::class,
             'query' => $offPlans,
-
         ]);
     }
 
