@@ -58,13 +58,6 @@ class OffPlanController extends Controller
         $minPrice = \get('minPrice');
         $maxPrice = \get('maxPrice');
 
-
-        $dependency = new \yii\caching\DbDependency([
-            'sql' => 'SELECT MAX(content.updated_at) FROM `content` INNER JOIN `content_category` ON content_category.content_id = content.id
-                WHERE `content.type` = "listings" AND `content_category.category_id` = :offplan',
-            'params' => [':offplan' => $offplan->id],
-        ]);
-
         $offPlans = Content::find()->alias('c')
             ->joinWith(['contentCategories contentCategories'])
             ->where(['contentCategories.category_id' => $offplan->id, 'status' => ContentStatus::ACTIVE->value])->groupBy(['c.id']);
@@ -77,7 +70,6 @@ class OffPlanController extends Controller
         }
         if ($paymentPlan === 'PostHandHover') {
              $offPlans->andWhere(new Expression('CAST(json_EXTRACT(json_unquote(c.attrs),\'$.PostHandOver\') AS DECIMAL) > 0'));
-           // $offPlans->andWhere(new Expression('json_Extract(json_unquote(attrs),\'$.PostHandOver\') as decimal > 0 '));
         }
         if ($area) {
             $offPlans->andWhere(new Expression('json_EXTRACT(json_unquote(c.attrs),\'$.region\') like :area', [':area' => "%$area%"]));
@@ -105,9 +97,6 @@ class OffPlanController extends Controller
                 ':maxPrice' => $maxPrice,
             ]));
         }
-
-         // $offPlans->cache(true, $dependency);
-        //  $count = $offPlans->count();
 
         return \createObject([
             'class' => ActiveDataProvider::class,
