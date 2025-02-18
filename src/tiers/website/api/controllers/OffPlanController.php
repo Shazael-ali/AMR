@@ -39,7 +39,7 @@ class OffPlanController extends Controller
                 throw new Exception('Invalid response');
             }
         } catch (Exception $e) {
-            error_log('API request failed:' , $e->getMessage());
+            error('API request failed:' . $e->getMessage());
             return [];
         }
     }
