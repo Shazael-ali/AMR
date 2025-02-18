@@ -36,13 +36,12 @@ class OffPlanController extends Controller
             if (isset($response->data['data']['list'])) {
                 return $response->data['data']['list'];
             } else {
-                throw new Exception('Invalid response ');
+                throw new Exception('Invalid response');
             }
         } catch (Exception $e) {
-            error_log('API request failed:' / $e->getMessage());
+            error_log('API request failed:' , $e->getMessage());
             return [];
         }
-        return $response->data['data']['list'];
     }
 
     public function actionFilter()
