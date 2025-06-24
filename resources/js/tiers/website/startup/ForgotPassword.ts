@@ -1,10 +1,10 @@
 /**
  * ForgotPassword.vue Startup File
  *
- * @project AMR
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Tuesday, January 28, 2025 at 10:50 AM GMT+2
+ * @since Tuesday, June 24, 2025 at 12:44 PM GMT+3
  *
  */
 
