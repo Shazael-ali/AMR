@@ -261,8 +261,6 @@ const refresh = () => {
     crud.value?.refresh();
 }
 
-
-
 fetchCategories();
 </script>
 <style lang="scss" scoped>
